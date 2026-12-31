@@ -3,8 +3,11 @@
   "bundles": ["bundles/sea-2027-02.json"],
   "nativeFonts": [
     {
-      "family": "Noto Sans Thai",
-      "css": ["@fontsource/noto-sans-thai/thai-400.css", "@fontsource/noto-sans-thai/thai-700.css"]
+      "family": "Noto Sans Thai Looped",
+      "css": [
+        "@fontsource/noto-sans-thai-looped/thai-400.css",
+        "@fontsource/noto-sans-thai-looped/thai-700.css"
+      ]
     }
   ]
 }
