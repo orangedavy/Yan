@@ -100,12 +100,12 @@ Live voices (2026-12-31): th-TH — 30 Chirp 3: HD (male and female), Neural2-C 
 - Malay Standard voices are deterministic and stable on short words; Thai Neural2/Standard are similar but female-only, so Thai male speech must use Chirp 3: HD and rely on the gate.
 - Verified tier now blocks only on `draft-status` (Thai 223, Malay 126 items).
 
-## Azure audition (2026-12-31, not shipped)
+## Azure switch (Appendix B A5, 2026-12-31)
 
-- Davy asked for a more reliable source and registered Azure Speech (S0, `westus2`; US$15/1M neural characters). Credentials live in `~/.config/yan/azure-speech.env` (outside the repo). `npm run audio -- voices|audition --provider azure` works; `build` is still Google only.
-- Davy will publish for personal use only for now and asked not to pursue licensing further; revisit before any wider distribution (the site itself is publicly reachable).
-- Azure Neural voices are effectively deterministic (5 takes: identical duration and pitch, bytes differ). Pitch check pass on tone words: Premwadee 29/35, Achara 28/35, Niwat (male) 23/34; HD/MAI voices 19–27/35. Native-speaker recordings pass 13/15, so treat flags as hints.
-- Switching the shipped audio needs Davy's voice choice and a PRD amendment (provider is locked to Google in §6.4).
+- Davy wanted one reliable provider. Azure Speech (S0, `westus2`; Neural US$15/1M, HD US$22/1M characters) now builds both packs; credentials in `~/.config/yan/azure-speech.env`. `audio.config.json` `provider` picks the backend.
+- Thai: `th-TH-Pattara:DragonLatestNeural` (male, generative HD) reads everything except female forms, which use `th-TH-Premwadee:DragonLatestNeural` (context `speakerGender=female` and the female-only words ฉัน, ค่ะ, คะ, female-staff "yes"). Davy's ranking by ear: Pattara HD > Premwadee HD > Premwadee > Niwat > Nattapong MAI > Grant MAI > Krit MAI > Achara; Pattara HD stayed acceptable across 4 takes of 22 problem words. The automatic tone check disagreed with his ears (Pattara 20/35), so `qa.checkTones` is off; structural checks stay on.
+- Malay: `ms-MY-OsmanNeural`, with `n.9` (sembilan, dropped by Osman) on `ms-MY-YasminNeural`. HD voices sounded conversational and fast; IPA-pinned Neural sounded rigid, so plain text is used. Malay stress is weak and not contrastive, so voices differ mainly in phrase intonation.
+- Build: Thai 281 clips, Malay 132, no retakes needed; all pass QA. Estimated cost US$0.09. Native-speaker recordings (A4) are no longer used, to keep one consistent source.
 
 ## Open flags
 

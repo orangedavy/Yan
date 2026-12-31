@@ -8,13 +8,23 @@ import { z } from "zod";
 
 const isoDate = z.iso.date();
 
-export const VOICE_TIERS = ["Standard", "WaveNet", "Neural2", "Chirp3-HD", "Studio"] as const;
+export const VOICE_TIERS = [
+  "Standard",
+  "WaveNet",
+  "Neural2",
+  "Chirp3-HD",
+  "Studio",
+  "Azure-Neural",
+  "Azure-HD",
+] as const;
 export type VoiceTier = (typeof VOICE_TIERS)[number];
 
 export const AudioBuildConfigSchema = z.strictObject({
   $schema: z.string().optional(),
+  /** TTS provider for this pack (Appendix B A5: Azure; Google kept for older packs). */
+  provider: z.enum(["google", "azure"]).default("google"),
   voices: z.strictObject({
-    /** Exact Google voice name chosen after audition (never from memory). */
+    /** Exact provider voice name chosen after audition (never from memory). */
     default: z.string().min(1),
     /** Voice per context, e.g. a speaker-gender variant; first matching rule wins. */
     byContext: z
@@ -88,6 +98,9 @@ export function loadAudioConfig(packDir: string): AudioBuildConfig {
 
 /** Tier from a Google voice name, e.g. "xx-XX-Neural2-A" → "Neural2"; null if unknown. */
 export function voiceTier(voiceName: string): VoiceTier | null {
+  // Azure: "xx-XX-Name:DragonLatestNeural" (HD) or "xx-XX-NameNeural" (standard neural).
+  if (/^[a-z]{2,3}-[A-Z]{2}-[A-Za-z]+:Dragon\w*Neural$/.test(voiceName)) return "Azure-HD";
+  if (/^[a-z]{2,3}-[A-Z]{2}-[A-Za-z]+Neural$/.test(voiceName)) return "Azure-Neural";
   if (/-Chirp3-HD-/.test(voiceName)) return "Chirp3-HD";
   if (/-Neural2-/.test(voiceName)) return "Neural2";
   if (/-Wavenet-/i.test(voiceName)) return "WaveNet";

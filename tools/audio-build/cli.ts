@@ -42,7 +42,7 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-/** `voices` and `audition` can query either provider; `build` is Google only (PRD §6.4). */
+/** `voices` and `audition` take --provider; `build` uses the pack's audio.config.json provider. */
 async function providerSynth() {
   if (values.provider === "google") return googleSynthesizer();
   if (values.provider === "azure") return azureSynthesizer();
@@ -104,7 +104,7 @@ async function build() {
   const plan = buildPlan(pack, config, packDir, only, redo);
   console.log(formatPlan(plan, config));
 
-  const synth = await googleSynthesizer();
+  const synth = config.provider === "azure" ? azureSynthesizer() : await googleSynthesizer();
   const usedVoices = [...new Set(plan.items.filter((i) => !i.recording).map((i) => i.voiceId))];
   const live = new Set((await synth.listVoices(pack.speechLang)).map((v) => v.name));
   const missing = usedVoices.filter((v) => !live.has(v));

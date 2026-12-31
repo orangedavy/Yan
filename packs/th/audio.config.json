@@ -1,9 +1,20 @@
 {
+  "provider": "azure",
   "voices": {
-    "default": "th-TH-Chirp3-HD-Zephyr",
-    "byContext": [],
-    "byEntry": [],
-    "auditionNote": "2026-12-31: Davy heard tone and artifact errors with Charon/Aoede. All 30 Thai Chirp 3: HD voices were screened with a pitch-contour check on one-syllable tone words: no male voice was reliable (best 5/9; Charon about 33% per take), Zephyr passed 21/28 takes and Davy confirmed it sounded right on every problem word. Davy chose Zephyr for every clip (one voice). Per PRD §6.4, no speaker-gender-matched voice passed audition, so the female voice also reads the male-register (ครับ) phrases; the text still teaches ครับ."
+    "default": "th-TH-Pattara:DragonLatestNeural",
+    "byContext": [
+      {
+        "dimensionKey": "speakerGender=female",
+        "voice": "th-TH-Premwadee:DragonLatestNeural"
+      }
+    ],
+    "byEntry": [
+      {
+        "entryIds": ["p.chan", "p.kha-s", "p.kha-q", "r.yes-f"],
+        "voice": "th-TH-Premwadee:DragonLatestNeural"
+      }
+    ],
+    "auditionNote": "2026-12-31: Davy auditioned 8 Azure Thai voices on the five-tone sets (คา, ปา, ไม), tone triplets, aspiration, clusters (ไกล/ใกล้, รัก/ลัก), numbers and phrases. Ranking by ear: Pattara HD > Premwadee HD > Premwadee > Niwat > Nattapong MAI > Grant MAI > Krit MAI > Achara. Pattara HD was stable across four takes of 22 problem words. Premwadee HD (female, ranked 2nd; high pitch, odd ไม tones) reads female variants and female-only words, per PRD §6.4. The automatic tone check disagreed with Davy's ears (Pattara 20/35), so it is off; structural checks (extra sounds, silence, length) stay on."
   },
   "synthesis": {
     "speakingRate": 1,
@@ -12,117 +23,28 @@
     "loudnessLufs": -16,
     "trimSilence": true
   },
-  "recordings": [
-    {
-      "entryId": "s.khao-rice",
-      "commonsFile": "File:Th-ข้าว.oga"
-    },
-    {
-      "entryId": "s.kai",
-      "commonsFile": "File:LL-Q9217 (tha)-咽頭べさ-ไก่.wav"
-    },
-    {
-      "entryId": "s.khai",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-ไข่.wav"
-    },
-    {
-      "entryId": "s.ta",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-ตา.wav"
-    },
-    {
-      "entryId": "n.1",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-หนึ่ง.wav"
-    },
-    {
-      "entryId": "n.2",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-สอง.wav"
-    },
-    {
-      "entryId": "n.3",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-สาม.wav"
-    },
-    {
-      "entryId": "n.4",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-สี่.wav"
-    },
-    {
-      "entryId": "n.5",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-ห้า.wav"
-    },
-    {
-      "entryId": "n.6",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-หก.wav"
-    },
-    {
-      "entryId": "n.7",
-      "commonsFile": "File:LL-Q9217 (tha)-Thas (Thas Tayapongsak)-เจ็ด.wav"
-    },
-    {
-      "entryId": "n.8",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-แปด.wav"
-    },
-    {
-      "entryId": "n.9",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-เก้า.wav"
-    },
-    {
-      "entryId": "n.10",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-สิบ.wav"
-    },
-    {
-      "entryId": "p.phom",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-ผม.wav"
-    },
-    {
-      "entryId": "p.chan",
-      "commonsFile": "File:Th-ฉัน.ogg"
-    },
-    {
-      "entryId": "p.khun",
-      "commonsFile": "File:Th-คุณ.ogg"
-    },
-    {
-      "entryId": "c.mi",
-      "commonsFile": "File:LL-Q9217 (tha)-咽頭べさ-มี.wav"
-    },
-    {
-      "entryId": "v.namtan",
-      "commonsFile": "File:LL-Q9217 (tha)-咽頭べさ-น้ำตาล.wav"
-    },
-    {
-      "entryId": "v.namkhaeng",
-      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-น้ำแข็ง.wav"
-    },
-    {
-      "entryId": "r.mi",
-      "commonsFile": "File:LL-Q9217 (tha)-咽頭べさ-มี.wav"
-    }
-  ],
   "qa": {
-    "checkTones": true,
+    "checkTones": false,
     "referenceF0Hz": {},
     "toleranceSemitones": 6
   },
   "pricing": {
     "checkedOn": "2026-12-31",
-    "source": "https://cloud.google.com/text-to-speech/pricing",
+    "source": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20'westus2'%20and%20productName%20eq%20'Azure%20Speech'",
     "usdPerMillionChars": {
-      "Standard": 4,
-      "WaveNet": 4,
-      "Neural2": 16,
-      "Chirp3-HD": 30,
-      "Studio": 160
+      "Azure-Neural": 15,
+      "Azure-HD": 22
     }
   },
   "license": {
-    "provider": "Google Cloud Text-to-Speech",
+    "provider": "Microsoft Azure AI Speech (westus2)",
     "termsUrls": [
-      "https://cloud.google.com/text-to-speech/quotas",
-      "https://cloud.google.com/terms/service-terms",
-      "https://cloud.google.com/terms/"
+      "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-audio-content-creation",
+      "https://www.microsoft.com/licensing/terms/productoffering/MicrosoftAzureServices/MCA",
+      "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct"
     ],
     "checkedOn": "2026-12-31",
-    "permittedUse": "Synthesized practice clips bundled in the Yán PWA (public GitHub Pages site) for personal language study; Cloud TTS docs state created audio may be used in applications or media under the GCP Terms of Service. Re-check before wider distribution.",
+    "permittedUse": "Synthetic practice clips bundled in the Yán PWA for Davy's personal study (Davy, 2026-12-31: personal use only for now). Microsoft docs allow downloading output for use in your apps; no explicit clause for public redistribution was found, so re-check before sharing beyond personal use. Clips are labelled as synthetic.",
     "approvedBy": "Davy (2026-12-31)"
   }
 }

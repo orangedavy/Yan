@@ -1,8 +1,15 @@
 {
+  "provider": "azure",
   "voices": {
-    "default": "ms-MY-Standard-B",
+    "default": "ms-MY-OsmanNeural",
     "byContext": [],
-    "auditionNote": "Auditioned 2026-12-31 by Davy on schwa (besar), e taling (meja), final -k (tidak, masuk), numbers and prices, allergy and repair phrases across all 8 ms-MY Standard and WaveNet voices."
+    "byEntry": [
+      {
+        "entryIds": ["n.9"],
+        "voice": "ms-MY-YasminNeural"
+      }
+    ],
+    "auditionNote": "2026-12-31: Davy auditioned Azure ms-MY Osman/Yasmin (Neural and HD). HD voices have conversational intonation and speed; IPA-pinned Neural sounded rigid (no assimilation), so plain text is used. Osman Neural is the main voice (male, like the Thai default); it dropped sembilan in the audition, so n.9 uses Yasmin Neural."
   },
   "synthesis": {
     "speakingRate": 1,
@@ -13,24 +20,21 @@
   },
   "pricing": {
     "checkedOn": "2026-12-31",
-    "source": "https://cloud.google.com/text-to-speech/pricing",
+    "source": "https://prices.azure.com/api/retail/prices?$filter=armRegionName%20eq%20'westus2'%20and%20productName%20eq%20'Azure%20Speech'",
     "usdPerMillionChars": {
-      "Standard": 4,
-      "WaveNet": 4,
-      "Neural2": 16,
-      "Chirp3-HD": 30,
-      "Studio": 160
+      "Azure-Neural": 15,
+      "Azure-HD": 22
     }
   },
   "license": {
-    "provider": "Google Cloud Text-to-Speech",
+    "provider": "Microsoft Azure AI Speech (westus2)",
     "termsUrls": [
-      "https://cloud.google.com/text-to-speech/quotas",
-      "https://cloud.google.com/terms/service-terms",
-      "https://cloud.google.com/terms/"
+      "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-audio-content-creation",
+      "https://www.microsoft.com/licensing/terms/productoffering/MicrosoftAzureServices/MCA",
+      "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct"
     ],
     "checkedOn": "2026-12-31",
-    "permittedUse": "Synthesized practice clips bundled in the Yán PWA (public GitHub Pages site) for personal language study; Cloud TTS docs state created audio may be used in applications or media under the GCP Terms of Service. Re-check before wider distribution.",
+    "permittedUse": "Synthetic practice clips bundled in the Yán PWA for Davy's personal study (Davy, 2026-12-31: personal use only for now). Microsoft docs allow downloading output for use in your apps; no explicit clause for public redistribution was found, so re-check before sharing beyond personal use. Clips are labelled as synthetic.",
     "approvedBy": "Davy (2026-12-31)"
   }
 }

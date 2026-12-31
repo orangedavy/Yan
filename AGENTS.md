@@ -18,7 +18,7 @@ Spec: `docs/PRD.md` (locked v1.2 + Appendix B amendments). Plan and slice status
 - Shell code (`src/`) contains no target-language strings, script characters, pack ids, or language tags, and never branches on pack/language identity. Language behavior comes from pack data. The universality scan enforces this.
 - Schema changes (`src/core/schema.ts`) need Davy's explicit approval and an entry in PRD Appendix B.
 - No runtime network requests except same-origin service-worker updates. No CDN, analytics, or third-party fonts.
-- No credentials in the repo or bundle. Google Cloud TTS runs only at build time with ADC (`gcloud auth application-default login`).
+- No credentials in the repo or bundle. TTS runs only at build time: Azure AI Speech (Appendix B A5) reads `AZURE_SPEECH_KEY`/`AZURE_SPEECH_REGION` from the environment or `~/.config/yan/azure-speech.env`; Google (legacy) uses ADC.
 - Audio synthesis: run `--dry-run` first; stop and ask Davy if the estimate exceeds US$5.
 - Never invent frequency ranks, IPA sources, licensing terms, or cultural rules. Unverified content stays `status: "draft"`; another model's review is not verification.
 - Never claim "80% comprehension"; coverage is "80% of routine transactions".

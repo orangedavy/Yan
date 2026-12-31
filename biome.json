@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!schema/*.schema.json", "!packs/**/pack.json"]
+    "includes": [
+      "**",
+      "!schema/*.schema.json",
+      "!packs/**/pack.json",
+      "!.github/skills/**",
+      "!.github/agents/**",
+      "!.github/hooks/**"
+    ]
   },
   "formatter": {
     "enabled": true,

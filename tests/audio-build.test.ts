@@ -12,7 +12,11 @@ import {
   qualityProblem,
   syllableCount,
 } from "../tools/audio-build/clip.ts";
-import { type AudioBuildConfig, AudioBuildConfigSchema } from "../tools/audio-build/config.ts";
+import {
+  type AudioBuildConfig,
+  AudioBuildConfigSchema,
+  voiceTier,
+} from "../tools/audio-build/config.ts";
 import { recordDryRun, synthesisBlockers } from "../tools/audio-build/guards.ts";
 import { buildPlan, synthesisConfigFor } from "../tools/audio-build/plan.ts";
 import { isAllowedLicense, type RecordingSource } from "../tools/audio-build/recordings.ts";
@@ -98,6 +102,13 @@ describe("audio plan", () => {
     );
     c.voices.byEntry = [{ entryIds: ["typo"], voice: "xx-XX-Neural2-C" }];
     expect(() => buildPlan(pack, c, dir)).toThrow(/unknown entries: typo/);
+  });
+
+  it("prices Azure neural and HD voice names", () => {
+    expect(voiceTier("th-TH-NiwatNeural")).toBe("Azure-Neural");
+    expect(voiceTier("th-TH-Pattara:DragonLatestNeural")).toBe("Azure-HD");
+    expect(voiceTier("th-TH-Krit:MAI-Voice-2.1")).toBeNull();
+    expect(voiceTier("th-TH-Chirp3-HD-Zephyr")).toBe("Chirp3-HD");
   });
 
   it("refuses voices it cannot price", () => {
