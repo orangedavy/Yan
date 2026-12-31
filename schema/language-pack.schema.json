@@ -1,0 +1,1142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "languageName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nativeName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "speechLang": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*|x(?:-[A-Za-z0-9]{1,8})+)$"
+    },
+    "scriptDirection": {
+      "type": "string",
+      "enum": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "romanizationSystem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lastReviewed": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "dateChecked": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "required": [
+          "title",
+          "dateChecked"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "contextDimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "defaultOptionId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "options": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "defaultOptionId",
+          "options"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "numberSystem": {
+      "type": "object",
+      "properties": {
+        "range": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "max": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        "formationRule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseEntryIds": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "verified"
+          ]
+        }
+      },
+      "required": [
+        "range",
+        "formationRule",
+        "baseEntryIds",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "lessons": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "unitId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "unitTitle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "sounds",
+              "script",
+              "patterns",
+              "chunks",
+              "scripts",
+              "replies",
+              "culture",
+              "drills"
+            ]
+          },
+          "estimatedMinutes": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "prerequisiteLessonIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            }
+          },
+          "entryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            }
+          },
+          "drillIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "unitId",
+          "unitTitle",
+          "order",
+          "title",
+          "layer",
+          "estimatedMinutes",
+          "prerequisiteLessonIds",
+          "entryIds",
+          "drillIds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "native": {
+            "type": "string",
+            "minLength": 1
+          },
+          "romanization": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ipa": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prosodyLabel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "glossEn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "sounds",
+              "script",
+              "patterns",
+              "chunks",
+              "scripts",
+              "replies",
+              "culture",
+              "drills"
+            ]
+          },
+          "depth": {
+            "type": "string",
+            "enum": [
+              "core",
+              "script",
+              "linguist"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "verified"
+            ]
+          },
+          "frequencyRank": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "frequencySource": {
+            "type": "string",
+            "minLength": 1
+          },
+          "registerNote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "informalSpellings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audioId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimensionKey": {
+                  "type": "string",
+                  "pattern": "^$|^[A-Za-z][A-Za-z0-9]*=[a-z0-9_-]+(,[A-Za-z][A-Za-z0-9]*=[a-z0-9_-]+)*$"
+                },
+                "native": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "romanization": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ipa": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "prosodyLabel": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "verified"
+                  ]
+                },
+                "audioId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "required": [
+                "dimensionKey",
+                "native",
+                "romanization",
+                "ipa",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "native",
+          "romanization",
+          "ipa",
+          "glossEn",
+          "layer",
+          "depth",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "depth": {
+            "type": "string",
+            "enum": [
+              "core",
+              "script",
+              "linguist"
+            ]
+          },
+          "contrastWith": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "english",
+                "mandarin"
+              ]
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minimalPairEntryIds": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "verified"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "depth",
+          "contrastWith",
+          "explanation",
+          "minimalPairEntryIds",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scriptRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "depth": {
+            "type": "string",
+            "enum": [
+              "core",
+              "script",
+              "linguist"
+            ]
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exampleEntryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "verified"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "depth",
+          "explanation",
+          "exampleEntryIds",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "formula": {
+            "type": "string",
+            "minLength": 1
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exampleEntryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            }
+          },
+          "negationEntryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            }
+          },
+          "questionEntryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "verified"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "formula",
+          "explanation",
+          "exampleEntryIds",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scripts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "greeting",
+              "ordering",
+              "paying",
+              "directions_transport",
+              "lodging",
+              "shopping",
+              "health_allergy",
+              "mobility",
+              "emergency",
+              "repair"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "steps": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stepOrder": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sayEntryId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                },
+                "likelyReplyIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "repairIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                }
+              },
+              "required": [
+                "stepOrder",
+                "label",
+                "sayEntryId",
+                "likelyReplyIds",
+                "repairIds"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "title",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "builderGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "frames": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimensionKey": {
+                  "type": "string",
+                  "pattern": "^$|^[A-Za-z][A-Za-z0-9]*=[a-z0-9_-]+(,[A-Za-z][A-Za-z0-9]*=[a-z0-9_-]+)*$"
+                },
+                "nativeTemplate": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "romanizationTemplate": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ipaTemplate": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "glossEnTemplate": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "dimensionKey",
+                "nativeTemplate",
+                "romanizationTemplate",
+                "ipaTemplate",
+                "glossEnTemplate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "slots": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slotId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "optionEntryIds": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                }
+              },
+              "required": [
+                "slotId",
+                "label",
+                "optionEntryIds"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "pregeneratedCombos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slotChoices": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                  }
+                },
+                "dimensionKey": {
+                  "type": "string",
+                  "pattern": "^$|^[A-Za-z][A-Za-z0-9]*=[a-z0-9_-]+(,[A-Za-z][A-Za-z0-9]*=[a-z0-9_-]+)*$"
+                },
+                "audioId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]*$"
+                }
+              },
+              "required": [
+                "slotChoices",
+                "dimensionKey",
+                "audioId"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "frames",
+          "slots"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cultureRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "values_norms",
+              "social_roles",
+              "greetings_small_talk",
+              "daily_routines",
+              "food_drink",
+              "money_markets",
+              "public_space",
+              "institutions_services",
+              "calendar_observances",
+              "sacred_sensitive",
+              "body_gesture",
+              "safety_friction"
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "whenItApplies": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "law",
+              "strong_norm",
+              "preference"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "dateChecked": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              }
+            },
+            "required": [
+              "title",
+              "dateChecked"
+            ],
+            "additionalProperties": false
+          },
+          "validPeriod": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "verified"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "domain",
+          "rule",
+          "why",
+          "whenItApplies",
+          "severity",
+          "source",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cultureCoverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "enum": [
+              "values_norms",
+              "social_roles",
+              "greetings_small_talk",
+              "daily_routines",
+              "food_drink",
+              "money_markets",
+              "public_space",
+              "institutions_services",
+              "calendar_observances",
+              "sacred_sensitive",
+              "body_gesture",
+              "safety_friction"
+            ]
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "covered",
+              "brief",
+              "not_applicable"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "domain",
+          "coverage"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "drills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "minimal_pair",
+              "tone_stress_id",
+              "numbers_at_speed",
+              "reply_comprehension",
+              "dictation",
+              "production"
+            ]
+          },
+          "promptEntryId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "generatedNumber": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "choiceEntryIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            }
+          },
+          "expectedAnswer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "playbackRate": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 2
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "audioManifest": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "audioId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "entryId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "textHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "voiceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provider": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licenseNote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "mp3",
+              "m4a"
+            ]
+          },
+          "filePath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "synthesisConfig": {
+            "type": "object",
+            "properties": {
+              "pipelineVersion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requestEncoding": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sampleRateHertz": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "speakingRate": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 2
+              },
+              "outputCodec": {
+                "type": "string",
+                "enum": [
+                  "mp3",
+                  "aac"
+                ]
+              },
+              "bitrateKbps": {
+                "type": "integer",
+                "minimum": 16,
+                "maximum": 64
+              },
+              "channels": {
+                "type": "number",
+                "const": 1
+              },
+              "loudnessLufs": {
+                "type": "number"
+              },
+              "trimSilence": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "pipelineVersion",
+              "requestEncoding",
+              "sampleRateHertz",
+              "speakingRate",
+              "outputCodec",
+              "bitrateKbps",
+              "channels",
+              "trimSilence"
+            ],
+            "additionalProperties": false
+          },
+          "synthesisHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "audioId",
+          "entryId",
+          "textHash",
+          "voiceId",
+          "provider",
+          "licenseNote",
+          "format",
+          "filePath",
+          "bytes",
+          "generatedAt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "languageName",
+    "nativeName",
+    "speechLang",
+    "scriptDirection",
+    "romanizationSystem",
+    "version",
+    "lastReviewed",
+    "sources",
+    "contextDimensions",
+    "numberSystem",
+    "lessons",
+    "entries",
+    "sounds",
+    "scriptRules",
+    "patterns",
+    "scripts",
+    "builderGroups",
+    "cultureRules",
+    "cultureCoverage",
+    "drills",
+    "audioManifest"
+  ],
+  "additionalProperties": false
+}

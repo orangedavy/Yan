@@ -1,0 +1,641 @@
+{
+  "$schema": "../../../schema/language-pack.schema.json",
+  "id": "fixture-rtl-stub",
+  "languageName": "Stubbish (fixture)",
+  "nativeName": "ستوبی",
+  "speechLang": "x-stub",
+  "scriptDirection": "rtl",
+  "romanizationSystem": "Fixture romanization",
+  "version": "0.0.1",
+  "lastReviewed": "2026-12-30",
+  "sources": [
+    {
+      "title": "Fixture data — fictional language, not a real source",
+      "dateChecked": "2026-12-30"
+    }
+  ],
+  "contextDimensions": [
+    {
+      "id": "formality",
+      "label": "Formality",
+      "defaultOptionId": "formal",
+      "options": [
+        {
+          "id": "formal",
+          "label": "Formal"
+        },
+        {
+          "id": "casual",
+          "label": "Casual",
+          "description": "Friends and peers"
+        }
+      ]
+    },
+    {
+      "id": "addresseeNumber",
+      "label": "Talking to",
+      "defaultOptionId": "one",
+      "options": [
+        {
+          "id": "one",
+          "label": "One person"
+        },
+        {
+          "id": "many",
+          "label": "A group"
+        }
+      ]
+    }
+  ],
+  "numberSystem": {
+    "range": {
+      "min": 1,
+      "max": 20
+    },
+    "formationRule": "Tens word then unit word (fixture).",
+    "baseEntryIds": ["n.1", "n.2", "n.10"],
+    "status": "draft"
+  },
+  "lessons": [
+    {
+      "id": "l.1",
+      "unitId": "u.foundations",
+      "unitTitle": "Foundations",
+      "order": 1,
+      "title": "Voiced vs voiceless",
+      "layer": "sounds",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": [],
+      "entryIds": ["s.ba", "s.pa"],
+      "drillIds": ["d.mp"]
+    },
+    {
+      "id": "l.2",
+      "unitId": "u.foundations",
+      "unitTitle": "Foundations",
+      "order": 2,
+      "title": "Reading right to left",
+      "layer": "script",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.1"],
+      "entryIds": ["sc.alif", "n.1", "n.2", "n.10"],
+      "drillIds": ["d.num"]
+    },
+    {
+      "id": "l.3",
+      "unitId": "u.foundations",
+      "unitTitle": "Foundations",
+      "order": 3,
+      "title": "Saying no",
+      "layer": "patterns",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.2"],
+      "entryIds": ["p.not"],
+      "drillIds": []
+    },
+    {
+      "id": "l.4",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 4,
+      "title": "Want and where",
+      "layer": "chunks",
+      "estimatedMinutes": 5,
+      "prerequisiteLessonIds": ["l.3"],
+      "entryIds": ["c.want", "c.where", "v.coffee", "v.tea"],
+      "drillIds": ["d.dict"]
+    },
+    {
+      "id": "l.5",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 5,
+      "title": "Ordering a drink",
+      "layer": "scripts",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.4"],
+      "entryIds": ["x.hello", "x.slow", "x.repeat"],
+      "drillIds": ["d.prod"]
+    },
+    {
+      "id": "l.6",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 6,
+      "title": "What you'll hear",
+      "layer": "replies",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.5"],
+      "entryIds": ["r.yes", "r.soldout"],
+      "drillIds": ["d.reply"]
+    },
+    {
+      "id": "l.7",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 7,
+      "title": "Greeting customs",
+      "layer": "culture",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.6"],
+      "entryIds": ["cu.bow"],
+      "drillIds": []
+    },
+    {
+      "id": "l.8",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 8,
+      "title": "Mixed review",
+      "layer": "drills",
+      "estimatedMinutes": 5,
+      "prerequisiteLessonIds": ["l.7"],
+      "entryIds": [],
+      "drillIds": ["d.mp", "d.num", "d.reply"]
+    }
+  ],
+  "entries": {
+    "s.ba": {
+      "id": "s.ba",
+      "native": "با",
+      "romanization": "ba",
+      "ipa": "ba",
+      "glossEn": "syllable ba",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "verified"
+    },
+    "s.pa": {
+      "id": "s.pa",
+      "native": "پا",
+      "romanization": "pa",
+      "ipa": "pa",
+      "glossEn": "syllable pa",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "verified"
+    },
+    "sc.alif": {
+      "id": "sc.alif",
+      "native": "ا",
+      "romanization": "alif",
+      "ipa": "ʔa",
+      "glossEn": "letter alif",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "n.1": {
+      "id": "n.1",
+      "native": "یک",
+      "romanization": "yek",
+      "ipa": "jek",
+      "glossEn": "one",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.2": {
+      "id": "n.2",
+      "native": "دو",
+      "romanization": "du",
+      "ipa": "du",
+      "glossEn": "two",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.10": {
+      "id": "n.10",
+      "native": "ده",
+      "romanization": "dah",
+      "ipa": "dah",
+      "glossEn": "ten",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.not": {
+      "id": "p.not",
+      "native": "نا",
+      "romanization": "na",
+      "ipa": "na",
+      "glossEn": "not",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Negator follows the verb."
+    },
+    "c.want": {
+      "id": "c.want",
+      "native": "ورید",
+      "romanization": "warid",
+      "ipa": "wa.ˈrid",
+      "glossEn": "want",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft",
+      "frequencyRank": 1,
+      "frequencySource": "Fixture count (fictional)"
+    },
+    "c.where": {
+      "id": "c.where",
+      "native": "کو",
+      "romanization": "ku",
+      "ipa": "ku",
+      "glossEn": "where",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft",
+      "informalSpellings": ["koo"]
+    },
+    "v.coffee": {
+      "id": "v.coffee",
+      "native": "قهوا",
+      "romanization": "qahwa",
+      "ipa": "ˈqah.wa",
+      "glossEn": "coffee",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.tea": {
+      "id": "v.tea",
+      "native": "چای",
+      "romanization": "chay",
+      "ipa": "tʃaj",
+      "glossEn": "tea",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.hello": {
+      "id": "x.hello",
+      "native": "سلامو",
+      "romanization": "salamu",
+      "ipa": "sa.ˈla.mu",
+      "glossEn": "hello (polite)",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "audioId": "a.hello",
+      "registerNote": "Polite default.",
+      "variants": [
+        {
+          "dimensionKey": "formality=casual",
+          "native": "سلو",
+          "romanization": "salu",
+          "ipa": "ˈsa.lu",
+          "status": "draft"
+        },
+        {
+          "dimensionKey": "addresseeNumber=many,formality=formal",
+          "native": "سلامون",
+          "romanization": "salamun",
+          "ipa": "sa.ˈla.mun",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.slow": {
+      "id": "x.slow",
+      "native": "آروم",
+      "romanization": "arum",
+      "ipa": "ʔa.ˈrum",
+      "glossEn": "slowly, please",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.repeat": {
+      "id": "x.repeat",
+      "native": "دوباره",
+      "romanization": "dubare",
+      "ipa": "du.ba.ˈre",
+      "glossEn": "again, please",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.yes": {
+      "id": "r.yes",
+      "native": "آره",
+      "romanization": "are",
+      "ipa": "ʔa.ˈre",
+      "glossEn": "yes",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.soldout": {
+      "id": "r.soldout",
+      "native": "تموم",
+      "romanization": "tamum",
+      "ipa": "ta.ˈmum",
+      "glossEn": "sold out",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "cu.bow": {
+      "id": "cu.bow",
+      "native": "خم",
+      "romanization": "kham",
+      "ipa": "xam",
+      "glossEn": "small bow",
+      "layer": "culture",
+      "depth": "linguist",
+      "status": "draft"
+    }
+  },
+  "sounds": [
+    {
+      "id": "sr.voicing",
+      "title": "b vs p",
+      "depth": "core",
+      "contrastWith": ["english", "mandarin"],
+      "explanation": "Fixture contrast: voicing distinguishes words.",
+      "minimalPairEntryIds": [["s.ba", "s.pa"]],
+      "status": "draft"
+    },
+    {
+      "id": "sr.linguist",
+      "title": "Final devoicing",
+      "depth": "linguist",
+      "contrastWith": [],
+      "explanation": "Fixture linguist-tier note.",
+      "minimalPairEntryIds": [],
+      "status": "draft"
+    }
+  ],
+  "scriptRules": [
+    {
+      "id": "sx.rtl",
+      "title": "Right-to-left, joined letters",
+      "depth": "script",
+      "explanation": "Letters join within a word.",
+      "exampleEntryIds": ["sc.alif", "x.hello"],
+      "status": "draft"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "pt.neg",
+      "title": "Negation",
+      "formula": "VERB + na",
+      "explanation": "Put na after the verb.",
+      "exampleEntryIds": ["c.want"],
+      "negationEntryIds": ["p.not"],
+      "status": "draft"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "is.order",
+      "category": "ordering",
+      "title": "Order a drink",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Greet",
+          "sayEntryId": "x.hello",
+          "likelyReplyIds": ["x.hello"],
+          "repairIds": ["x.repeat"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Ask",
+          "sayEntryId": "c.want",
+          "likelyReplyIds": ["r.yes", "r.soldout"],
+          "repairIds": ["x.slow", "x.repeat"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Exit",
+          "sayEntryId": "x.hello",
+          "likelyReplyIds": [],
+          "repairIds": ["x.repeat"]
+        }
+      ]
+    }
+  ],
+  "builderGroups": [
+    {
+      "id": "b.want",
+      "title": "I want …",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "{item} ورید",
+          "romanizationTemplate": "{item} warid",
+          "ipaTemplate": "{item} wa.ˈrid",
+          "glossEnTemplate": "I want {item}"
+        },
+        {
+          "dimensionKey": "formality=casual",
+          "nativeTemplate": "{item} رید",
+          "romanizationTemplate": "{item} rid",
+          "ipaTemplate": "{item} rid",
+          "glossEnTemplate": "want {item}"
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "item",
+          "label": "Item",
+          "optionEntryIds": ["v.coffee", "v.tea"]
+        }
+      ],
+      "pregeneratedCombos": [
+        {
+          "slotChoices": {
+            "item": "v.coffee"
+          },
+          "dimensionKey": "",
+          "audioId": "a.combo.coffee"
+        }
+      ]
+    }
+  ],
+  "cultureRules": [
+    {
+      "id": "cr.greet",
+      "domain": "greetings_small_talk",
+      "rule": "Greet the shopkeeper before asking.",
+      "why": "Fixture: skipping it reads as abrupt.",
+      "whenItApplies": "Small shops",
+      "severity": "strong_norm",
+      "source": {
+        "title": "Fixture data — fictional language, not a real source",
+        "dateChecked": "2026-12-30"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.food",
+      "domain": "food_drink",
+      "rule": "Pay at the counter after eating.",
+      "why": "Fixture custom.",
+      "whenItApplies": "Cafés",
+      "severity": "preference",
+      "source": {
+        "title": "Fixture data — fictional language, not a real source",
+        "dateChecked": "2026-12-30"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.holiday",
+      "domain": "calendar_observances",
+      "rule": "Shops close early on the fixture festival.",
+      "why": "Fixture observance.",
+      "whenItApplies": "Nationwide",
+      "severity": "preference",
+      "source": {
+        "title": "Fixture data — fictional language, not a real source",
+        "dateChecked": "2026-12-30"
+      },
+      "validPeriod": "2027-01-01/2027-01-03",
+      "status": "draft"
+    }
+  ],
+  "cultureCoverage": [
+    {
+      "domain": "values_norms",
+      "coverage": "brief",
+      "note": "Fixture: intentionally minimal."
+    },
+    {
+      "domain": "social_roles",
+      "coverage": "brief",
+      "note": "Fixture: intentionally minimal."
+    },
+    {
+      "domain": "greetings_small_talk",
+      "coverage": "covered"
+    },
+    {
+      "domain": "daily_routines",
+      "coverage": "brief",
+      "note": "Fixture: intentionally minimal."
+    },
+    {
+      "domain": "food_drink",
+      "coverage": "covered"
+    },
+    {
+      "domain": "money_markets",
+      "coverage": "brief",
+      "note": "Fixture: intentionally minimal."
+    },
+    {
+      "domain": "public_space",
+      "coverage": "brief",
+      "note": "Fixture: intentionally minimal."
+    },
+    {
+      "domain": "institutions_services",
+      "coverage": "brief",
+      "note": "Fixture: intentionally minimal."
+    },
+    {
+      "domain": "calendar_observances",
+      "coverage": "covered"
+    },
+    {
+      "domain": "sacred_sensitive",
+      "coverage": "not_applicable",
+      "note": "Fixture: intentionally minimal."
+    },
+    {
+      "domain": "body_gesture",
+      "coverage": "brief",
+      "note": "Fixture: intentionally minimal."
+    },
+    {
+      "domain": "safety_friction",
+      "coverage": "brief",
+      "note": "Fixture: intentionally minimal."
+    }
+  ],
+  "drills": [
+    {
+      "id": "d.mp",
+      "type": "minimal_pair",
+      "promptEntryId": "s.ba",
+      "choiceEntryIds": ["s.ba", "s.pa"]
+    },
+    {
+      "id": "d.num",
+      "type": "numbers_at_speed",
+      "generatedNumber": 12,
+      "expectedAnswer": "12",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.reply",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.soldout",
+      "choiceEntryIds": ["r.yes", "r.soldout"]
+    },
+    {
+      "id": "d.dict",
+      "type": "dictation",
+      "promptEntryId": "c.where",
+      "expectedAnswer": "ku"
+    },
+    {
+      "id": "d.prod",
+      "type": "production",
+      "promptEntryId": "x.hello"
+    }
+  ],
+  "audioManifest": {
+    "a.hello": {
+      "audioId": "a.hello",
+      "entryId": "x.hello",
+      "textHash": "5d23fec6b8499fda351f67aa42651dc754642713eb37b6b2e7f11f2682fee860",
+      "voiceId": "fixture-tone",
+      "provider": "fixture (ffmpeg sine tone)",
+      "licenseNote": "Generated test tone; no third-party terms. Checked 2026-12-30.",
+      "format": "mp3",
+      "filePath": "hello.mp3",
+      "bytes": 1324,
+      "generatedAt": "2026-12-30T00:00:00Z",
+      "synthesisConfig": {
+        "pipelineVersion": "fixture-1",
+        "requestEncoding": "LINEAR16",
+        "sampleRateHertz": 22050,
+        "speakingRate": 1,
+        "outputCodec": "mp3",
+        "bitrateKbps": 24,
+        "channels": 1,
+        "trimSilence": false
+      },
+      "synthesisHash": "adf7e2c869aba40521f1feec1d77ba5b104034f17683bc39aa847ac93a5b911f"
+    },
+    "a.combo.coffee": {
+      "audioId": "a.combo.coffee",
+      "entryId": "b.want",
+      "textHash": "2948b04186a0476e91ebf8e0de88b549eba1584b89bbe037ff5a4ab2b64818b7",
+      "voiceId": "fixture-tone",
+      "provider": "fixture (ffmpeg sine tone)",
+      "licenseNote": "Generated test tone; no third-party terms. Checked 2026-12-30.",
+      "format": "mp3",
+      "filePath": "combo-coffee.mp3",
+      "bytes": 1324,
+      "generatedAt": "2026-12-30T00:00:00Z",
+      "synthesisConfig": {
+        "pipelineVersion": "fixture-1",
+        "requestEncoding": "LINEAR16",
+        "sampleRateHertz": 22050,
+        "speakingRate": 1,
+        "outputCodec": "mp3",
+        "bitrateKbps": 24,
+        "channels": 1,
+        "trimSilence": false
+      },
+      "synthesisHash": "adf7e2c869aba40521f1feec1d77ba5b104034f17683bc39aa847ac93a5b911f"
+    }
+  }
+}

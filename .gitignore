@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+# Credentials never live in the repo (use `gcloud auth application-default login`)
+.env*
+*.key.json
+*credentials*.json
+service-account*.json
+# Audition samples and transcode scratch
+tools/audio-build/.cache/

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+npm run check
+if git diff --cached --name-only | grep -qE '^tests/|\.test\.ts$'; then
+  echo "pre-commit: test files changed — flag these for Davy's review in the handoff report." >&2
+fi
