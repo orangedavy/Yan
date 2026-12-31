@@ -1,7 +1,7 @@
-# Manual until Pages is available for this repo (private repos need a paid plan).
-# Switch to `push: branches: [main]` once hosting is decided.
 name: Deploy to GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

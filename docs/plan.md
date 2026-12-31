@@ -64,5 +64,5 @@ The shell is built before any real pack data, so language leakage into the shell
 
 - `gcloud` CLI installed (Homebrew `gcloud-cli`). Before Slice 3: `gcloud auth application-default login`, pick/create a project with billing, enable the Cloud Text-to-Speech API.
 - `npm audit`: 4 moderate advisories in build-time `glob`/`minimatch` via `vite-plugin-pwa` → `workbox-build`; not shipped to the app. Fix requires a plugin release; re-check before release.
-- Hosting: GitHub Pages is unavailable for this private repo on the current plan. Options: make the repo public, upgrade the plan, or use Cloudflare Pages. `deploy.yml` is manual-only until decided. Note: a public site counts as distribution beyond Davy's devices, so the TTS licensing check (§6.4) must pass before real audio ships there.
+- Hosting: GitHub Pages at https://orangedavy.github.io/Yan/ (repo public, deploys on push to main). A public site counts as distribution beyond Davy's devices, so the TTS licensing check (§6.4) must pass before real audio is deployed.
 - Validator interpretations (confirmed by Davy 2026-12-31): date-sensitive culture rules = `calendar_observances` domain; `likelyReplyIds` empty on a step is a warning, but a script with no replies at all blocks at verified; fixtures always validate at draft tier.
