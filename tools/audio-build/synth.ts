@@ -24,14 +24,16 @@ export interface Synthesizer {
 
 const RETRYABLE = new Set([4, 8, 13, 14]); // DEADLINE_EXCEEDED, RESOURCE_EXHAUSTED, INTERNAL, UNAVAILABLE
 
-export async function withRetry<T>(fn: () => Promise<T>, attempts = 5, baseMs = 500): Promise<T> {
+export async function withRetry<T>(fn: () => Promise<T>, attempts = 6, baseMs = 500): Promise<T> {
   for (let i = 1; ; i++) {
     try {
       return await fn();
     } catch (e) {
       const code = (e as { code?: number }).code;
       if (i >= attempts || code === undefined || !RETRYABLE.has(code)) throw e;
-      const delay = baseMs * 2 ** (i - 1) * (0.5 + Math.random());
+      // Per-minute quotas (RESOURCE_EXHAUSTED) need waits on the order of the quota window.
+      const base = code === 8 ? Math.max(baseMs, 8000) : baseMs;
+      const delay = base * 2 ** (i - 1) * (0.5 + Math.random());
       await new Promise((r) => setTimeout(r, delay));
     }
   }

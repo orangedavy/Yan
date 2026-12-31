@@ -125,4 +125,5 @@ if (values.json) {
   }
   console.log(`\n${blockers ? `FAIL: ${blockers} blocker(s)` : "PASS"} at ${tier} tier`);
 }
-process.exit(blockers ? 1 : 0);
+// exitCode (not process.exit) so piped output, e.g. --json, is fully flushed.
+process.exitCode = blockers ? 1 : 0;

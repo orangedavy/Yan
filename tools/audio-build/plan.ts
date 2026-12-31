@@ -67,8 +67,19 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/** First voice rule whose pairs all hold in the given context, else the default voice. */
-export function voiceFor(config: AudioBuildConfig, context: Readonly<Record<string, string>>) {
+/**
+ * Voice for an item: a per-entry override for base entries, else the first context
+ * rule whose pairs all hold, else the default voice.
+ */
+export function voiceFor(
+  config: AudioBuildConfig,
+  context: Readonly<Record<string, string>>,
+  baseEntryId?: string,
+) {
+  const override = baseEntryId
+    ? config.voices.byEntry.find((r) => r.entryIds.includes(baseEntryId))
+    : undefined;
+  if (override) return override.voice;
   const rule = config.voices.byContext.find((r) =>
     parseDimensionKey(r.dimensionKey).every(([dim, opt]) => context[dim] === opt),
   );
@@ -81,6 +92,11 @@ export function buildPlan(
   packDir: string,
   only?: ReadonlySet<string>,
 ): Plan {
+  const unknown = config.voices.byEntry
+    .flatMap((r) => r.entryIds)
+    .filter((id) => !pack.entries[id]);
+  if (unknown.length)
+    throw new Error(`voices.byEntry lists unknown entries: ${unknown.join(", ")}`);
   const synthesisConfig = synthesisConfigFor(config.synthesis);
   const sHash = synthesisHash(synthesisConfig);
   const defaults = defaultContext(pack.contextDimensions);
@@ -90,7 +106,7 @@ export function buildPlan(
     item: Omit<PlanItem, "textHash" | "synthesisHash" | "filePath" | "state" | "voiceId">,
     context: Record<string, string>,
   ) => {
-    const voiceId = voiceFor(config, context);
+    const voiceId = voiceFor(config, context, item.kind === "entry" ? item.ownerId : undefined);
     const tHash = textHash(item.native, pack.speechLang, voiceId);
     const filePath = `${tHash.slice(0, 16)}-${sHash.slice(0, 8)}.mp3`;
     const existing = pack.audioManifest[item.audioId];

@@ -86,6 +86,14 @@ Live voices (2026-12-31): th-TH — 30 Chirp 3: HD (male and female), Neural2-C 
 - Builder pregenerated combos (72 Thai) are added in Slice 5 together with their clips, because a declared `audioId` without a clip is a draft blocker.
 - `YAN_PACKS_CONFIG=packs/build.fixtures.json` builds the stub-pack app used by e2e tests; the default `packs/build.json` ships Thai + Malay.
 
+## Audio generation (Slice 5)
+
+- Voices chosen by Davy after audition (2026-12-31): Thai default th-TH-Chirp3-HD-Charon (male), female variants and female-only entries th-TH-Chirp3-HD-Aoede (`voices.byEntry` for ฉัน, ค่ะ, คะ, female-staff "yes"); Malay ms-MY-Standard-B.
+- Generated: Thai 281 unique clips (295 declared incl. 72 builder combos), 2.3 MB; Malay 132 clips (140 declared incl. 14 combos), 0.8 MB. Estimated cost US$0.10 total (3,062 Chirp 3: HD + 1,397 Standard characters), likely inside the free tier; auditions about US$0.02.
+- The first Thai run hit the Chirp 3 quota (200 requests/min) after 201 clips; atomic writes let the resumed run bill only the remaining 80. Quota errors now back off for up to about a minute.
+- Sampled loudness −16.5 to −20.6 LUFS, peaks ≤ −1.5 dBFS.
+- Verified tier now blocks only on `draft-status` (Thai 223, Malay 126 items).
+
 ## Open flags
 
 - `gcloud` CLI installed (Homebrew `gcloud-cli`). Before Slice 3: `gcloud auth application-default login`, pick/create a project with billing, enable the Cloud Text-to-Speech API.
@@ -93,5 +101,4 @@ Live voices (2026-12-31): th-TH — 30 Chirp 3: HD (male and female), Neural2-C 
 - Hosting: GitHub Pages at https://orangedavy.github.io/Yan/ (repo public, deploys on push to main). A public site counts as distribution beyond Davy's devices, so the TTS licensing check (§6.4) must pass before real audio is deployed.
 - Audio: single-pass `loudnorm` on very short clips lands within ~2.5 LU of target; switch to two-pass if levels vary audibly. Pronunciation quality needs Davy's ears in the audition step.
 - Culture dates: official 2027 dates for Makha Bucha Day (Thai alcohol-sale ban) were not verifiable on 2026-12-31; Malaysian CNY/Ramadan dates come from a secondary calendar (timeanddate). Re-check official sources in January.
-- Thai voices: male default must be a Chirp 3: HD voice (Thai Neural2/Standard are female only). Davy to audition before Slice 5.
 - Validator interpretations (confirmed by Davy 2026-12-31): date-sensitive culture rules = `calendar_observances` domain; `likelyReplyIds` empty on a step is a warning, but a script with no replies at all blocks at verified; fixtures always validate at draft tier.

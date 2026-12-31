@@ -20,6 +20,12 @@ export const AudioBuildConfigSchema = z.strictObject({
     byContext: z
       .array(z.strictObject({ dimensionKey: z.string().min(1), voice: z.string().min(1) }))
       .default([]),
+    /** Voice for specific entries whose base form implies a speaker (e.g. a female-only particle). */
+    byEntry: z
+      .array(
+        z.strictObject({ entryIds: z.array(z.string().min(1)).min(1), voice: z.string().min(1) }),
+      )
+      .default([]),
     /** Why these voices were chosen (audition notes), recorded for review. */
     auditionNote: z.string().min(1),
   }),

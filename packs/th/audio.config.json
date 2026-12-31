@@ -1,0 +1,47 @@
+{
+  "voices": {
+    "default": "th-TH-Chirp3-HD-Charon",
+    "byContext": [
+      {
+        "dimensionKey": "speakerGender=female",
+        "voice": "th-TH-Chirp3-HD-Aoede"
+      }
+    ],
+    "byEntry": [
+      {
+        "entryIds": ["p.chan", "p.kha-s", "p.kha-q", "r.yes-f"],
+        "voice": "th-TH-Chirp3-HD-Aoede"
+      }
+    ],
+    "auditionNote": "Auditioned 2026-12-31 by Davy on tones (ข้าว/ข่าว/ขาว, ใกล้/ไกล), aspiration (ไก่/ไข่), prices, ครับ/ค่ะ phrases and replies across Chirp 3: HD Achird, Charon, Kore, Aoede. Thai Neural2/Standard voices are female only, so the male default must be Chirp 3: HD."
+  },
+  "synthesis": {
+    "speakingRate": 1,
+    "sampleRateHertz": 24000,
+    "bitrateKbps": 32,
+    "loudnessLufs": -16,
+    "trimSilence": true
+  },
+  "pricing": {
+    "checkedOn": "2026-12-31",
+    "source": "https://cloud.google.com/text-to-speech/pricing",
+    "usdPerMillionChars": {
+      "Standard": 4,
+      "WaveNet": 4,
+      "Neural2": 16,
+      "Chirp3-HD": 30,
+      "Studio": 160
+    }
+  },
+  "license": {
+    "provider": "Google Cloud Text-to-Speech",
+    "termsUrls": [
+      "https://cloud.google.com/text-to-speech/quotas",
+      "https://cloud.google.com/terms/service-terms",
+      "https://cloud.google.com/terms/"
+    ],
+    "checkedOn": "2026-12-31",
+    "permittedUse": "Synthesized practice clips bundled in the Yán PWA (public GitHub Pages site) for personal language study; Cloud TTS docs state created audio may be used in applications or media under the GCP Terms of Service. Re-check before wider distribution.",
+    "approvedBy": "Davy (2026-12-31)"
+  }
+}

@@ -81,6 +81,18 @@ describe("audio plan", () => {
     expect(plan.charsByTier.Neural2).toBe([..."سلو"].length);
   });
 
+  it("uses a per-entry voice override for that entry's base clip only", () => {
+    const c = config();
+    c.voices.byEntry = [{ entryIds: ["x.hello"], voice: "xx-XX-Neural2-C" }];
+    const plan = buildPlan(pack, c, dir);
+    expect(plan.items.find((i) => i.audioId === "a.hello")?.voiceId).toBe("xx-XX-Neural2-C");
+    expect(plan.items.find((i) => i.audioId === "a.x.hello.formality-casual")?.voiceId).toBe(
+      "xx-XX-Neural2-B",
+    );
+    c.voices.byEntry = [{ entryIds: ["typo"], voice: "xx-XX-Neural2-C" }];
+    expect(() => buildPlan(pack, c, dir)).toThrow(/unknown entries: typo/);
+  });
+
   it("refuses voices it cannot price", () => {
     const c = config();
     c.voices.default = "xx-XX-Mystery-A";
