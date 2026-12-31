@@ -52,8 +52,17 @@ The shell is built before any real pack data, so language leakage into the shell
 - Fresh context per slice; reviewer pass diffing against PRD + this plan.
 - A second model can flag IPA/culture issues, but only a named source or competent speaker makes content `verified`.
 
+## Shell conventions (Slice 2)
+
+- `packs/build.json` lists the packs, trip bundles, and native-script fonts a build ships; the Vite plugin (`tools/vite-packs.ts`) validates them at draft tier and fails the build on blockers. The shell reads only `virtual:yan-packs`, never a language name.
+- Quick Repair bar and the Show-to-Local footer use the say-lines of the pack's `repair`-category scripts (fallback: all `repairIds`). No schema change.
+- Bundled clips are fetched whole into blob URLs, so cached audio needs no range-request handling.
+- Number drills without a `promptEntryId` read the digits with the device voice (labelled fallback).
+- Lesson completion unlocks once every drill in the lesson has an explicit answer (right or wrong).
+
 ## Open flags
 
 - `gcloud` CLI installed (Homebrew `gcloud-cli`). Before Slice 3: `gcloud auth application-default login`, pick/create a project with billing, enable the Cloud Text-to-Speech API.
 - `npm audit`: 4 moderate advisories in build-time `glob`/`minimatch` via `vite-plugin-pwa` → `workbox-build`; not shipped to the app. Fix requires a plugin release; re-check before release.
+- Hosting: GitHub Pages is unavailable for this private repo on the current plan. Options: make the repo public, upgrade the plan, or use Cloudflare Pages. `deploy.yml` is manual-only until decided. Note: a public site counts as distribution beyond Davy's devices, so the TTS licensing check (§6.4) must pass before real audio ships there.
 - Validator interpretations (confirmed by Davy 2026-12-31): date-sensitive culture rules = `calendar_observances` domain; `likelyReplyIds` empty on a step is a warning, but a script with no replies at all blocks at verified; fixtures always validate at draft tier.

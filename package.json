@@ -8,6 +8,11 @@
     "node": ">=26"
   },
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "e2e": "playwright test",
+    "icons": "node tools/make-icons.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "biome check .",
     "format": "biome check --write .",
@@ -19,13 +24,17 @@
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
+    "@fontsource/charis-sil": "6.0.2",
+    "@fontsource/noto-sans-arabic": "6.0.1",
     "idb-keyval": "6.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "workbox-window": "7.4.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

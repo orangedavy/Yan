@@ -6,6 +6,7 @@ Spec: `docs/PRD.md` (locked v1.2 + Appendix B amendments). Plan and slice status
 ## Commands
 
 - `npm run check` — typecheck + lint + tests + draft validator (also the pre-commit hook and CI)
+- `npm run dev` · `npm run build` (`YAN_BASE=/Yan/` for a sub-path) · `npm run e2e` (Playwright: builds, previews, runs offline tests)
 - `npm run typecheck` · `npm run lint` · `npm run format` · `npm test`
 - `npm run validate:draft` / `npm run validate:verified` (`--verbose`, `--pack <dir>`, `--json`)
 - `npm run schema:json` — regenerate `schema/*.schema.json` after editing `src/core/schema.ts`
@@ -25,6 +26,7 @@ Spec: `docs/PRD.md` (locked v1.2 + Appendix B amendments). Plan and slice status
 ## Conventions
 
 - Declare the slice first (schema + validator, audio build script, PWA shell, pack data, QA review) and end with a handoff report: files changed, validator tier + output, tests actually run, open flags, next smallest step.
+- Packs, bundles, and native fonts shipped in a build are listed in `packs/build.json`; the shell gets them only via `virtual:yan-packs`.
 - Shared logic used by both app and tools lives in `src/core/` (e.g. §5 variant fallback in `context.ts`).
 - CSS uses logical properties (`margin-inline-start`, not `margin-left`); set `lang`/`dir` on pack text from pack data.
 - Tap targets ≥ 44×44 px, WCAG 2.2 AA; status and meaning never conveyed by color alone.

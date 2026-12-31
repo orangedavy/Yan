@@ -114,7 +114,7 @@
       "layer": "scripts",
       "estimatedMinutes": 6,
       "prerequisiteLessonIds": ["l.4"],
-      "entryIds": ["x.hello", "x.slow", "x.repeat"],
+      "entryIds": ["x.hello", "x.slow", "x.repeat", "x.write", "x.point"],
       "drillIds": ["d.prod"]
     },
     {
@@ -346,6 +346,26 @@
       "layer": "culture",
       "depth": "linguist",
       "status": "draft"
+    },
+    "x.write": {
+      "id": "x.write",
+      "native": "بنویس",
+      "romanization": "benevis",
+      "ipa": "be.ne.ˈvis",
+      "glossEn": "please write it down",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.point": {
+      "id": "x.point",
+      "native": "نشون",
+      "romanization": "neshun",
+      "ipa": "ne.ˈʃun",
+      "glossEn": "please point",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
     }
   },
   "sounds": [
@@ -414,6 +434,41 @@
           "label": "Exit",
           "sayEntryId": "x.hello",
           "likelyReplyIds": [],
+          "repairIds": ["x.repeat"]
+        }
+      ]
+    },
+    {
+      "id": "is.repair",
+      "category": "repair",
+      "title": "When you are stuck",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Slower",
+          "sayEntryId": "x.slow",
+          "likelyReplyIds": ["r.yes"],
+          "repairIds": ["x.repeat"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Again",
+          "sayEntryId": "x.repeat",
+          "likelyReplyIds": ["r.yes"],
+          "repairIds": ["x.slow"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Write",
+          "sayEntryId": "x.write",
+          "likelyReplyIds": ["r.yes"],
+          "repairIds": ["x.repeat"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Point",
+          "sayEntryId": "x.point",
+          "likelyReplyIds": ["r.yes"],
           "repairIds": ["x.repeat"]
         }
       ]

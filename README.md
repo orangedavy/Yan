@@ -6,7 +6,7 @@ Coverage goal: **80% of routine transactions** (not 80% comprehension).
 
 ## Status
 
-Early V1. Schema, tiered validator, and an RTL stub fixture pack exist; the app shell, audio pipeline, and real packs are next. See [docs/plan.md](docs/plan.md).
+Early V1. Schema, tiered validator, the offline PWA shell, and an RTL stub fixture pack exist; the audio pipeline and real packs are next. See [docs/plan.md](docs/plan.md).
 
 ## Development
 
@@ -16,6 +16,8 @@ Requires Node ≥ 26 (tools run TypeScript directly).
 npm install
 npm run check            # typecheck + lint + tests + draft-tier validator
 npm run validate:draft   # or validate:verified; add --verbose for details
+npm run dev              # local app
+npm run e2e              # Playwright, including an offline reload test
 ```
 
 - Spec: [docs/PRD.md](docs/PRD.md)
