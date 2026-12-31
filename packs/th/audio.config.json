@@ -1,19 +1,9 @@
 {
   "voices": {
-    "default": "th-TH-Chirp3-HD-Charon",
-    "byContext": [
-      {
-        "dimensionKey": "speakerGender=female",
-        "voice": "th-TH-Chirp3-HD-Aoede"
-      }
-    ],
-    "byEntry": [
-      {
-        "entryIds": ["p.chan", "p.kha-s", "p.kha-q", "r.yes-f"],
-        "voice": "th-TH-Chirp3-HD-Aoede"
-      }
-    ],
-    "auditionNote": "Auditioned 2026-12-31 by Davy on tones (ข้าว/ข่าว/ขาว, ใกล้/ไกล), aspiration (ไก่/ไข่), prices, ครับ/ค่ะ phrases and replies across Chirp 3: HD Achird, Charon, Kore, Aoede. Thai Neural2/Standard voices are female only, so the male default must be Chirp 3: HD."
+    "default": "th-TH-Chirp3-HD-Zephyr",
+    "byContext": [],
+    "byEntry": [],
+    "auditionNote": "2026-12-31: Davy heard tone and artifact errors with Charon/Aoede. All 30 Thai Chirp 3: HD voices were screened with a pitch-contour check on one-syllable tone words: no male voice was reliable (best 5/9; Charon about 33% per take), Zephyr passed 21/28 takes and Davy confirmed it sounded right on every problem word. Davy chose Zephyr for every clip (one voice). Per PRD §6.4, no speaker-gender-matched voice passed audition, so the female voice also reads the male-register (ครับ) phrases; the text still teaches ครับ."
   },
   "synthesis": {
     "speakingRate": 1,
@@ -21,6 +11,11 @@
     "bitrateKbps": 32,
     "loudnessLufs": -16,
     "trimSilence": true
+  },
+  "qa": {
+    "checkTones": true,
+    "referenceF0Hz": {},
+    "toleranceSemitones": 6
   },
   "pricing": {
     "checkedOn": "2026-12-31",

@@ -21,6 +21,14 @@ import type { Synthesizer } from "./synth.ts";
 /** Generative voices vary per call, so a rejected take is re-synthesised up to this many times. */
 export const MAX_TAKES = 4;
 
+export function pitchCheckFor(config: AudioBuildConfig, voiceId: string) {
+  return {
+    checkTones: config.qa.checkTones,
+    referenceHz: config.qa.referenceF0Hz[voiceId],
+    toleranceSemitones: config.qa.toleranceSemitones,
+  };
+}
+
 export interface ApplyOptions {
   concurrency?: number;
   log?: (line: string) => void;
@@ -55,6 +63,7 @@ export async function applyPlan(
   let done = 0;
   let takes = 0;
   const failures: string[] = [];
+  const needsListening: string[] = [];
   await pool(plan.toSynthesize, options.concurrency ?? 3, async (item) => {
     let mp3: Buffer | null = null;
     let reason = "";
@@ -67,11 +76,21 @@ export async function applyPlan(
         plan.synthesisConfig,
       );
       try {
-        mp3 = await process(wav, plan.synthesisConfig, item.ipa);
+        mp3 = await process(
+          wav,
+          plan.synthesisConfig,
+          item.ipa,
+          pitchCheckFor(config, item.voiceId),
+        );
       } catch (e) {
         if (!(e instanceof ClipQualityError)) throw e;
         reason = e.message;
         log(`  retake ${item.audioId} (${take}/${MAX_TAKES}): ${reason}`);
+        // Last take failing only the pitch check: keep it (the tracker can be wrong) and flag it.
+        if (take === MAX_TAKES && e.pitchOnly) {
+          mp3 = await process(wav, plan.synthesisConfig, item.ipa);
+          needsListening.push(`${item.audioId} "${item.native}": ${reason}`);
+        }
       }
     }
     if (!mp3) {
@@ -86,6 +105,10 @@ export async function applyPlan(
   });
   if (plan.toSynthesize.length)
     log(`  ${takes} synthesis call(s) for ${plan.toSynthesize.length} clip(s)`);
+  if (needsListening.length)
+    log(
+      `  Kept after ${MAX_TAKES} takes despite a pitch finding (please listen):\n  - ${needsListening.join("\n  - ")}`,
+    );
   if (failures.length)
     throw new Error(
       `No clean take after ${MAX_TAKES} attempts (finished clips are kept; re-run to retry):\n- ${failures.join("\n- ")}`,
@@ -109,7 +132,7 @@ export async function applyPlan(
       throw new Error(`Expected clip missing after synthesis: ${item.filePath}`);
     manifest[item.audioId] =
       item.state === "fresh" && previous
-        ? previous
+        ? { ...previous, bytes: statSync(file).size }
         : {
             audioId: item.audioId,
             entryId: item.ownerId,

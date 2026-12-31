@@ -93,6 +93,8 @@ export function buildPlan(
   config: AudioBuildConfig,
   packDir: string,
   only?: ReadonlySet<string>,
+  /** audioIds to re-synthesise even if fresh (e.g. clips that failed `qa`). */
+  redo?: ReadonlySet<string>,
 ): Plan {
   const unknown = config.voices.byEntry
     .flatMap((r) => r.entryIds)
@@ -114,6 +116,7 @@ export function buildPlan(
     const existing = pack.audioManifest[item.audioId];
     const fileOk = existing && existsSync(join(packDir, "audio", existing.filePath));
     const fresh =
+      !redo?.has(item.audioId) &&
       existing &&
       fileOk &&
       existing.textHash === tHash &&
@@ -185,7 +188,7 @@ export function buildPlan(
   const unique = new Map<string, PlanItem>();
   for (const item of items) {
     if (item.state === "fresh" || unique.has(item.filePath)) continue;
-    if (existsSync(join(packDir, "audio", item.filePath))) continue;
+    if (!redo?.has(item.audioId) && existsSync(join(packDir, "audio", item.filePath))) continue;
     unique.set(item.filePath, item);
   }
   const toSynthesize = [...unique.values()];
@@ -206,7 +209,7 @@ export function buildPlan(
     .update(
       JSON.stringify([
         pack.id,
-        toSynthesize.map((i) => [i.filePath, i.voiceId, i.native]),
+        toSynthesize.map((i) => [i.audioId, i.filePath, i.voiceId, i.native]),
         config.pricing,
       ]),
     )

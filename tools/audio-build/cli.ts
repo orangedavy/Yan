@@ -4,14 +4,15 @@
  *   node tools/audio-build/cli.ts voices --lang <bcp47>
  *   node tools/audio-build/cli.ts audition --lang <bcp47> --voice <name>[,<name>…] --text-file <file> [--yes]
  *   node tools/audio-build/cli.ts build --pack <dir> --dry-run [--only <id,…>]
- *   node tools/audio-build/cli.ts build --pack <dir> [--only <id,…>] [--approve-over-budget "<reason>"]
+ *   node tools/audio-build/cli.ts build --pack <dir> [--only <id,…>] [--redo <audioId,…>] [--approve-over-budget "<reason>"]
+ *   node tools/audio-build/cli.ts qa --pack <dir>   (re-check shipped clips; prints a --redo list)
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { LanguagePackSchema } from "../../src/core/schema.ts";
-import { applyPlan } from "./apply.ts";
-import { processClip } from "./clip.ts";
+import { applyPlan, pitchCheckFor } from "./apply.ts";
+import { ClipQualityError, checkTake, decodeToWav, processClip } from "./clip.ts";
 import { AudioBuildConfigSchema, loadAudioConfig, voiceTier } from "./config.ts";
 import { BUDGET_USD, formatPlan, recordDryRun, synthesisBlockers } from "./guards.ts";
 import { billableChars, buildPlan, synthesisConfigFor } from "./plan.ts";
@@ -27,6 +28,7 @@ const { positionals, values } = parseArgs({
     "text-file": { type: "string" },
     pack: { type: "string" },
     only: { type: "string" },
+    redo: { type: "string" },
     "dry-run": { type: "boolean", default: false },
     yes: { type: "boolean", default: false },
     "approve-over-budget": { type: "string" },
@@ -89,7 +91,8 @@ async function build() {
   const pack = LanguagePackSchema.parse(JSON.parse(readFileSync(packFile, "utf8")));
   const config = loadAudioConfig(packDir);
   const only = values.only ? new Set(values.only.split(",").map((s) => s.trim())) : undefined;
-  const plan = buildPlan(pack, config, packDir, only);
+  const redo = values.redo ? new Set(values.redo.split(",").map((s) => s.trim())) : undefined;
+  const plan = buildPlan(pack, config, packDir, only, redo);
   console.log(formatPlan(plan, config));
 
   const synth = await googleSynthesizer();
@@ -121,7 +124,37 @@ async function build() {
   console.log(`Wrote ${packFile}. Run: npm run validate:draft -- --pack ${values.pack}`);
 }
 
-const commands: Record<string, () => Promise<void>> = { voices, audition, build };
+async function qa() {
+  const packDir = resolve(values.pack ?? fail("--pack is required"));
+  const pack = LanguagePackSchema.parse(
+    JSON.parse(readFileSync(join(packDir, "pack.json"), "utf8")),
+  );
+  const config = loadAudioConfig(packDir);
+  const plan = buildPlan(pack, config, packDir);
+  const failed: string[] = [];
+  for (const item of plan.items) {
+    const clip = pack.audioManifest[item.audioId];
+    if (!clip) continue;
+    const wav = await decodeToWav(
+      join(packDir, "audio", clip.filePath),
+      plan.synthesisConfig.sampleRateHertz,
+    );
+    try {
+      await checkTake(wav, true, item.ipa, pitchCheckFor(config, clip.voiceId));
+    } catch (e) {
+      if (!(e instanceof ClipQualityError)) throw e;
+      failed.push(item.audioId);
+      console.log(`  ${item.audioId} "${item.native}": ${e.message}`);
+    }
+  }
+  console.log(`${failed.length} of ${plan.items.length} clip(s) failed QA.`);
+  if (failed.length)
+    console.log(
+      `Re-synthesise with:\n  npm run audio -- build --pack ${values.pack} --dry-run --redo ${failed.join(",")}`,
+    );
+}
+
+const commands: Record<string, () => Promise<void>> = { voices, audition, build, qa };
 const command = commands[positionals[0] ?? ""];
 if (!command) fail("Usage: cli.ts voices | audition | build (see header comment)");
 await command().catch((e: unknown) => fail(e instanceof Error ? e.message : String(e)));

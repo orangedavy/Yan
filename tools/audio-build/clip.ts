@@ -8,6 +8,7 @@
  */
 import { spawn } from "node:child_process";
 import type { SynthesisConfig } from "../../src/core/schema.ts";
+import { f0Track, ipaTone, type PitchCheck, pitchProblem, readPcm } from "./acoustics.ts";
 
 /** Below this level (dBFS) audio counts as silence when finding speech. */
 const SILENCE_DB = -45;
@@ -21,7 +22,14 @@ const MIN_SPEECH_LUFS = -40;
 
 export type Segment = readonly [start: number, end: number];
 
-export class ClipQualityError extends Error {}
+export class ClipQualityError extends Error {
+  /** Pitch/tone findings may be tracker false positives; other findings are not. */
+  readonly pitchOnly: boolean;
+  constructor(message: string, pitchOnly = false) {
+    super(message);
+    this.pitchOnly = pitchOnly;
+  }
+}
 
 function run(args: string[], input?: Buffer): Promise<{ stdout: Buffer; stderr: string }> {
   return new Promise((resolve, reject) => {
@@ -107,19 +115,28 @@ function loudnessJson(stderr: string): Record<string, string> {
   return JSON.parse(m[0]);
 }
 
-/** Analyse, gate, trim, apply a measured fixed gain, and encode one clip. */
-export async function processClip(
+export type PitchOptions = {
+  checkTones: boolean;
+  referenceHz?: number | undefined;
+  toleranceSemitones?: number;
+};
+
+/**
+ * Speech segments of a take, or a ClipQualityError explaining why it should be
+ * re-synthesised. Shared by the build (raw takes) and `audio qa` (shipped clips).
+ */
+export async function checkTake(
   wav: Buffer,
-  cfg: SynthesisConfig,
-  /** When omitted (auditions), only missing or too-quiet speech is rejected. */
+  trimSilence: boolean,
   ipa?: string,
-): Promise<Buffer> {
+  pitch?: PitchOptions,
+): Promise<Segment[]> {
   const analysis = await run(
     ["-i", "pipe:0", "-af", `silencedetect=n=${SILENCE_DB}dB:d=0.03`, "-f", "null", "-"],
     wav,
   );
   const voiced = parseVoiced(analysis.stderr, wavDuration(wav));
-  const segs = cfg.trimSilence ? dropEdgeFragments(voiced) : voiced;
+  const segs = trimSilence ? dropEdgeFragments(voiced) : voiced;
   const problem =
     ipa === undefined
       ? segs.length
@@ -127,6 +144,34 @@ export async function processClip(
         : "no speech"
       : qualityProblem(segs, syllableCount(ipa));
   if (problem) throw new ClipQualityError(problem);
+
+  if (pitch && ipa !== undefined) {
+    const first0 = segs[0] as Segment;
+    const last0 = segs[segs.length - 1] as Segment;
+    const frames = f0Track(readPcm(wav)).filter((f) => f.t >= first0[0] && f.t <= last0[1]);
+    const oneSyllable = syllableCount(ipa) === 1;
+    const check: PitchCheck = {
+      ...(pitch.checkTones && oneSyllable ? { tone: ipaTone(ipa) } : {}),
+      ...(pitch.referenceHz ? { referenceHz: pitch.referenceHz } : {}),
+      ...(pitch.toleranceSemitones ? { toleranceSemitones: pitch.toleranceSemitones } : {}),
+    };
+    const issue = pitchProblem(frames, check);
+    if (issue) throw new ClipQualityError(issue, true);
+  }
+
+  return segs;
+}
+
+/** Analyse, gate, trim, apply a measured fixed gain, and encode one clip. */
+export async function processClip(
+  wav: Buffer,
+  cfg: SynthesisConfig,
+  /** When omitted (auditions), only missing or too-quiet speech is rejected. */
+  ipa?: string,
+  /** Optional tone/register check (one-syllable tone contours need checkTones). */
+  pitch?: PitchOptions,
+): Promise<Buffer> {
+  const segs = await checkTake(wav, cfg.trimSilence, ipa, pitch);
 
   const first = segs[0] as Segment;
   const last = segs[segs.length - 1] as Segment;
@@ -185,5 +230,43 @@ export async function processClip(
     ],
     wav,
   );
+  // Re-check the finished clip exactly as `audio qa` will, so the two never disagree.
+  if (pitch && ipa !== undefined) {
+    const decoded = await run(
+      [
+        "-i",
+        "pipe:0",
+        "-ac",
+        "1",
+        "-ar",
+        String(cfg.sampleRateHertz),
+        "-c:a",
+        "pcm_s16le",
+        "-f",
+        "wav",
+        "pipe:1",
+      ],
+      encoded.stdout,
+    );
+    await checkTake(decoded.stdout, true, ipa, pitch);
+  }
   return encoded.stdout;
+}
+
+/** Decodes any audio file to 16-bit mono PCM WAV (for re-checking shipped clips). */
+export async function decodeToWav(file: string, sampleRate: number): Promise<Buffer> {
+  const { stdout } = await run([
+    "-i",
+    file,
+    "-ac",
+    "1",
+    "-ar",
+    String(sampleRate),
+    "-c:a",
+    "pcm_s16le",
+    "-f",
+    "wav",
+    "pipe:1",
+  ]);
+  return stdout;
 }

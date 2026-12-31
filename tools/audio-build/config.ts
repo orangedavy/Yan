@@ -36,6 +36,16 @@ export const AudioBuildConfigSchema = z.strictObject({
     loudnessLufs: z.number().min(-30).max(-10).default(-16),
     trimSilence: z.boolean().default(true),
   }),
+  /** Optional acoustic checks on every take (see clip.ts). */
+  qa: z
+    .strictObject({
+      /** Check one-syllable tone contours from IPA tone marks (tonal languages). */
+      checkTones: z.boolean().default(false),
+      /** Usual median F0 per voice; takes outside the tolerance are re-synthesised. */
+      referenceF0Hz: z.record(z.string(), z.number().positive()).default({}),
+      toleranceSemitones: z.number().positive().default(6),
+    })
+    .default({ checkTones: false, referenceF0Hz: {}, toleranceSemitones: 6 }),
   pricing: z.strictObject({
     /** Rates in USD per 1M characters, re-checked on `checkedOn` against the pricing page. */
     checkedOn: isoDate,
