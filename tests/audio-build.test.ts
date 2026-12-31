@@ -5,8 +5,14 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { LanguagePack } from "../src/core/schema.ts";
 import { applyPlan } from "../tools/audio-build/apply.ts";
+import {
+  ClipQualityError,
+  dropEdgeFragments,
+  processClip,
+  qualityProblem,
+  syllableCount,
+} from "../tools/audio-build/clip.ts";
 import { type AudioBuildConfig, AudioBuildConfigSchema } from "../tools/audio-build/config.ts";
-import { encodeMp3 } from "../tools/audio-build/encode.ts";
 import { recordDryRun, synthesisBlockers } from "../tools/audio-build/guards.ts";
 import { buildPlan, synthesisConfigFor } from "../tools/audio-build/plan.ts";
 import type { Synthesizer } from "../tools/audio-build/synth.ts";
@@ -63,7 +69,7 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 async function run(p: LanguagePack, c = config()) {
   const { synth, calls } = fakeSynth();
   const plan = buildPlan(p, c, dir);
-  const next = await applyPlan(p, plan, c, dir, synth, { encode: passthrough, now: () => TODAY });
+  const next = await applyPlan(p, plan, c, dir, synth, { process: passthrough, now: () => TODAY });
   return { plan, next, calls };
 }
 
@@ -149,7 +155,7 @@ describe("apply", () => {
     };
     const plan = buildPlan(pack, config(), dir);
     await expect(
-      applyPlan(pack, plan, config(), dir, failing, { encode: passthrough, concurrency: 1 }),
+      applyPlan(pack, plan, config(), dir, failing, { process: passthrough, concurrency: 1 }),
     ).rejects.toThrow("network down");
     const retry = await run(pack);
     expect(retry.calls).toHaveLength(plan.toSynthesize.length - 3);
@@ -165,7 +171,7 @@ describe("apply", () => {
     const { synth, calls } = fakeSynth();
     const c = config();
     const plan = buildPlan(next, c, dir, new Set(["v.tea"]));
-    const after = await applyPlan(next, plan, c, dir, synth, { encode: passthrough });
+    const after = await applyPlan(next, plan, c, dir, synth, { process: passthrough });
     expect(calls).toEqual([]);
     expect(after.audioManifest["a.v.coffee"]).toEqual(coffee);
     expect(plan.items.find((i) => i.audioId === "a.v.tea")?.state).toBe("new");
@@ -232,34 +238,78 @@ describe("guards", () => {
   });
 });
 
+describe("clip quality gate", () => {
+  it("counts IPA syllables and drops breath/click fragments at the edges only", () => {
+    expect(syllableCount("kʰâːw")).toBe(1);
+    expect(syllableCount("sà.wàt.diː kʰráp")).toBe(4);
+    expect(
+      dropEdgeFragments([
+        [0.05, 0.08],
+        [0.3, 0.9],
+        [1.0, 1.05],
+        [1.1, 1.5],
+        [1.6, 1.63],
+      ]),
+    ).toEqual([
+      [0.3, 0.9],
+      [1.0, 1.05],
+      [1.1, 1.5],
+    ]);
+  });
+
+  it("rejects empty takes, extra sounds on one syllable, and overlong takes", () => {
+    expect(qualityProblem([], 1)).toBe("no speech");
+    expect(
+      qualityProblem(
+        [
+          [0.4, 1.4],
+          [1.5, 1.9],
+        ],
+        1,
+      ),
+    ).toMatch(/extra sound/);
+    expect(qualityProblem([[0.1, 2.5]], 2)).toMatch(/more than expected/);
+    expect(qualityProblem([[0.1, 0.8]], 1)).toBeNull();
+  });
+
+  it("retakes a rejected clip and bills each call", async () => {
+    let n = 0;
+    const { synth, calls } = fakeSynth();
+    const flaky = async (wav: Buffer) => {
+      if (++n === 1) throw new ClipQualityError("no speech");
+      return wav;
+    };
+    const plan = buildPlan(pack, config(), dir);
+    await applyPlan(pack, plan, config(), dir, synth, { process: flaky, concurrency: 1 });
+    expect(calls).toHaveLength(plan.toSynthesize.length + 1);
+  });
+});
+
 const hasFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0;
 
-describe.skipIf(!hasFfmpeg)("ffmpeg encoding", () => {
-  it("produces mono MP3 at the configured bitrate from LINEAR16 WAV", async () => {
-    const wav = spawnSync("ffmpeg", [
-      "-loglevel",
-      "error",
-      "-f",
-      "lavfi",
-      "-i",
-      "anullsrc=r=24000:cl=mono:d=0.6",
-      "-f",
-      "lavfi",
-      "-i",
-      "sine=frequency=300:sample_rate=24000:duration=1",
-      "-filter_complex",
-      "[0][1]concat=n=2:v=0:a=1",
-      "-c:a",
-      "pcm_s16le",
-      "-f",
-      "wav",
-      "pipe:1",
-    ]).stdout;
-    const cfg = synthesisConfigFor(config().synthesis);
-    const mp3 = await encodeMp3(wav, cfg);
+/** WAV from an ffmpeg lavfi filtergraph, e.g. silence + tone + silence + click. */
+const wav = (graph: string) =>
+  spawnSync("ffmpeg", [
+    "-loglevel",
+    "error",
+    "-f",
+    "lavfi",
+    "-i",
+    graph,
+    "-c:a",
+    "pcm_s16le",
+    "-f",
+    "wav",
+    "pipe:1",
+  ]).stdout;
+const tone = (s: number, d: number) => `sine=f=300:r=24000:d=${d},adelay=${s * 1000}:all=1`;
+
+describe.skipIf(!hasFfmpeg)("clip processing (ffmpeg)", () => {
+  const cfg = () => synthesisConfigFor(config().synthesis);
+  const probe = (mp3: Buffer) => {
     const file = join(dir, "out.mp3");
     writeFileSync(file, mp3);
-    const probe = spawnSync("ffprobe", [
+    const out = spawnSync("ffprobe", [
       "-v",
       "error",
       "-show_entries",
@@ -268,9 +318,28 @@ describe.skipIf(!hasFfmpeg)("ffmpeg encoding", () => {
       "json",
       file,
     ]);
-    const info = JSON.parse(probe.stdout.toString());
+    return JSON.parse(out.stdout.toString());
+  };
+
+  it("trims silence and an edge click, keeps mono MP3 at the configured bitrate", async () => {
+    // 0.5 s silence, 0.6 s tone, then a 30 ms click at 1.4 s, padded to 2 s.
+    const input = wav(
+      `${tone(0.5, 0.6)}[a];${tone(1.4, 0.03)}[b];[a][b]amix=inputs=2:normalize=0,apad=whole_dur=2`
+        .replace(/^/, "")
+        .replace("sine", "sine"),
+    );
+    const info = probe(await processClip(input, cfg(), "kʰâːw"));
     expect(info.streams[0]).toMatchObject({ codec_name: "mp3", channels: 1, bit_rate: "32000" });
-    // Leading silence trimmed: ~1 s of tone plus short pads, not 1.6 s.
-    expect(Number(info.format.duration)).toBeLessThan(1.4);
+    expect(Number(info.format.duration)).toBeLessThan(0.95);
+  });
+
+  it("rejects silence and a second sound after a one-syllable word", async () => {
+    await expect(processClip(wav("anullsrc=r=24000:cl=mono:d=1"), cfg(), "kʰâːw")).rejects.toThrow(
+      ClipQualityError,
+    );
+    const twoSounds = wav(
+      `${tone(0.2, 0.5)}[a];${tone(1.0, 0.35)}[b];[a][b]amix=inputs=2:normalize=0`,
+    );
+    await expect(processClip(twoSounds, cfg(), "hâː")).rejects.toThrow(/extra sound/);
   });
 });

@@ -13,16 +13,19 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import type { AudioManifestEntry, LanguagePack } from "../../src/core/schema.ts";
+import { ClipQualityError, processClip } from "./clip.ts";
 import { type AudioBuildConfig, licenseNote } from "./config.ts";
-import { encodeMp3 } from "./encode.ts";
 import type { Plan } from "./plan.ts";
 import type { Synthesizer } from "./synth.ts";
+
+/** Generative voices vary per call, so a rejected take is re-synthesised up to this many times. */
+export const MAX_TAKES = 4;
 
 export interface ApplyOptions {
   concurrency?: number;
   log?: (line: string) => void;
   now?: () => Date;
-  encode?: typeof encodeMp3;
+  process?: typeof processClip;
 }
 
 async function pool<T>(items: readonly T[], size: number, run: (item: T) => Promise<void>) {
@@ -45,25 +48,48 @@ export async function applyPlan(
   options: ApplyOptions = {},
 ): Promise<LanguagePack> {
   const log = options.log ?? (() => {});
-  const encode = options.encode ?? encodeMp3;
+  const process = options.process ?? processClip;
   const audioDir = join(packDir, "audio");
   mkdirSync(audioDir, { recursive: true });
 
   let done = 0;
+  let takes = 0;
+  const failures: string[] = [];
   await pool(plan.toSynthesize, options.concurrency ?? 3, async (item) => {
-    const wav = await synth.synthesize(
-      item.native,
-      item.voiceId,
-      pack.speechLang,
-      plan.synthesisConfig,
-    );
-    const mp3 = await encode(wav, plan.synthesisConfig);
+    let mp3: Buffer | null = null;
+    let reason = "";
+    for (let take = 1; take <= MAX_TAKES && !mp3; take++) {
+      takes++;
+      const wav = await synth.synthesize(
+        item.native,
+        item.voiceId,
+        pack.speechLang,
+        plan.synthesisConfig,
+      );
+      try {
+        mp3 = await process(wav, plan.synthesisConfig, item.ipa);
+      } catch (e) {
+        if (!(e instanceof ClipQualityError)) throw e;
+        reason = e.message;
+        log(`  retake ${item.audioId} (${take}/${MAX_TAKES}): ${reason}`);
+      }
+    }
+    if (!mp3) {
+      failures.push(`${item.audioId} "${item.native}": ${reason}`);
+      return;
+    }
     // Atomic: a file with the final name is always complete (the planner relies on this).
     const tmp = join(audioDir, `.${item.filePath}.tmp`);
     writeFileSync(tmp, mp3);
     renameSync(tmp, join(audioDir, item.filePath));
     log(`  [${++done}/${plan.toSynthesize.length}] ${item.audioId} (${item.voiceId})`);
   });
+  if (plan.toSynthesize.length)
+    log(`  ${takes} synthesis call(s) for ${plan.toSynthesize.length} clip(s)`);
+  if (failures.length)
+    throw new Error(
+      `No clean take after ${MAX_TAKES} attempts (finished clips are kept; re-run to retry):\n- ${failures.join("\n- ")}`,
+    );
 
   const next: LanguagePack = structuredClone(pack);
   const generatedAt = (options.now?.() ?? new Date()).toISOString();

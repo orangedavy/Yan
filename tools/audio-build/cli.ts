@@ -11,8 +11,8 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { LanguagePackSchema } from "../../src/core/schema.ts";
 import { applyPlan } from "./apply.ts";
+import { processClip } from "./clip.ts";
 import { AudioBuildConfigSchema, loadAudioConfig, voiceTier } from "./config.ts";
-import { encodeMp3 } from "./encode.ts";
 import { BUDGET_USD, formatPlan, recordDryRun, synthesisBlockers } from "./guards.ts";
 import { billableChars, buildPlan, synthesisConfigFor } from "./plan.ts";
 import { googleSynthesizer } from "./synth.ts";
@@ -76,7 +76,7 @@ async function audition() {
     const dir = join(CACHE_DIR, "audition", name);
     mkdirSync(dir, { recursive: true });
     for (const [i, line] of lines.entries()) {
-      const mp3 = await encodeMp3(await synth.synthesize(line, name, lang, cfg), cfg);
+      const mp3 = await processClip(await synth.synthesize(line, name, lang, cfg), cfg);
       writeFileSync(join(dir, `${String(i + 1).padStart(2, "0")}.mp3`), mp3);
     }
     console.log(`  ${name}: ${lines.length} clip(s) in ${dir}`);

@@ -1,6 +1,7 @@
 /** §6.4 cost and licensing guardrails, enforced before any billable synthesis. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { MAX_TAKES } from "./apply.ts";
 import type { AudioBuildConfig } from "./config.ts";
 import type { Plan } from "./plan.ts";
 
@@ -54,9 +55,9 @@ export function synthesisBlockers(
     blockers.push(
       "license.approvedBy is empty: the terms must be reviewed and approved before synthesis.",
     );
-  if (plan.estimatedUsd > BUDGET_USD && !opts.budgetOverride)
+  if (plan.estimatedUsd * MAX_TAKES > BUDGET_USD && !opts.budgetOverride)
     blockers.push(
-      `Estimate US$${plan.estimatedUsd.toFixed(2)} exceeds US$${BUDGET_USD}. Ask Davy, then pass --approve-over-budget "<reason>".`,
+      `Worst-case estimate US$${(plan.estimatedUsd * MAX_TAKES).toFixed(2)} exceeds US$${BUDGET_USD}. Ask Davy, then pass --approve-over-budget "<reason>".`,
     );
   return blockers;
 }
@@ -76,6 +77,7 @@ export function formatPlan(plan: Plan, config: AudioBuildConfig): string {
   }
   lines.push(
     `Estimated cost: US$${plan.estimatedUsd.toFixed(4)} (conservative: assumes no free tier remains; billing is the authority)`,
+    `Rejected takes are re-synthesised (up to ${MAX_TAKES} calls per clip), so the worst case is US$${(plan.estimatedUsd * MAX_TAKES).toFixed(4)}`,
     `Rates checked ${config.pricing.checkedOn} at ${config.pricing.source}`,
   );
   return lines.join("\n");

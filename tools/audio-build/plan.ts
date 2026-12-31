@@ -10,7 +10,7 @@ import type { LanguagePack, SynthesisConfig } from "../../src/core/schema.ts";
 import { synthesisHash, textHash } from "../lib/audio-hash.ts";
 import { type AudioBuildConfig, type VoiceTier, voiceTier } from "./config.ts";
 
-export const PIPELINE_VERSION = "yan-audio-1";
+export const PIPELINE_VERSION = "yan-audio-2";
 
 export type ItemKind = "entry" | "variant" | "combo";
 export type ItemState = "fresh" | "new" | "changed";
@@ -23,6 +23,8 @@ export interface PlanItem {
   /** Variant index for kind "variant". */
   variantIndex?: number;
   native: string;
+  /** IPA of the same text; its syllable count drives the clip quality gate. */
+  ipa: string;
   voiceId: string;
   textHash: string;
   synthesisHash: string;
@@ -136,6 +138,7 @@ export function buildPlan(
         kind: "entry",
         ownerId: entry.id,
         native: entry.native,
+        ipa: entry.ipa,
       },
       defaults,
     );
@@ -147,6 +150,7 @@ export function buildPlan(
           ownerId: entry.id,
           variantIndex: i,
           native: v.native,
+          ipa: v.ipa,
         },
         { ...defaults, ...Object.fromEntries(parseDimensionKey(v.dimensionKey)) },
       );
@@ -156,12 +160,14 @@ export function buildPlan(
     if (only && !only.has(group.id)) continue;
     for (const combo of group.pregeneratedCombos ?? []) {
       const ctx = Object.fromEntries(parseDimensionKey(combo.dimensionKey));
+      const phrase = composeBuilder(group, combo.slotChoices, pack.entries, ctx);
       add(
         {
           audioId: combo.audioId,
           kind: "combo",
           ownerId: group.id,
-          native: composeBuilder(group, combo.slotChoices, pack.entries, ctx).native,
+          native: phrase.native,
+          ipa: phrase.ipa,
         },
         { ...defaults, ...ctx },
       );
