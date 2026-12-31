@@ -1,0 +1,77 @@
+/**
+ * Per-pack audio build settings: `packs/<pack>/audio.config.json`.
+ * Build tooling configuration only; not part of the pack data contract (§5).
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+
+const isoDate = z.iso.date();
+
+export const VOICE_TIERS = ["Standard", "WaveNet", "Neural2", "Chirp3-HD", "Studio"] as const;
+export type VoiceTier = (typeof VOICE_TIERS)[number];
+
+export const AudioBuildConfigSchema = z.strictObject({
+  $schema: z.string().optional(),
+  voices: z.strictObject({
+    /** Exact Google voice name chosen after audition (never from memory). */
+    default: z.string().min(1),
+    /** Voice per context, e.g. a speaker-gender variant; first matching rule wins. */
+    byContext: z
+      .array(z.strictObject({ dimensionKey: z.string().min(1), voice: z.string().min(1) }))
+      .default([]),
+    /** Why these voices were chosen (audition notes), recorded for review. */
+    auditionNote: z.string().min(1),
+  }),
+  synthesis: z.strictObject({
+    speakingRate: z.number().min(0.25).max(2).default(1),
+    sampleRateHertz: z.int().positive().default(24000),
+    bitrateKbps: z.int().min(24).max(32).default(32),
+    loudnessLufs: z.number().min(-30).max(-10).default(-16),
+    trimSilence: z.boolean().default(true),
+  }),
+  pricing: z.strictObject({
+    /** Rates in USD per 1M characters, re-checked on `checkedOn` against the pricing page. */
+    checkedOn: isoDate,
+    source: z.url(),
+    usdPerMillionChars: z.partialRecord(z.enum(VOICE_TIERS), z.number().nonnegative()),
+  }),
+  license: z.strictObject({
+    provider: z.string().min(1),
+    termsUrls: z.array(z.url()).min(1),
+    checkedOn: isoDate,
+    permittedUse: z.string().min(1),
+    /** Who approved the intended use after reading the terms; synthesis refuses without it. */
+    approvedBy: z.string().min(1).optional(),
+  }),
+});
+
+export type AudioBuildConfig = z.infer<typeof AudioBuildConfigSchema>;
+
+export const CONFIG_FILE = "audio.config.json";
+
+export function loadAudioConfig(packDir: string): AudioBuildConfig {
+  const file = join(packDir, CONFIG_FILE);
+  if (!existsSync(file)) throw new Error(`Missing ${file}. Create it after auditioning voices.`);
+  const parsed = AudioBuildConfigSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+  if (!parsed.success) {
+    const lines = parsed.error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`);
+    throw new Error(`Invalid ${file}:\n${lines.join("\n")}`);
+  }
+  return parsed.data;
+}
+
+/** Tier from a Google voice name, e.g. "xx-XX-Neural2-A" → "Neural2"; null if unknown. */
+export function voiceTier(voiceName: string): VoiceTier | null {
+  if (/-Chirp3-HD-/.test(voiceName)) return "Chirp3-HD";
+  if (/-Neural2-/.test(voiceName)) return "Neural2";
+  if (/-Wavenet-/i.test(voiceName)) return "WaveNet";
+  if (/-Studio-/.test(voiceName)) return "Studio";
+  if (/-Standard-/.test(voiceName)) return "Standard";
+  return null;
+}
+
+export function licenseNote(config: AudioBuildConfig): string {
+  const l = config.license;
+  return `${l.provider}; terms checked ${l.checkedOn} (${l.termsUrls.join(", ")}); permitted use: ${l.permittedUse}; approved by ${l.approvedBy ?? "NOT APPROVED"}.`;
+}

@@ -1,0 +1,264 @@
+import { spawnSync } from "node:child_process";
+import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { LanguagePack } from "../src/core/schema.ts";
+import { applyPlan } from "../tools/audio-build/apply.ts";
+import { type AudioBuildConfig, AudioBuildConfigSchema } from "../tools/audio-build/config.ts";
+import { encodeMp3 } from "../tools/audio-build/encode.ts";
+import { recordDryRun, synthesisBlockers } from "../tools/audio-build/guards.ts";
+import { buildPlan, synthesisConfigFor } from "../tools/audio-build/plan.ts";
+import type { Synthesizer } from "../tools/audio-build/synth.ts";
+import { classify, validatePack } from "../tools/validator/validate.ts";
+import { FIXTURE_DIR, loadFixture } from "./helpers.ts";
+
+const TODAY = new Date(2027, 0, 5);
+const config = (over: Partial<AudioBuildConfig> = {}): AudioBuildConfig =>
+  AudioBuildConfigSchema.parse({
+    voices: {
+      default: "xx-XX-Standard-A",
+      byContext: [{ dimensionKey: "formality=casual", voice: "xx-XX-Neural2-B" }],
+      auditionNote: "test",
+    },
+    synthesis: {},
+    pricing: {
+      checkedOn: "2027-01-05",
+      source: "https://cloud.google.com/text-to-speech/pricing",
+      usdPerMillionChars: { Standard: 4, Neural2: 16 },
+    },
+    license: {
+      provider: "Test TTS",
+      termsUrls: ["https://example.com/terms"],
+      checkedOn: "2027-01-05",
+      permittedUse: "test",
+      approvedBy: "Tester",
+    },
+    ...over,
+  });
+
+/** Records calls; "audio" is just the text, so encode is a passthrough. */
+function fakeSynth() {
+  const calls: string[] = [];
+  const synth: Synthesizer = {
+    listVoices: async () => [],
+    synthesize: async (text, voice) => {
+      calls.push(`${voice}:${text}`);
+      return Buffer.from(`${voice}:${text}`);
+    },
+  };
+  return { synth, calls };
+}
+const passthrough = async (b: Buffer) => b;
+
+let dir = "";
+let pack: LanguagePack;
+beforeEach(() => {
+  dir = mkdtempSync(join(tmpdir(), "yan-audio-"));
+  cpSync(FIXTURE_DIR, dir, { recursive: true });
+  pack = loadFixture();
+});
+afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+async function run(p: LanguagePack, c = config()) {
+  const { synth, calls } = fakeSynth();
+  const plan = buildPlan(p, c, dir);
+  const next = await applyPlan(p, plan, c, dir, synth, { encode: passthrough, now: () => TODAY });
+  return { plan, next, calls };
+}
+
+describe("audio plan", () => {
+  it("covers every entry, variant, and combo with context-matched voices", () => {
+    const plan = buildPlan(pack, config(), dir);
+    const entries = Object.values(pack.entries);
+    const variants = entries.flatMap((e) => e.variants ?? []);
+    expect(plan.items).toHaveLength(entries.length + variants.length + 1);
+    const casual = plan.items.find((i) => i.audioId === "a.x.hello.formality-casual");
+    expect(casual?.voiceId).toBe("xx-XX-Neural2-B");
+    expect(plan.items.find((i) => i.audioId === "a.hello")?.voiceId).toBe("xx-XX-Standard-A");
+    expect(plan.items.find((i) => i.kind === "combo")?.native).toBe("قهوا ورید");
+    expect(plan.estimatedUsd).toBeGreaterThan(0);
+    expect(plan.charsByTier.Neural2).toBe([..."سلو"].length);
+  });
+
+  it("refuses voices it cannot price", () => {
+    const c = config();
+    c.voices.default = "xx-XX-Mystery-A";
+    expect(() => buildPlan(pack, c, dir)).toThrow(/Unknown voice tier/);
+  });
+});
+
+describe("apply", () => {
+  it("writes clips and a manifest the validator accepts, then is idempotent", async () => {
+    const { next } = await run(pack);
+    const issues = classify(validatePack(next, { packDir: dir }).issues, "verified");
+    expect(issues.filter((i) => i.code.startsWith("audio") || i.code === "missing-audio")).toEqual(
+      [],
+    );
+    expect(
+      readdirSync(join(dir, "audio")).every((f) => /^[a-f0-9]{16}-[a-f0-9]{8}\.mp3$/.test(f)),
+    ).toBe(true);
+
+    const again = await run(next);
+    expect(again.plan.toSynthesize).toEqual([]);
+    expect(again.calls).toEqual([]);
+  });
+
+  it("regenerates only changed text and removes the stale clip", async () => {
+    const { next } = await run(pack);
+    const oldFile = next.audioManifest["a.c.where"]?.filePath ?? "";
+    const where = next.entries["c.where"];
+    if (where) where.native = "کجا";
+    const second = await run(next);
+    expect(second.calls).toEqual(["xx-XX-Standard-A:کجا"]);
+    expect(existsSync(join(dir, "audio", oldFile))).toBe(false);
+  });
+
+  it("drops records and clips for deleted entries on a full run", async () => {
+    const { next } = await run(pack);
+    const file = next.audioManifest["a.cu.bow"]?.filePath ?? "";
+    delete next.entries["cu.bow"];
+    for (const l of next.lessons) l.entryIds = l.entryIds.filter((id) => id !== "cu.bow");
+    const second = await run(next);
+    expect(second.next.audioManifest["a.cu.bow"]).toBeUndefined();
+    expect(existsSync(join(dir, "audio", file))).toBe(false);
+    const blockers = classify(validatePack(second.next, { packDir: dir }).issues, "draft");
+    expect(blockers.filter((i) => i.severity === "blocker")).toEqual([]);
+  });
+
+  it("does not re-bill clips finished before an interrupted run", async () => {
+    let n = 0;
+    const failing: Synthesizer = {
+      listVoices: async () => [],
+      synthesize: async (text, voice) => {
+        if (++n === 4) throw new Error("network down");
+        return Buffer.from(`${voice}:${text}`);
+      },
+    };
+    const plan = buildPlan(pack, config(), dir);
+    await expect(
+      applyPlan(pack, plan, config(), dir, failing, { encode: passthrough, concurrency: 1 }),
+    ).rejects.toThrow("network down");
+    const retry = await run(pack);
+    expect(retry.calls).toHaveLength(plan.toSynthesize.length - 3);
+  });
+
+  it("an --only run reuses clips shared with out-of-scope items and keeps their records", async () => {
+    const p = loadFixture();
+    const tea = p.entries["v.tea"];
+    if (tea) tea.native = "قهوا";
+    const { next } = await run(p);
+    const coffee = next.audioManifest["a.v.coffee"];
+    delete next.audioManifest["a.v.tea"]; // tea is now "new", but its clip file already exists
+    const { synth, calls } = fakeSynth();
+    const c = config();
+    const plan = buildPlan(next, c, dir, new Set(["v.tea"]));
+    const after = await applyPlan(next, plan, c, dir, synth, { encode: passthrough });
+    expect(calls).toEqual([]);
+    expect(after.audioManifest["a.v.coffee"]).toEqual(coffee);
+    expect(plan.items.find((i) => i.audioId === "a.v.tea")?.state).toBe("new");
+    expect(after.audioManifest["a.v.tea"]?.filePath).toBe(coffee?.filePath);
+    expect(Object.keys(after.audioManifest)).toHaveLength(
+      Object.keys(next.audioManifest).length + 1,
+    );
+  });
+
+  it("regenerates everything when synthesis settings change (amendment A1)", async () => {
+    const { next } = await run(pack);
+    const c = config();
+    c.synthesis.bitrateKbps = 24;
+    expect(buildPlan(next, c, dir).items.every((i) => i.state === "changed")).toBe(true);
+  });
+
+  it("synthesises identical text with the same voice once", async () => {
+    const p = loadFixture();
+    const tea = p.entries["v.tea"];
+    if (tea) tea.native = "قهوا"; // same as v.coffee
+    const { calls, next } = await run(p);
+    expect(calls.filter((c) => c.endsWith(":قهوا"))).toHaveLength(1);
+    expect(next.audioManifest["a.v.tea"]?.filePath).toBe(
+      next.audioManifest["a.v.coffee"]?.filePath,
+    );
+  });
+});
+
+describe("guards", () => {
+  const cache = () => join(dir, "cache");
+
+  it("requires a matching dry-run, today's pricing, and an approved license", () => {
+    const plan = buildPlan(pack, config(), dir);
+    expect(synthesisBlockers(plan, config(), cache(), { today: TODAY })).toEqual([
+      expect.stringMatching(/--dry-run first/),
+    ]);
+    recordDryRun(cache(), plan);
+    expect(synthesisBlockers(plan, config(), cache(), { today: TODAY })).toEqual([]);
+
+    const unapproved = config();
+    delete unapproved.license.approvedBy;
+    expect(synthesisBlockers(plan, unapproved, cache(), { today: new Date(2027, 0, 6) })).toEqual([
+      expect.stringMatching(/Pricing was last checked/),
+      expect.stringMatching(/approvedBy/),
+    ]);
+  });
+
+  it("invalidates the dry-run when the voice changes and stops above US$5", () => {
+    const plan = buildPlan(pack, config(), dir);
+    recordDryRun(cache(), plan);
+    const c = config();
+    c.voices.default = "xx-XX-Neural2-A";
+    c.pricing.usdPerMillionChars.Neural2 = 100_000_000;
+    const changed = buildPlan(pack, c, dir);
+    const blockers = synthesisBlockers(changed, c, cache(), { today: TODAY });
+    expect(blockers).toEqual([
+      expect.stringMatching(/--dry-run first/),
+      expect.stringMatching(/exceeds US\$5/),
+    ]);
+    recordDryRun(cache(), changed);
+    expect(
+      synthesisBlockers(changed, c, cache(), { today: TODAY, budgetOverride: "approved" }),
+    ).toEqual([]);
+  });
+});
+
+const hasFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0;
+
+describe.skipIf(!hasFfmpeg)("ffmpeg encoding", () => {
+  it("produces mono MP3 at the configured bitrate from LINEAR16 WAV", async () => {
+    const wav = spawnSync("ffmpeg", [
+      "-loglevel",
+      "error",
+      "-f",
+      "lavfi",
+      "-i",
+      "anullsrc=r=24000:cl=mono:d=0.6",
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=300:sample_rate=24000:duration=1",
+      "-filter_complex",
+      "[0][1]concat=n=2:v=0:a=1",
+      "-c:a",
+      "pcm_s16le",
+      "-f",
+      "wav",
+      "pipe:1",
+    ]).stdout;
+    const cfg = synthesisConfigFor(config().synthesis);
+    const mp3 = await encodeMp3(wav, cfg);
+    const file = join(dir, "out.mp3");
+    writeFileSync(file, mp3);
+    const probe = spawnSync("ffprobe", [
+      "-v",
+      "error",
+      "-show_entries",
+      "stream=channels,bit_rate,codec_name:format=duration",
+      "-of",
+      "json",
+      file,
+    ]);
+    const info = JSON.parse(probe.stdout.toString());
+    expect(info.streams[0]).toMatchObject({ codec_name: "mp3", channels: 1, bit_rate: "32000" });
+    // Leading silence trimmed: ~1 s of tone plus short pads, not 1.6 s.
+    expect(Number(info.format.duration)).toBeLessThan(1.4);
+  });
+});

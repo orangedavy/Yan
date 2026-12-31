@@ -60,9 +60,26 @@ The shell is built before any real pack data, so language leakage into the shell
 - Number drills without a `promptEntryId` read the digits with the device voice (labelled fallback).
 - Lesson completion unlocks once every drill in the lesson has an explicit answer (right or wrong).
 
+## Audio pipeline (Slice 3)
+
+`npm run audio -- <command>` (`tools/audio-build/`):
+
+- `voices --lang <tag>` — live Google voice list (free).
+- `audition --lang <tag> --voice <a,b> --text-file <f> --yes` — local-only clips in `tools/audio-build/.cache/audition/` (git-ignored).
+- `build --pack <dir> --dry-run` then `build --pack <dir>` — synthesises every entry, variant, and pregenerated combo; assigns `audioId`s; writes content-addressed MP3s (`<textHash16>-<synthHash8>.mp3`), manifest entries with both hashes, and removes stale clips. `--only <ids>` limits scope.
+
+Per-pack settings live in `packs/<pack>/audio.config.json` (tooling config, not pack schema): voices (default + per-context rules), synthesis settings, pricing (rates + `checkedOn`), license (terms URLs, permitted use, `approvedBy`).
+
+A real build refuses unless: a dry-run exists for exactly this text/voice/pricing; `pricing.checkedOn` is today; `license.approvedBy` is set; the estimate is ≤ US$5 (or `--approve-over-budget "<reason>"` after asking Davy). Estimates assume no free tier remains.
+
+Licensing decision (2026-12-31): Davy approved bundling synthesized clips in the public PWA for personal study, based on the Cloud TTS docs statement that created audio may be used "in your applications or media" under the GCP Terms of Service; the Service Specific Terms have no TTS-specific section. Re-check before any wider distribution.
+
+Live voices (2026-12-31): th-TH — 30 Chirp 3: HD (male and female), Neural2-C (female), Standard-A (female); ms-MY — Standard A–D, WaveNet A–D (A/C female, B/D male). A male Thai default needs a Chirp 3: HD voice. Smoke test passed for th-TH-Chirp3-HD-Achird, th-TH-Neural2-C, ms-MY-Wavenet-B (mono, 32 kbps, −16 to −18.5 LUFS, 60–105 ms lead-in).
+
 ## Open flags
 
 - `gcloud` CLI installed (Homebrew `gcloud-cli`). Before Slice 3: `gcloud auth application-default login`, pick/create a project with billing, enable the Cloud Text-to-Speech API.
 - `npm audit`: 4 moderate advisories in build-time `glob`/`minimatch` via `vite-plugin-pwa` → `workbox-build`; not shipped to the app. Fix requires a plugin release; re-check before release.
 - Hosting: GitHub Pages at https://orangedavy.github.io/Yan/ (repo public, deploys on push to main). A public site counts as distribution beyond Davy's devices, so the TTS licensing check (§6.4) must pass before real audio is deployed.
+- Audio: single-pass `loudnorm` on very short clips lands within ~2.5 LU of target; switch to two-pass if levels vary audibly. Pronunciation quality needs Davy's ears in the audition step.
 - Validator interpretations (confirmed by Davy 2026-12-31): date-sensitive culture rules = `calendar_observances` domain; `likelyReplyIds` empty on a step is a warning, but a script with no replies at all blocks at verified; fixtures always validate at draft tier.

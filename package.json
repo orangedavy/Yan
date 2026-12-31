@@ -21,7 +21,8 @@
     "validate:draft": "node tools/validator/cli.ts --tier draft",
     "validate:verified": "node tools/validator/cli.ts --tier verified",
     "check": "npm run typecheck && npm run lint && npm run test && npm run validate:draft",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "audio": "node tools/audio-build/cli.ts"
   },
   "dependencies": {
     "@fontsource/charis-sil": "6.0.2",
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@google-cloud/text-to-speech": "7.3.1",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",

@@ -9,6 +9,7 @@ Spec: `docs/PRD.md` (locked v1.2 + Appendix B amendments). Plan and slice status
 - `npm run dev` · `npm run build` (`YAN_BASE=/Yan/` for a sub-path) · `npm run e2e` (Playwright: builds, previews, runs offline tests)
 - `npm run typecheck` · `npm run lint` · `npm run format` · `npm test`
 - `npm run validate:draft` / `npm run validate:verified` (`--verbose`, `--pack <dir>`, `--json`)
+- `npm run audio -- voices|audition|build` — build-time TTS (see docs/plan.md); always `build --dry-run` first
 - `npm run schema:json` — regenerate `schema/*.schema.json` after editing `src/core/schema.ts`
 - Tools run as TypeScript directly on Node ≥26 (`node file.ts`); use `.ts` import extensions and erasable syntax only (no enums/namespaces).
 
