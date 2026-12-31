@@ -504,6 +504,13 @@ function checkAudio(pack: LanguagePack, options: PackValidationOptions, add: Add
       add("draft", "reference", path, `entryId "${m.entryId}" is not an entry or builder group`);
     if (!declaredIds.has(key))
       add("never", "audio-orphan", path, "clip is not referenced by any item");
+    if (m.source === "recording" && !m.attribution)
+      add(
+        "draft",
+        "audio-attribution",
+        path,
+        "recordings need attribution (author, license, links)",
+      );
     if (m.synthesisConfig && !m.synthesisHash)
       add("draft", "audio-stale", path, "synthesisConfig present without synthesisHash");
   }

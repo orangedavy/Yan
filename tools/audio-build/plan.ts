@@ -23,6 +23,8 @@ export interface PlanItem {
   /** Variant index for kind "variant". */
   variantIndex?: number;
   native: string;
+  /** Commons file title when this clip comes from a human recording (amendment A4). */
+  recording?: string;
   /** IPA of the same text; its syllable count drives the clip quality gate. */
   ipa: string;
   voiceId: string;
@@ -96,11 +98,13 @@ export function buildPlan(
   /** audioIds to re-synthesise even if fresh (e.g. clips that failed `qa`). */
   redo?: ReadonlySet<string>,
 ): Plan {
-  const unknown = config.voices.byEntry
-    .flatMap((r) => r.entryIds)
-    .filter((id) => !pack.entries[id]);
+  const unknown = [
+    ...config.voices.byEntry.flatMap((r) => r.entryIds),
+    ...config.recordings.map((r) => r.entryId),
+  ].filter((id) => !pack.entries[id]);
   if (unknown.length)
-    throw new Error(`voices.byEntry lists unknown entries: ${unknown.join(", ")}`);
+    throw new Error(`voices.byEntry/recordings list unknown entries: ${unknown.join(", ")}`);
+  const recordingFor = new Map(config.recordings.map((r) => [r.entryId, r.commonsFile]));
   const synthesisConfig = synthesisConfigFor(config.synthesis);
   const sHash = synthesisHash(synthesisConfig);
   const defaults = defaultContext(pack.contextDimensions);
@@ -110,7 +114,11 @@ export function buildPlan(
     item: Omit<PlanItem, "textHash" | "synthesisHash" | "filePath" | "state" | "voiceId">,
     context: Record<string, string>,
   ) => {
-    const voiceId = voiceFor(config, context, item.kind === "entry" ? item.ownerId : undefined);
+    const recording = item.kind === "entry" ? recordingFor.get(item.ownerId) : undefined;
+    // The recording's title stands in for the voice, so swapping files changes textHash.
+    const voiceId = recording
+      ? `commons:${recording}`
+      : voiceFor(config, context, item.kind === "entry" ? item.ownerId : undefined);
     const tHash = textHash(item.native, pack.speechLang, voiceId);
     const filePath = `${tHash.slice(0, 16)}-${sHash.slice(0, 8)}.mp3`;
     const existing = pack.audioManifest[item.audioId];
@@ -125,6 +133,7 @@ export function buildPlan(
       statSync(join(packDir, "audio", existing.filePath)).size === existing.bytes;
     items.push({
       ...item,
+      ...(recording ? { recording } : {}),
       voiceId,
       textHash: tHash,
       synthesisHash: sHash,
@@ -196,6 +205,7 @@ export function buildPlan(
   const charsByTier: Partial<Record<VoiceTier, number>> = {};
   let estimatedUsd = 0;
   for (const item of toSynthesize) {
+    if (item.recording) continue; // recordings are free
     const tier = voiceTier(item.voiceId);
     if (!tier) throw new Error(`Unknown voice tier for "${item.voiceId}"; cannot price it.`);
     const rate = config.pricing.usdPerMillionChars[tier];

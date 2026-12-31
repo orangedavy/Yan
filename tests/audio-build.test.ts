@@ -15,6 +15,7 @@ import {
 import { type AudioBuildConfig, AudioBuildConfigSchema } from "../tools/audio-build/config.ts";
 import { recordDryRun, synthesisBlockers } from "../tools/audio-build/guards.ts";
 import { buildPlan, synthesisConfigFor } from "../tools/audio-build/plan.ts";
+import { isAllowedLicense, type RecordingSource } from "../tools/audio-build/recordings.ts";
 import type { Synthesizer } from "../tools/audio-build/synth.ts";
 import { classify, validatePack } from "../tools/validator/validate.ts";
 import { FIXTURE_DIR, loadFixture } from "./helpers.ts";
@@ -197,6 +198,93 @@ describe("apply", () => {
     expect(next.audioManifest["a.v.tea"]?.filePath).toBe(
       next.audioManifest["a.v.coffee"]?.filePath,
     );
+  });
+});
+
+describe("human recordings (amendment A4)", () => {
+  const attribution = {
+    author: "Test Speaker",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Test.wav",
+  };
+  const fakeRecordings = (): RecordingSource & { fetched: string[] } => {
+    const fetched: string[] = [];
+    return {
+      fetched,
+      fetch: async (file) => {
+        fetched.push(file);
+        return { wav: Buffer.from(`rec:${file}`), attribution };
+      },
+    };
+  };
+  const withRecording = () => ({
+    ...config(),
+    recordings: [{ entryId: "c.where", commonsFile: "File:Test.wav" }],
+  });
+
+  it("credits every entry that shares one recording", async () => {
+    const c = {
+      ...config(),
+      recordings: [
+        { entryId: "c.where", commonsFile: "File:Test.wav" },
+        { entryId: "x.slow", commonsFile: "File:Test.wav" },
+      ],
+    };
+    const p = loadFixture();
+    const slow = p.entries["x.slow"];
+    if (slow) slow.native = "کو"; // same text as c.where, so both share one clip file
+    const { synth } = fakeSynth();
+    const next = await applyPlan(p, buildPlan(p, c, dir), c, dir, synth, {
+      process: passthrough,
+      recordings: fakeRecordings(),
+    });
+    expect(next.audioManifest["a.c.where"]?.attribution).toEqual(attribution);
+    expect(next.audioManifest["a.x.slow"]?.attribution).toEqual(attribution);
+  });
+
+  it("accepts only open licenses", () => {
+    expect(["CC0", "CC BY 4.0", "CC BY-SA 3.0", "Public domain"].every(isAllowedLicense)).toBe(
+      true,
+    );
+    expect(["CC BY-NC 4.0", "CC BY-ND 4.0", "All rights reserved"].some(isAllowedLicense)).toBe(
+      false,
+    );
+  });
+
+  it("uses the recording instead of TTS, at no cost, and records attribution", async () => {
+    const c = withRecording();
+    const plan = buildPlan(pack, c, dir);
+    const item = plan.items.find((i) => i.audioId === "a.c.where");
+    expect(item).toMatchObject({ recording: "File:Test.wav", voiceId: "commons:File:Test.wav" });
+    expect(plan.charsByTier.Standard).toBe(
+      buildPlan(pack, config(), dir).charsByTier.Standard! - [..."کو"].length,
+    );
+    const { synth, calls } = fakeSynth();
+    const rec = fakeRecordings();
+    const next = await applyPlan(pack, plan, c, dir, synth, {
+      process: passthrough,
+      recordings: rec,
+    });
+    expect(rec.fetched).toEqual(["File:Test.wav"]);
+    expect(calls.some((x) => x.endsWith(":کو"))).toBe(false);
+    expect(next.audioManifest["a.c.where"]).toMatchObject({ source: "recording", attribution });
+    const blockers = classify(validatePack(next, { packDir: dir }).issues, "draft");
+    expect(blockers.filter((i) => i.severity === "blocker")).toEqual([]);
+  });
+
+  it("blocks a recording without attribution", async () => {
+    const c = withRecording();
+    const { synth } = fakeSynth();
+    const next = await applyPlan(pack, buildPlan(pack, c, dir), c, dir, synth, {
+      process: passthrough,
+      recordings: fakeRecordings(),
+    });
+    delete next.audioManifest["a.c.where"]?.attribution;
+    const codes = classify(validatePack(next, { packDir: dir }).issues, "draft")
+      .filter((i) => i.severity === "blocker")
+      .map((i) => i.code);
+    expect(codes).toEqual(["audio-attribution"]);
   });
 });
 

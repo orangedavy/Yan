@@ -96,7 +96,7 @@ async function build() {
   console.log(formatPlan(plan, config));
 
   const synth = await googleSynthesizer();
-  const usedVoices = [...new Set(plan.items.map((i) => i.voiceId))];
+  const usedVoices = [...new Set(plan.items.filter((i) => !i.recording).map((i) => i.voiceId))];
   const live = new Set((await synth.listVoices(pack.speechLang)).map((v) => v.name));
   const missing = usedVoices.filter((v) => !live.has(v));
   if (missing.length)
@@ -140,7 +140,13 @@ async function qa() {
       plan.synthesisConfig.sampleRateHertz,
     );
     try {
-      await checkTake(wav, true, item.ipa, pitchCheckFor(config, clip.voiceId));
+      // Human recordings are the reference; only TTS gets the tone check.
+      await checkTake(
+        wav,
+        true,
+        item.ipa,
+        clip.source === "recording" ? undefined : pitchCheckFor(config, clip.voiceId),
+      );
     } catch (e) {
       if (!(e instanceof ClipQualityError)) throw e;
       failed.push(item.audioId);

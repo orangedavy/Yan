@@ -53,7 +53,11 @@
       "max": 20
     },
     "formationRule": "Tens word then unit word (fixture).",
-    "baseEntryIds": ["n.1", "n.2", "n.10"],
+    "baseEntryIds": [
+      "n.1",
+      "n.2",
+      "n.10"
+    ],
     "status": "draft"
   },
   "lessons": [
@@ -66,8 +70,13 @@
       "layer": "sounds",
       "estimatedMinutes": 6,
       "prerequisiteLessonIds": [],
-      "entryIds": ["s.ba", "s.pa"],
-      "drillIds": ["d.mp"]
+      "entryIds": [
+        "s.ba",
+        "s.pa"
+      ],
+      "drillIds": [
+        "d.mp"
+      ]
     },
     {
       "id": "l.2",
@@ -77,9 +86,18 @@
       "title": "Reading right to left",
       "layer": "script",
       "estimatedMinutes": 7,
-      "prerequisiteLessonIds": ["l.1"],
-      "entryIds": ["sc.alif", "n.1", "n.2", "n.10"],
-      "drillIds": ["d.num"]
+      "prerequisiteLessonIds": [
+        "l.1"
+      ],
+      "entryIds": [
+        "sc.alif",
+        "n.1",
+        "n.2",
+        "n.10"
+      ],
+      "drillIds": [
+        "d.num"
+      ]
     },
     {
       "id": "l.3",
@@ -89,8 +107,12 @@
       "title": "Saying no",
       "layer": "patterns",
       "estimatedMinutes": 8,
-      "prerequisiteLessonIds": ["l.2"],
-      "entryIds": ["p.not"],
+      "prerequisiteLessonIds": [
+        "l.2"
+      ],
+      "entryIds": [
+        "p.not"
+      ],
       "drillIds": []
     },
     {
@@ -101,9 +123,18 @@
       "title": "Want and where",
       "layer": "chunks",
       "estimatedMinutes": 5,
-      "prerequisiteLessonIds": ["l.3"],
-      "entryIds": ["c.want", "c.where", "v.coffee", "v.tea"],
-      "drillIds": ["d.dict"]
+      "prerequisiteLessonIds": [
+        "l.3"
+      ],
+      "entryIds": [
+        "c.want",
+        "c.where",
+        "v.coffee",
+        "v.tea"
+      ],
+      "drillIds": [
+        "d.dict"
+      ]
     },
     {
       "id": "l.5",
@@ -113,9 +144,19 @@
       "title": "Ordering a drink",
       "layer": "scripts",
       "estimatedMinutes": 6,
-      "prerequisiteLessonIds": ["l.4"],
-      "entryIds": ["x.hello", "x.slow", "x.repeat", "x.write", "x.point"],
-      "drillIds": ["d.prod"]
+      "prerequisiteLessonIds": [
+        "l.4"
+      ],
+      "entryIds": [
+        "x.hello",
+        "x.slow",
+        "x.repeat",
+        "x.write",
+        "x.point"
+      ],
+      "drillIds": [
+        "d.prod"
+      ]
     },
     {
       "id": "l.6",
@@ -125,9 +166,16 @@
       "title": "What you'll hear",
       "layer": "replies",
       "estimatedMinutes": 7,
-      "prerequisiteLessonIds": ["l.5"],
-      "entryIds": ["r.yes", "r.soldout"],
-      "drillIds": ["d.reply"]
+      "prerequisiteLessonIds": [
+        "l.5"
+      ],
+      "entryIds": [
+        "r.yes",
+        "r.soldout"
+      ],
+      "drillIds": [
+        "d.reply"
+      ]
     },
     {
       "id": "l.7",
@@ -137,8 +185,12 @@
       "title": "Greeting customs",
       "layer": "culture",
       "estimatedMinutes": 8,
-      "prerequisiteLessonIds": ["l.6"],
-      "entryIds": ["cu.bow"],
+      "prerequisiteLessonIds": [
+        "l.6"
+      ],
+      "entryIds": [
+        "cu.bow"
+      ],
       "drillIds": []
     },
     {
@@ -149,9 +201,15 @@
       "title": "Mixed review",
       "layer": "drills",
       "estimatedMinutes": 5,
-      "prerequisiteLessonIds": ["l.7"],
+      "prerequisiteLessonIds": [
+        "l.7"
+      ],
       "entryIds": [],
-      "drillIds": ["d.mp", "d.num", "d.reply"]
+      "drillIds": [
+        "d.mp",
+        "d.num",
+        "d.reply"
+      ]
     }
   ],
   "entries": {
@@ -247,7 +305,9 @@
       "layer": "chunks",
       "depth": "core",
       "status": "draft",
-      "informalSpellings": ["koo"]
+      "informalSpellings": [
+        "koo"
+      ]
     },
     "v.coffee": {
       "id": "v.coffee",
@@ -373,9 +433,17 @@
       "id": "sr.voicing",
       "title": "b vs p",
       "depth": "core",
-      "contrastWith": ["english", "mandarin"],
+      "contrastWith": [
+        "english",
+        "mandarin"
+      ],
       "explanation": "Fixture contrast: voicing distinguishes words.",
-      "minimalPairEntryIds": [["s.ba", "s.pa"]],
+      "minimalPairEntryIds": [
+        [
+          "s.ba",
+          "s.pa"
+        ]
+      ],
       "status": "draft"
     },
     {
@@ -394,7 +462,10 @@
       "title": "Right-to-left, joined letters",
       "depth": "script",
       "explanation": "Letters join within a word.",
-      "exampleEntryIds": ["sc.alif", "x.hello"],
+      "exampleEntryIds": [
+        "sc.alif",
+        "x.hello"
+      ],
       "status": "draft"
     }
   ],
@@ -404,8 +475,12 @@
       "title": "Negation",
       "formula": "VERB + na",
       "explanation": "Put na after the verb.",
-      "exampleEntryIds": ["c.want"],
-      "negationEntryIds": ["p.not"],
+      "exampleEntryIds": [
+        "c.want"
+      ],
+      "negationEntryIds": [
+        "p.not"
+      ],
       "status": "draft"
     }
   ],
@@ -419,22 +494,34 @@
           "stepOrder": 1,
           "label": "Greet",
           "sayEntryId": "x.hello",
-          "likelyReplyIds": ["x.hello"],
-          "repairIds": ["x.repeat"]
+          "likelyReplyIds": [
+            "x.hello"
+          ],
+          "repairIds": [
+            "x.repeat"
+          ]
         },
         {
           "stepOrder": 2,
           "label": "Ask",
           "sayEntryId": "c.want",
-          "likelyReplyIds": ["r.yes", "r.soldout"],
-          "repairIds": ["x.slow", "x.repeat"]
+          "likelyReplyIds": [
+            "r.yes",
+            "r.soldout"
+          ],
+          "repairIds": [
+            "x.slow",
+            "x.repeat"
+          ]
         },
         {
           "stepOrder": 3,
           "label": "Exit",
           "sayEntryId": "x.hello",
           "likelyReplyIds": [],
-          "repairIds": ["x.repeat"]
+          "repairIds": [
+            "x.repeat"
+          ]
         }
       ]
     },
@@ -447,29 +534,45 @@
           "stepOrder": 1,
           "label": "Slower",
           "sayEntryId": "x.slow",
-          "likelyReplyIds": ["r.yes"],
-          "repairIds": ["x.repeat"]
+          "likelyReplyIds": [
+            "r.yes"
+          ],
+          "repairIds": [
+            "x.repeat"
+          ]
         },
         {
           "stepOrder": 2,
           "label": "Again",
           "sayEntryId": "x.repeat",
-          "likelyReplyIds": ["r.yes"],
-          "repairIds": ["x.slow"]
+          "likelyReplyIds": [
+            "r.yes"
+          ],
+          "repairIds": [
+            "x.slow"
+          ]
         },
         {
           "stepOrder": 3,
           "label": "Write",
           "sayEntryId": "x.write",
-          "likelyReplyIds": ["r.yes"],
-          "repairIds": ["x.repeat"]
+          "likelyReplyIds": [
+            "r.yes"
+          ],
+          "repairIds": [
+            "x.repeat"
+          ]
         },
         {
           "stepOrder": 4,
           "label": "Point",
           "sayEntryId": "x.point",
-          "likelyReplyIds": ["r.yes"],
-          "repairIds": ["x.repeat"]
+          "likelyReplyIds": [
+            "r.yes"
+          ],
+          "repairIds": [
+            "x.repeat"
+          ]
         }
       ]
     }
@@ -498,7 +601,10 @@
         {
           "slotId": "item",
           "label": "Item",
-          "optionEntryIds": ["v.coffee", "v.tea"]
+          "optionEntryIds": [
+            "v.coffee",
+            "v.tea"
+          ]
         }
       ],
       "pregeneratedCombos": [
@@ -618,7 +724,10 @@
       "id": "d.mp",
       "type": "minimal_pair",
       "promptEntryId": "s.ba",
-      "choiceEntryIds": ["s.ba", "s.pa"]
+      "choiceEntryIds": [
+        "s.ba",
+        "s.pa"
+      ]
     },
     {
       "id": "d.num",
@@ -631,7 +740,10 @@
       "id": "d.reply",
       "type": "reply_comprehension",
       "promptEntryId": "r.soldout",
-      "choiceEntryIds": ["r.yes", "r.soldout"]
+      "choiceEntryIds": [
+        "r.yes",
+        "r.soldout"
+      ]
     },
     {
       "id": "d.dict",
@@ -667,7 +779,14 @@
         "channels": 1,
         "trimSilence": false
       },
-      "synthesisHash": "adf7e2c869aba40521f1feec1d77ba5b104034f17683bc39aa847ac93a5b911f"
+      "synthesisHash": "adf7e2c869aba40521f1feec1d77ba5b104034f17683bc39aa847ac93a5b911f",
+      "source": "recording",
+      "attribution": {
+        "author": "Fixture Speaker",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://example.org/fixture/hello"
+      }
     },
     "a.combo.coffee": {
       "audioId": "a.combo.coffee",

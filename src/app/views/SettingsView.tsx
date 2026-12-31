@@ -20,7 +20,14 @@ const PERSIST_TEXT: Record<PersistStatus, string> = {
 };
 
 export function SettingsView({ packs, onSwitchPack, persist, onImported, bundleSummary }: Props) {
-  const { meta, state, update } = usePack();
+  const { meta, pack, state, update } = usePack();
+  const credits = [
+    ...new Map(
+      Object.values(pack.audioManifest).flatMap((m) =>
+        m.attribution ? [[m.attribution.sourceUrl, m.attribution] as const] : [],
+      ),
+    ).values(),
+  ];
   const [message, setMessage] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -155,6 +162,29 @@ export function SettingsView({ packs, onSwitchPack, persist, onImported, bundleS
         </p>
       </section>
 
+      {credits.length > 0 && (
+        <section>
+          <h2>Audio credits</h2>
+          <p className="note">
+            Clips marked “Native speaker” are openly licensed recordings, trimmed and
+            level-adjusted.
+          </p>
+          <ul className="credits">
+            {credits.map((c) => (
+              <li key={c.sourceUrl}>
+                <a href={c.sourceUrl} target="_blank" rel="noreferrer">
+                  {c.author}
+                </a>
+                ,{" "}
+                <a href={c.licenseUrl} target="_blank" rel="noreferrer">
+                  {c.license}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section>
         <h2>About</h2>
         <p className="note">
@@ -162,8 +192,8 @@ export function SettingsView({ packs, onSwitchPack, persist, onImported, bundleS
           routine transactions. It is not a fluency course.
         </p>
         <p className="note">
-          All audio is synthetic practice audio. Items marked “Unverified” have not yet been checked
-          against a named source or a competent speaker.
+          Audio is synthetic practice audio unless marked “Native speaker”. Items marked
+          “Unverified” have not yet been checked against a named source or a competent speaker.
         </p>
         <p className="note">
           Works fully offline once installed. Fonts: Noto Sans and Charis SIL, SIL Open Font License

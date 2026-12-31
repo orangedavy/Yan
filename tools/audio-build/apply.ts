@@ -16,6 +16,7 @@ import type { AudioManifestEntry, LanguagePack } from "../../src/core/schema.ts"
 import { ClipQualityError, processClip } from "./clip.ts";
 import { type AudioBuildConfig, licenseNote } from "./config.ts";
 import type { Plan } from "./plan.ts";
+import { type Attribution, commonsSource, type RecordingSource } from "./recordings.ts";
 import type { Synthesizer } from "./synth.ts";
 
 /** Generative voices vary per call, so a rejected take is re-synthesised up to this many times. */
@@ -29,11 +30,28 @@ export function pitchCheckFor(config: AudioBuildConfig, voiceId: string) {
   };
 }
 
+function recordingFields(
+  attribution: Attribution | undefined,
+  config: AudioBuildConfig,
+  note: string,
+) {
+  if (!attribution) return { provider: config.license.provider, licenseNote: note };
+  return {
+    provider: "Wikimedia Commons (openly licensed recording)",
+    licenseNote: `${attribution.license}, ${attribution.author}, ${attribution.sourceUrl}; trimmed and level-adjusted`,
+    source: "recording" as const,
+    attribution,
+  };
+}
+
 export interface ApplyOptions {
   concurrency?: number;
   log?: (line: string) => void;
   now?: () => Date;
   process?: typeof processClip;
+  recordings?: RecordingSource;
+  /** Where downloaded recordings are cached (default: tools/audio-build/.cache). */
+  cacheDir?: string;
 }
 
 async function pool<T>(items: readonly T[], size: number, run: (item: T) => Promise<void>) {
@@ -57,6 +75,10 @@ export async function applyPlan(
 ): Promise<LanguagePack> {
   const log = options.log ?? (() => {});
   const process = options.process ?? processClip;
+  const recordings =
+    options.recordings ?? commonsSource(options.cacheDir ?? join(import.meta.dirname, ".cache"));
+  /** Keyed by recording title: entries sharing a recording share one fetch. */
+  const attributions = new Map<string, Attribution>();
   const audioDir = join(packDir, "audio");
   mkdirSync(audioDir, { recursive: true });
 
@@ -67,7 +89,22 @@ export async function applyPlan(
   await pool(plan.toSynthesize, options.concurrency ?? 3, async (item) => {
     let mp3: Buffer | null = null;
     let reason = "";
-    for (let take = 1; take <= MAX_TAKES && !mp3; take++) {
+    if (item.recording) {
+      // Human recordings cannot be retaken: process once (trim + gain), no tone check.
+      const { wav, attribution } = await recordings.fetch(
+        item.recording,
+        plan.synthesisConfig.sampleRateHertz,
+      );
+      attributions.set(item.recording, attribution);
+      try {
+        mp3 = await process(wav, plan.synthesisConfig);
+      } catch (e) {
+        if (!(e instanceof ClipQualityError)) throw e;
+        failures.push(`${item.audioId} (${item.recording}): ${e.message}`);
+        return;
+      }
+    }
+    for (let take = 1; !item.recording && take <= MAX_TAKES && !mp3; take++) {
       takes++;
       const wav = await synth.synthesize(
         item.native,
@@ -138,8 +175,11 @@ export async function applyPlan(
             entryId: item.ownerId,
             textHash: item.textHash,
             voiceId: item.voiceId,
-            provider: config.license.provider,
-            licenseNote: note,
+            ...recordingFields(
+              item.recording ? attributions.get(item.recording) : undefined,
+              config,
+              note,
+            ),
             format: "mp3",
             filePath: item.filePath,
             bytes: statSync(file).size,

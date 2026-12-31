@@ -12,6 +12,92 @@
     "loudnessLufs": -16,
     "trimSilence": true
   },
+  "recordings": [
+    {
+      "entryId": "s.khao-rice",
+      "commonsFile": "File:Th-ข้าว.oga"
+    },
+    {
+      "entryId": "s.kai",
+      "commonsFile": "File:LL-Q9217 (tha)-咽頭べさ-ไก่.wav"
+    },
+    {
+      "entryId": "s.khai",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-ไข่.wav"
+    },
+    {
+      "entryId": "s.ta",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-ตา.wav"
+    },
+    {
+      "entryId": "n.1",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-หนึ่ง.wav"
+    },
+    {
+      "entryId": "n.2",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-สอง.wav"
+    },
+    {
+      "entryId": "n.3",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-สาม.wav"
+    },
+    {
+      "entryId": "n.4",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-สี่.wav"
+    },
+    {
+      "entryId": "n.5",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-ห้า.wav"
+    },
+    {
+      "entryId": "n.6",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-หก.wav"
+    },
+    {
+      "entryId": "n.7",
+      "commonsFile": "File:LL-Q9217 (tha)-Thas (Thas Tayapongsak)-เจ็ด.wav"
+    },
+    {
+      "entryId": "n.8",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-แปด.wav"
+    },
+    {
+      "entryId": "n.9",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-เก้า.wav"
+    },
+    {
+      "entryId": "n.10",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-สิบ.wav"
+    },
+    {
+      "entryId": "p.phom",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-ผม.wav"
+    },
+    {
+      "entryId": "p.chan",
+      "commonsFile": "File:Th-ฉัน.ogg"
+    },
+    {
+      "entryId": "p.khun",
+      "commonsFile": "File:Th-คุณ.ogg"
+    },
+    {
+      "entryId": "c.mi",
+      "commonsFile": "File:LL-Q9217 (tha)-咽頭べさ-มี.wav"
+    },
+    {
+      "entryId": "v.namtan",
+      "commonsFile": "File:LL-Q9217 (tha)-咽頭べさ-น้ำตาล.wav"
+    },
+    {
+      "entryId": "v.namkhaeng",
+      "commonsFile": "File:LL-Q9217 (tha)-Patsagorn Y.-น้ำแข็ง.wav"
+    },
+    {
+      "entryId": "r.mi",
+      "commonsFile": "File:LL-Q9217 (tha)-咽頭べさ-มี.wav"
+    }
+  ],
   "qa": {
     "checkTones": true,
     "referenceF0Hz": {},

@@ -166,7 +166,7 @@ test("works offline after install: navigate, audio, search, Show-to-Local", asyn
   await page.getByRole("button", { name: "Use" }).click();
   await page.getByRole("button", { name: /Order a drink/ }).click();
   const hello = page.locator("[data-entry-id='x.hello']").first();
-  await hello.locator("[data-audio-source='bundled']").click();
+  await hello.locator("[data-audio-source='recording']").click();
   await expect(hello.locator(".audio-message")).toBeEmpty();
   const clipOk = await page.evaluate(async () => {
     const res = await fetch("packs/fixture-rtl-stub/audio/hello.mp3");
@@ -194,6 +194,19 @@ test("reset keeps Settings mounted and confirms the result", async ({ page }) =>
   await expect(page.getByText("Progress reset.")).toBeVisible();
   await page.getByRole("button", { name: "Learn" }).click();
   await expect(page.getByText("0 of 8 lessons complete")).toBeVisible();
+});
+
+test("recordings are labelled and credited (amendment A4)", async ({ page }) => {
+  await open(page, "use");
+  await page.getByRole("button", { name: /Order a drink/ }).click();
+  const hello = page.locator("[data-entry-id='x.hello']").first();
+  await expect(hello.getByText("Native speaker")).toBeVisible();
+  await page.getByRole("button", { name: "Settings" }).click();
+  const credits = page
+    .getByRole("region", { name: "Audio credits" })
+    .or(page.locator("section", { hasText: "Audio credits" }));
+  await expect(credits.getByRole("link", { name: "Fixture Speaker" })).toBeVisible();
+  await expect(credits.getByRole("link", { name: "CC0" })).toBeVisible();
 });
 
 test("honesty: no comprehension claim anywhere in the UI", async ({ page }) => {

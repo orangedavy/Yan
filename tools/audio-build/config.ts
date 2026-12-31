@@ -36,6 +36,15 @@ export const AudioBuildConfigSchema = z.strictObject({
     loudnessLufs: z.number().min(-30).max(-10).default(-16),
     trimSilence: z.boolean().default(true),
   }),
+  /**
+   * Amendment A4: openly licensed human recordings used instead of TTS for an entry's
+   * base form (e.g. Wikimedia Commons "File:…" titles from Lingua Libre).
+   */
+  recordings: z
+    .array(
+      z.strictObject({ entryId: z.string().min(1), commonsFile: z.string().startsWith("File:") }),
+    )
+    .default([]),
   /** Optional acoustic checks on every take (see clip.ts). */
   qa: z
     .strictObject({

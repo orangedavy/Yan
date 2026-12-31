@@ -22,7 +22,13 @@ export function usePlayback(text: string, audioId?: string, rate?: number) {
       : await playDevice(text, meta.speechLang, playbackRate);
     setMessage(MESSAGES[result] ?? "");
   }, [clip, meta, playbackRate, text]);
-  return { play, message, bundled: clip !== undefined, playbackRate };
+  return {
+    play,
+    message,
+    bundled: clip !== undefined,
+    recording: clip?.source === "recording",
+    playbackRate,
+  };
 }
 
 interface Props {
@@ -35,8 +41,13 @@ interface Props {
 }
 
 export function AudioButton({ text, audioId, label, rate }: Props) {
-  const { play, message, bundled, playbackRate } = usePlayback(text, audioId, rate);
-  const source = bundled ? "practice audio" : "device voice, fallback";
+  const { play, message, bundled, recording, playbackRate } = usePlayback(text, audioId, rate);
+  const source = recording
+    ? "native speaker recording"
+    : bundled
+      ? "practice audio"
+      : "device voice, fallback";
+  const shortLabel = recording ? "Native speaker" : bundled ? "Practice audio" : "Fallback voice";
   return (
     <span className="audio">
       <button
@@ -44,11 +55,11 @@ export function AudioButton({ text, audioId, label, rate }: Props) {
         className="icon-button"
         onClick={play}
         aria-label={`Play “${label}” (${source}, ${playbackRate}×)`}
-        data-audio-source={bundled ? "bundled" : "device"}
+        data-audio-source={recording ? "recording" : bundled ? "bundled" : "device"}
       >
         <span aria-hidden="true">▶</span>
       </button>
-      <span className="audio-source">{bundled ? "Practice audio" : "Fallback voice"}</span>
+      <span className="audio-source">{shortLabel}</span>
       <span role="status" className="audio-message">
         {message}
       </span>

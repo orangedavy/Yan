@@ -257,6 +257,17 @@ export const AudioManifestEntrySchema = z.strictObject({
   filePath: text,
   bytes: z.int().positive(),
   generatedAt: z.iso.datetime(),
+  /** Amendment A4: "recording" = openly licensed human recording; absent = TTS. */
+  source: z.enum(["tts", "recording"]).optional(),
+  /** Amendment A4: required for recordings (credit, license, links). */
+  attribution: z
+    .strictObject({
+      author: text,
+      license: text,
+      licenseUrl: z.url(),
+      sourceUrl: z.url(),
+    })
+    .optional(),
   synthesisConfig: SynthesisConfigSchema.optional(),
   synthesisHash: z
     .string()
