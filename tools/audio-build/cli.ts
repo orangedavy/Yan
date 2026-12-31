@@ -1,8 +1,8 @@
 /**
  * Build-time audio pipeline (PRD §6.4).
  *
- *   node tools/audio-build/cli.ts voices --lang <bcp47>
- *   node tools/audio-build/cli.ts audition --lang <bcp47> --voice <name>[,<name>…] --text-file <file> [--yes]
+ *   node tools/audio-build/cli.ts voices --lang <bcp47> [--provider google|azure]
+ *   node tools/audio-build/cli.ts audition [--provider google|azure] --lang <bcp47> --voice <name>[,<name>…] --text-file <file> [--yes]
  *   node tools/audio-build/cli.ts build --pack <dir> --dry-run [--only <id,…>]
  *   node tools/audio-build/cli.ts build --pack <dir> [--only <id,…>] [--redo <audioId,…>] [--approve-over-budget "<reason>"]
  *   node tools/audio-build/cli.ts qa --pack <dir>   (re-check shipped clips; prints a --redo list)
@@ -12,6 +12,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { LanguagePackSchema } from "../../src/core/schema.ts";
 import { applyPlan, pitchCheckFor } from "./apply.ts";
+import { azureSynthesizer } from "./azure.ts";
 import { ClipQualityError, checkTake, decodeToWav, processClip } from "./clip.ts";
 import { AudioBuildConfigSchema, loadAudioConfig, voiceTier } from "./config.ts";
 import { BUDGET_USD, formatPlan, recordDryRun, synthesisBlockers } from "./guards.ts";
@@ -23,6 +24,7 @@ const CACHE_DIR = resolve(import.meta.dirname, ".cache");
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
+    provider: { type: "string", default: "google" },
     lang: { type: "string" },
     voice: { type: "string" },
     "text-file": { type: "string" },
@@ -40,9 +42,16 @@ function fail(message: string): never {
   process.exit(1);
 }
 
+/** `voices` and `audition` can query either provider; `build` is Google only (PRD §6.4). */
+async function providerSynth() {
+  if (values.provider === "google") return googleSynthesizer();
+  if (values.provider === "azure") return azureSynthesizer();
+  return fail(`Unknown --provider "${values.provider}" (google or azure)`);
+}
+
 async function voices() {
   const lang = values.lang ?? fail("--lang is required");
-  const list = await (await googleSynthesizer()).listVoices(lang);
+  const list = await (await providerSynth()).listVoices(lang);
   const rows = list
     .filter((v) => v.languageCodes.includes(lang))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -72,7 +81,7 @@ async function audition() {
   if (!values.yes)
     fail("Re-run with --yes to synthesise (audition clips are local only, never shipped).");
 
-  const synth = await googleSynthesizer();
+  const synth = await providerSynth();
   const cfg = synthesisConfigFor(AudioBuildConfigSchema.shape.synthesis.parse({}));
   for (const name of names) {
     const dir = join(CACHE_DIR, "audition", name);

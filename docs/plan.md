@@ -100,6 +100,13 @@ Live voices (2026-12-31): th-TH — 30 Chirp 3: HD (male and female), Neural2-C 
 - Malay Standard voices are deterministic and stable on short words; Thai Neural2/Standard are similar but female-only, so Thai male speech must use Chirp 3: HD and rely on the gate.
 - Verified tier now blocks only on `draft-status` (Thai 223, Malay 126 items).
 
+## Azure audition (2026-12-31, not shipped)
+
+- Davy asked for a more reliable source and registered Azure Speech (S0, `westus2`; US$15/1M neural characters). Credentials live in `~/.config/yan/azure-speech.env` (outside the repo). `npm run audio -- voices|audition --provider azure` works; `build` is still Google only.
+- Davy will publish for personal use only for now and asked not to pursue licensing further; revisit before any wider distribution (the site itself is publicly reachable).
+- Azure Neural voices are effectively deterministic (5 takes: identical duration and pitch, bytes differ). Pitch check pass on tone words: Premwadee 29/35, Achara 28/35, Niwat (male) 23/34; HD/MAI voices 19–27/35. Native-speaker recordings pass 13/15, so treat flags as hints.
+- Switching the shipped audio needs Davy's voice choice and a PRD amendment (provider is locked to Google in §6.4).
+
 ## Open flags
 
 - `gcloud` CLI installed (Homebrew `gcloud-cli`). Before Slice 3: `gcloud auth application-default login`, pick/create a project with billing, enable the Cloud Text-to-Speech API.
