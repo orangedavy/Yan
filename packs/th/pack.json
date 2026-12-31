@@ -7528,6 +7528,10 @@
       "voiceId": "commons:File:LL-Q9217 (tha)-咽頭べさ-มี.wav",
       "provider": "Wikimedia Commons (openly licensed recording)",
       "licenseNote": "CC BY-SA 4.0, Speaker: 咽頭べさ Recorder: 咽頭べさ, https://commons.wikimedia.org/wiki/File:LL-Q9217_(tha)-%E5%92%BD%E9%A0%AD%E3%81%B9%E3%81%95-%E0%B8%A1%E0%B8%B5.wav; trimmed and level-adjusted",
+      "format": "mp3",
+      "filePath": "6bfe4d277937e4e8-7261e7b7.mp3",
+      "bytes": 3021,
+      "generatedAt": "2026-12-31T19:46:10.073Z",
       "source": "recording",
       "attribution": {
         "author": "Speaker: 咽頭べさ Recorder: 咽頭べさ",
@@ -7535,10 +7539,6 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9217_(tha)-%E5%92%BD%E9%A0%AD%E3%81%B9%E3%81%95-%E0%B8%A1%E0%B8%B5.wav"
       },
-      "format": "mp3",
-      "filePath": "6bfe4d277937e4e8-7261e7b7.mp3",
-      "bytes": 3021,
-      "generatedAt": "2026-12-31T19:46:10.073Z",
       "synthesisConfig": {
         "pipelineVersion": "yan-audio-2",
         "requestEncoding": "LINEAR16",
@@ -8946,6 +8946,10 @@
       "voiceId": "commons:File:LL-Q9217 (tha)-咽頭べさ-มี.wav",
       "provider": "Wikimedia Commons (openly licensed recording)",
       "licenseNote": "CC BY-SA 4.0, Speaker: 咽頭べさ Recorder: 咽頭べさ, https://commons.wikimedia.org/wiki/File:LL-Q9217_(tha)-%E5%92%BD%E9%A0%AD%E3%81%B9%E3%81%95-%E0%B8%A1%E0%B8%B5.wav; trimmed and level-adjusted",
+      "format": "mp3",
+      "filePath": "6bfe4d277937e4e8-7261e7b7.mp3",
+      "bytes": 3021,
+      "generatedAt": "2026-12-31T19:46:10.073Z",
       "source": "recording",
       "attribution": {
         "author": "Speaker: 咽頭べさ Recorder: 咽頭べさ",
@@ -8953,10 +8957,6 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:LL-Q9217_(tha)-%E5%92%BD%E9%A0%AD%E3%81%B9%E3%81%95-%E0%B8%A1%E0%B8%B5.wav"
       },
-      "format": "mp3",
-      "filePath": "6bfe4d277937e4e8-7261e7b7.mp3",
-      "bytes": 3021,
-      "generatedAt": "2026-12-31T19:46:10.073Z",
       "synthesisConfig": {
         "pipelineVersion": "yan-audio-2",
         "requestEncoding": "LINEAR16",
@@ -9504,8 +9504,8 @@
       "licenseNote": "Google Cloud Text-to-Speech; terms checked 2026-12-31 (https://cloud.google.com/text-to-speech/quotas, https://cloud.google.com/terms/service-terms, https://cloud.google.com/terms/); permitted use: Synthesized practice clips bundled in the Yán PWA (public GitHub Pages site) for personal language study; Cloud TTS docs state created audio may be used in applications or media under the GCP Terms of Service. Re-check before wider distribution.; approved by Davy (2026-12-31).",
       "format": "mp3",
       "filePath": "6662c38133a3c316-7261e7b7.mp3",
-      "bytes": 3885,
-      "generatedAt": "2026-12-31T09:43:13.000Z",
+      "bytes": 3789,
+      "generatedAt": "2026-12-31T19:47:35.108Z",
       "synthesisConfig": {
         "pipelineVersion": "yan-audio-2",
         "requestEncoding": "LINEAR16",
@@ -9529,7 +9529,7 @@
       "format": "mp3",
       "filePath": "db4fca507b5a2d72-7261e7b7.mp3",
       "bytes": 3309,
-      "generatedAt": "2026-12-31T09:43:13.000Z",
+      "generatedAt": "2026-12-31T19:47:35.108Z",
       "synthesisConfig": {
         "pipelineVersion": "yan-audio-2",
         "requestEncoding": "LINEAR16",
