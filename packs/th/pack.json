@@ -1,0 +1,4249 @@
+{
+  "$schema": "../../schema/language-pack.schema.json",
+  "id": "th",
+  "languageName": "Thai",
+  "nativeName": "ภาษาไทย",
+  "speechLang": "th-TH",
+  "scriptDirection": "ltr",
+  "romanizationSystem": "RTGS (Royal Thai General System of Transcription)",
+  "version": "0.1.0",
+  "lastReviewed": "2026-12-31",
+  "sources": [
+    {
+      "title": "Royal Institute of Thailand, Principles of Romanization for Thai Script by Transcription Method (RTGS), English version, UNGEGN 2002",
+      "url": "https://unstats.un.org/unsd/geoinfo/UNGEGN/docs/8th-uncsgn-docs/inf/8th_UNCSGN_econf.94_INF.41.pdf",
+      "dateChecked": "2026-12-31"
+    },
+    {
+      "title": "Office of the Royal Society, RTGS principles (Thai PDF)",
+      "url": "https://www.orst.go.th/FILEROOM/CABROYINWEB/DRAWER004/GENERAL/DATA0000/00000763.PDF",
+      "dateChecked": "2026-12-31"
+    },
+    {
+      "title": "Tingsabadh, M. R. K. & Abramson, A. S. (1993). Thai. Journal of the International Phonetic Association 23(1), 24-28",
+      "url": "https://doi.org/10.1017/S0025100300004746",
+      "dateChecked": "2026-12-31"
+    },
+    {
+      "title": "Royal Society of Thailand online dictionary",
+      "url": "https://dictionary.orst.go.th/",
+      "dateChecked": "2026-12-31"
+    },
+    {
+      "title": "thai-language.com dictionary (polite particles, numbers)",
+      "url": "https://www.thai-language.com/ref/numbers",
+      "dateChecked": "2026-12-31"
+    }
+  ],
+  "contextDimensions": [
+    {
+      "id": "speakerGender",
+      "label": "Speaker",
+      "defaultOptionId": "male",
+      "options": [
+        {
+          "id": "male",
+          "label": "Male (ครับ khrap)",
+          "description": "Polite particle ครับ; pronoun ผม."
+        },
+        {
+          "id": "female",
+          "label": "Female (ค่ะ / คะ kha)",
+          "description": "Polite particles ค่ะ (statements) and คะ (questions); pronoun ฉัน."
+        }
+      ]
+    }
+  ],
+  "numberSystem": {
+    "range": {
+      "min": 1,
+      "max": 10000
+    },
+    "formationRule": "Say digits from the largest place: พัน thousand, ร้อย hundred, สิบ ten, then the unit (2,350 = สองพันสามร้อยห้าสิบ). Irregulars: 11/21/31… end in เอ็ด (et); 20–29 start with ยี่สิบ (yi sip); หนึ่ง (nueng) is often dropped before ร้อย and พัน in prices. 10,000 is หมื่น (muen).",
+    "baseEntryIds": [
+      "n.0",
+      "n.1",
+      "n.2",
+      "n.3",
+      "n.4",
+      "n.5",
+      "n.6",
+      "n.7",
+      "n.8",
+      "n.9",
+      "n.10",
+      "n.11",
+      "n.20",
+      "n.100",
+      "n.1000",
+      "n.10000",
+      "n.baht"
+    ],
+    "status": "draft"
+  },
+  "lessons": [
+    {
+      "id": "l.01",
+      "unitId": "u.sounds",
+      "unitTitle": "Sounds and script",
+      "order": 1,
+      "title": "Five tones",
+      "layer": "sounds",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": [],
+      "entryIds": [
+        "s.khao-rice",
+        "s.khao-news",
+        "s.khao-white",
+        "s.mai-not",
+        "s.mai-q",
+        "s.mai-wood",
+        "s.mai-new",
+        "s.klai-near",
+        "s.klai-far"
+      ],
+      "drillIds": ["d.tone-khao", "d.tone-mai", "d.tone-klai"]
+    },
+    {
+      "id": "l.02",
+      "unitId": "u.sounds",
+      "unitTitle": "Sounds and script",
+      "order": 2,
+      "title": "Puffs of air and vowel length",
+      "layer": "sounds",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.01"],
+      "entryIds": [
+        "s.kai",
+        "s.khai",
+        "s.ta",
+        "s.tha",
+        "s.khao-enter",
+        "s.baht-final",
+        "s.rot-final"
+      ],
+      "drillIds": ["d.mp-kai-khai", "d.mp-ta-tha", "d.mp-length"]
+    },
+    {
+      "id": "l.03",
+      "unitId": "u.sounds",
+      "unitTitle": "Sounds and script",
+      "order": 3,
+      "title": "Numbers 0–10",
+      "layer": "script",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.02"],
+      "entryIds": ["n.0", "n.1", "n.2", "n.3", "n.4", "n.5", "n.6", "n.7", "n.8", "n.9", "n.10"],
+      "drillIds": []
+    },
+    {
+      "id": "l.04",
+      "unitId": "u.sounds",
+      "unitTitle": "Sounds and script",
+      "order": 4,
+      "title": "Bigger numbers and prices",
+      "layer": "script",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.03"],
+      "entryIds": [
+        "n.11",
+        "n.20",
+        "n.100",
+        "n.1000",
+        "n.10000",
+        "n.baht",
+        "r.p20",
+        "r.p35",
+        "r.p50"
+      ],
+      "drillIds": ["d.num-20", "d.num-35", "d.num-50"]
+    },
+    {
+      "id": "l.05",
+      "unitId": "u.sounds",
+      "unitTitle": "Sounds and script",
+      "order": 5,
+      "title": "Reading signs",
+      "layer": "script",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.04"],
+      "entryIds": [
+        "sc.entrance",
+        "sc.exit",
+        "sc.toilet",
+        "sc.men",
+        "sc.women",
+        "sc.push",
+        "sc.pull",
+        "sc.no-entry",
+        "sc.open",
+        "sc.closed",
+        "sc.lift",
+        "sc.pharmacy"
+      ],
+      "drillIds": ["d.dict-hongnam"]
+    },
+    {
+      "id": "l.06",
+      "unitId": "u.patterns",
+      "unitTitle": "Sentence patterns",
+      "order": 6,
+      "title": "I, you and polite particles",
+      "layer": "patterns",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.05"],
+      "entryIds": ["p.phom", "p.chan", "p.khun", "p.khrap", "p.kha-s", "p.kha-q", "x.khopkhun"],
+      "drillIds": []
+    },
+    {
+      "id": "l.07",
+      "unitId": "u.patterns",
+      "unitTitle": "Sentence patterns",
+      "order": 7,
+      "title": "No and yes/no questions",
+      "layer": "patterns",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.06"],
+      "entryIds": [
+        "p.mai-phet",
+        "p.phet-mai",
+        "p.mai-khaochai",
+        "c.dai-mai",
+        "x.has-lift",
+        "c.mai-mi"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.08",
+      "unitId": "u.patterns",
+      "unitTitle": "Sentence patterns",
+      "order": 8,
+      "title": "Counting things and time",
+      "layer": "patterns",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.07"],
+      "entryIds": [
+        "p.nam-yen",
+        "p.nam-2-bottles",
+        "p.coffee-2-glasses",
+        "p.2-people",
+        "p.kin-laeo",
+        "p.laeo",
+        "p.yang",
+        "p.yang-mai-kin",
+        "p.cha"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.09",
+      "unitId": "u.chunks",
+      "unitTitle": "Core chunks",
+      "order": 9,
+      "title": "Want, can, where, how much",
+      "layer": "chunks",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.08"],
+      "entryIds": [
+        "c.kho",
+        "c.ao",
+        "c.yak",
+        "c.dai",
+        "c.dai-mai",
+        "c.thi-nai",
+        "c.thao-rai",
+        "c.mi",
+        "c.mai-mi"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.10",
+      "unitId": "u.chunks",
+      "unitTitle": "Core chunks",
+      "order": 10,
+      "title": "More, less, without, wait, help",
+      "layer": "chunks",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.09"],
+      "entryIds": ["c.ik", "c.noi", "c.mak", "c.mai-sai", "c.ro", "c.chuai", "c.noi-soft"],
+      "drillIds": []
+    },
+    {
+      "id": "l.11",
+      "unitId": "u.chunks",
+      "unitTitle": "Core chunks",
+      "order": 11,
+      "title": "Food, drink and places",
+      "layer": "chunks",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.10"],
+      "entryIds": [
+        "v.khao-phat",
+        "v.phat-thai",
+        "v.khao-man-kai",
+        "v.tom-yam-kung",
+        "v.nam-plao",
+        "v.kafae-yen",
+        "v.cha-yen",
+        "v.phrik",
+        "v.thua",
+        "v.msg",
+        "v.namtan",
+        "v.namkhaeng",
+        "v.kung",
+        "v.sanambin",
+        "v.rongraem",
+        "v.sathani-rotfai",
+        "v.rongphayaban",
+        "v.talat",
+        "v.bts"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.12",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 12,
+      "title": "Greeting and thanks",
+      "layer": "scripts",
+      "estimatedMinutes": 5,
+      "prerequisiteLessonIds": ["l.11"],
+      "entryIds": ["x.sawatdi", "x.khopkhun", "x.khothot", "x.maipenrai"],
+      "drillIds": ["d.prod-thanks", "d.dict-maipenrai"]
+    },
+    {
+      "id": "l.13",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 13,
+      "title": "Ordering food",
+      "layer": "scripts",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.12"],
+      "entryIds": [
+        "x.menu",
+        "x.this-one",
+        "x.mai-phet",
+        "x.phet-nitnoi",
+        "x.mai-msg",
+        "x.phae-thua",
+        "x.kin-thini",
+        "x.klap-ban",
+        "x.aroi"
+      ],
+      "drillIds": ["d.prod-maiphet", "d.dict-aroi"]
+    },
+    {
+      "id": "l.14",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 14,
+      "title": "Paying",
+      "layer": "scripts",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.13"],
+      "entryIds": [
+        "x.check-bin",
+        "x.card-ok",
+        "x.qr-ok",
+        "x.cash",
+        "x.receipt",
+        "r.cash-only",
+        "r.card-fail"
+      ],
+      "drillIds": ["d.prod-bill", "d.reply-cardfail"]
+    },
+    {
+      "id": "l.15",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 15,
+      "title": "Taxis and directions",
+      "layer": "scripts",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.14"],
+      "entryIds": [
+        "x.meter",
+        "x.stop-here",
+        "x.left",
+        "x.right",
+        "x.straight",
+        "x.near",
+        "v.thang-lat"
+      ],
+      "drillIds": ["d.reply-dir"]
+    },
+    {
+      "id": "l.16",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 16,
+      "title": "Hotel and shopping",
+      "layer": "scripts",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.15"],
+      "entryIds": [
+        "x.checkin",
+        "x.has-lift",
+        "x.ac-broken",
+        "x.no-hot-water",
+        "x.late",
+        "x.just-looking",
+        "x.discount"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.17",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 17,
+      "title": "Health and pharmacy",
+      "layer": "scripts",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.16"],
+      "entryIds": [
+        "x.where-pharmacy",
+        "x.headache",
+        "x.diarrhoea",
+        "x.fever",
+        "x.need-doctor",
+        "x.yai-allergy",
+        "x.yai-sick"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.18",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 18,
+      "title": "Travelling with grandmother",
+      "layer": "scripts",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.17"],
+      "entryIds": [
+        "x.yai-wheelchair",
+        "x.yai-no-stairs",
+        "x.yai-slow",
+        "x.yai-seat",
+        "x.ramp",
+        "v.rot-khen"
+      ],
+      "drillIds": ["d.prod-wheelchair"]
+    },
+    {
+      "id": "l.19",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 19,
+      "title": "Emergencies and getting unstuck",
+      "layer": "scripts",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.18"],
+      "entryIds": [
+        "x.help",
+        "x.ambulance",
+        "x.police",
+        "x.slowly",
+        "x.again",
+        "x.write",
+        "x.point",
+        "x.dont-understand",
+        "x.english"
+      ],
+      "drillIds": ["d.prod-slowly"]
+    },
+    {
+      "id": "l.20",
+      "unitId": "u.review",
+      "unitTitle": "Listening and culture",
+      "order": 20,
+      "title": "What you'll hear",
+      "layer": "replies",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.19"],
+      "entryIds": [
+        "r.dai",
+        "r.mai-dai",
+        "r.mi",
+        "r.mai-mi",
+        "r.mot",
+        "r.chai",
+        "r.mai-chai",
+        "r.ro",
+        "r.ki-than",
+        "r.phet-mai",
+        "r.cash-or-card",
+        "r.eat-or-take",
+        "r.cash-only",
+        "r.card-fail",
+        "r.straight-left",
+        "r.not-far",
+        "r.full",
+        "r.yes-m",
+        "r.yes-f"
+      ],
+      "drillIds": ["d.reply-mot", "d.reply-cash", "d.reply-kithan"]
+    },
+    {
+      "id": "l.21",
+      "unitId": "u.review",
+      "unitTitle": "Listening and culture",
+      "order": 21,
+      "title": "Prices at speed",
+      "layer": "replies",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.20"],
+      "entryIds": ["r.p20", "r.p35", "r.p50", "r.p80", "r.p120", "r.p250", "r.p1200"],
+      "drillIds": [
+        "d.num-20",
+        "d.num-35",
+        "d.num-50",
+        "d.num-80",
+        "d.num-120",
+        "d.num-250",
+        "d.num-1200"
+      ]
+    },
+    {
+      "id": "l.22",
+      "unitId": "u.review",
+      "unitTitle": "Listening and culture",
+      "order": 22,
+      "title": "How things work",
+      "layer": "culture",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.21"],
+      "entryIds": ["cu.wai", "cu.yai"],
+      "drillIds": []
+    },
+    {
+      "id": "l.23",
+      "unitId": "u.review",
+      "unitTitle": "Listening and culture",
+      "order": 23,
+      "title": "Mixed review",
+      "layer": "drills",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.22"],
+      "entryIds": [],
+      "drillIds": ["d.tone-khao", "d.mp-kai-khai", "d.reply-mot", "d.num-250", "d.prod-slowly"]
+    }
+  ],
+  "entries": {
+    "s.khao-rice": {
+      "id": "s.khao-rice",
+      "native": "ข้าว",
+      "romanization": "khao",
+      "ipa": "kʰâːw",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "rice; food",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Falling tone, long vowel."
+    },
+    "s.khao-news": {
+      "id": "s.khao-news",
+      "native": "ข่าว",
+      "romanization": "khao",
+      "ipa": "kʰàːw",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "news",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Low tone."
+    },
+    "s.khao-white": {
+      "id": "s.khao-white",
+      "native": "ขาว",
+      "romanization": "khao",
+      "ipa": "kʰǎːw",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "white",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Rising tone."
+    },
+    "s.khao-enter": {
+      "id": "s.khao-enter",
+      "native": "เข้า",
+      "romanization": "khao",
+      "ipa": "kʰâw",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "to enter",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Short vowel; contrast with ข้าว (long)."
+    },
+    "s.mai-not": {
+      "id": "s.mai-not",
+      "native": "ไม่",
+      "romanization": "mai",
+      "ipa": "mâj",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "not",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft"
+    },
+    "s.mai-q": {
+      "id": "s.mai-q",
+      "native": "ไหม",
+      "romanization": "mai",
+      "ipa": "mǎj",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "(yes/no question particle)",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "informalSpellings": ["mai", "mai?"]
+    },
+    "s.mai-wood": {
+      "id": "s.mai-wood",
+      "native": "ไม้",
+      "romanization": "mai",
+      "ipa": "máj",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "wood",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft"
+    },
+    "s.mai-new": {
+      "id": "s.mai-new",
+      "native": "ใหม่",
+      "romanization": "mai",
+      "ipa": "màj",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "new",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft"
+    },
+    "s.kai": {
+      "id": "s.kai",
+      "native": "ไก่",
+      "romanization": "kai",
+      "ipa": "kàj",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "chicken",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Unaspirated k, like the k in English 'skin'."
+    },
+    "s.khai": {
+      "id": "s.khai",
+      "native": "ไข่",
+      "romanization": "khai",
+      "ipa": "kʰàj",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "egg",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Aspirated kh, with a puff of air."
+    },
+    "s.ta": {
+      "id": "s.ta",
+      "native": "ตา",
+      "romanization": "ta",
+      "ipa": "taː",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "eye; maternal grandfather",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft"
+    },
+    "s.tha": {
+      "id": "s.tha",
+      "native": "ทา",
+      "romanization": "tha",
+      "ipa": "tʰaː",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "to apply (cream), paint",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft"
+    },
+    "s.klai-near": {
+      "id": "s.klai-near",
+      "native": "ใกล้",
+      "romanization": "klai",
+      "ipa": "klâj",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "near",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft"
+    },
+    "s.klai-far": {
+      "id": "s.klai-far",
+      "native": "ไกล",
+      "romanization": "klai",
+      "ipa": "klaj",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "far",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft"
+    },
+    "s.baht-final": {
+      "id": "s.baht-final",
+      "native": "บาท",
+      "romanization": "bat",
+      "ipa": "bàːt",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "baht (currency)",
+      "layer": "sounds",
+      "depth": "linguist",
+      "status": "draft",
+      "notes": "Written with final ท (th) but pronounced as an unreleased t: finals collapse to p, t, k, m, n, ng, w, y."
+    },
+    "s.rot-final": {
+      "id": "s.rot-final",
+      "native": "รถ",
+      "romanization": "rot",
+      "ipa": "rót",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "car, vehicle",
+      "layer": "sounds",
+      "depth": "linguist",
+      "status": "draft",
+      "notes": "Final ถ is pronounced t. RTGS spells by sound: rot."
+    },
+    "n.0": {
+      "id": "n.0",
+      "native": "ศูนย์",
+      "romanization": "sun",
+      "ipa": "sǔːn",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "zero (0)",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๐"
+    },
+    "n.1": {
+      "id": "n.1",
+      "native": "หนึ่ง",
+      "romanization": "nueng",
+      "ipa": "nɯ̀ŋ",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "1",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๑"
+    },
+    "n.2": {
+      "id": "n.2",
+      "native": "สอง",
+      "romanization": "song",
+      "ipa": "sɔ̌ːŋ",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "2",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๒"
+    },
+    "n.3": {
+      "id": "n.3",
+      "native": "สาม",
+      "romanization": "sam",
+      "ipa": "sǎːm",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "3",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๓"
+    },
+    "n.4": {
+      "id": "n.4",
+      "native": "สี่",
+      "romanization": "si",
+      "ipa": "sìː",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "4",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๔"
+    },
+    "n.5": {
+      "id": "n.5",
+      "native": "ห้า",
+      "romanization": "ha",
+      "ipa": "hâː",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "5",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๕"
+    },
+    "n.6": {
+      "id": "n.6",
+      "native": "หก",
+      "romanization": "hok",
+      "ipa": "hòk",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "6",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๖"
+    },
+    "n.7": {
+      "id": "n.7",
+      "native": "เจ็ด",
+      "romanization": "chet",
+      "ipa": "tɕèt",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "7",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๗"
+    },
+    "n.8": {
+      "id": "n.8",
+      "native": "แปด",
+      "romanization": "paet",
+      "ipa": "pɛ̀ːt",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "8",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๘"
+    },
+    "n.9": {
+      "id": "n.9",
+      "native": "เก้า",
+      "romanization": "kao",
+      "ipa": "kâːw",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "9",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๙"
+    },
+    "n.10": {
+      "id": "n.10",
+      "native": "สิบ",
+      "romanization": "sip",
+      "ipa": "sìp",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "10",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai digit: ๑๐"
+    },
+    "n.11": {
+      "id": "n.11",
+      "native": "สิบเอ็ด",
+      "romanization": "sip et",
+      "ipa": "sìp.ʔèt",
+      "prosodyLabel": "low · low",
+      "glossEn": "11",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Irregular: final 1 in 11, 21, 31… is เอ็ด (et), not หนึ่ง."
+    },
+    "n.20": {
+      "id": "n.20",
+      "native": "ยี่สิบ",
+      "romanization": "yi sip",
+      "ipa": "jîː.sìp",
+      "prosodyLabel": "falling · low",
+      "glossEn": "20",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Irregular: 20 is ยี่สิบ (yi sip), not สองสิบ."
+    },
+    "n.100": {
+      "id": "n.100",
+      "native": "ร้อย",
+      "romanization": "roi",
+      "ipa": "rɔ́ːj",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "hundred",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "100 is (หนึ่ง)ร้อย; หนึ่ง is often dropped in prices."
+    },
+    "n.1000": {
+      "id": "n.1000",
+      "native": "พัน",
+      "romanization": "phan",
+      "ipa": "pʰan",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "thousand",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.10000": {
+      "id": "n.10000",
+      "native": "หมื่น",
+      "romanization": "muen",
+      "ipa": "mɯ̀ːn",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "ten thousand",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Thai has its own word for 10,000."
+    },
+    "n.baht": {
+      "id": "n.baht",
+      "native": "บาท",
+      "romanization": "bat",
+      "ipa": "bàːt",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "baht",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "sc.entrance": {
+      "id": "sc.entrance",
+      "native": "ทางเข้า",
+      "romanization": "thang khao",
+      "ipa": "tʰaːŋ.kʰâw",
+      "prosodyLabel": "mid · falling",
+      "glossEn": "entrance",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.exit": {
+      "id": "sc.exit",
+      "native": "ทางออก",
+      "romanization": "thang ok",
+      "ipa": "tʰaːŋ.ʔɔ̀ːk",
+      "prosodyLabel": "mid · low",
+      "glossEn": "exit",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.toilet": {
+      "id": "sc.toilet",
+      "native": "ห้องน้ำ",
+      "romanization": "hong nam",
+      "ipa": "hɔ̂ŋ.náːm",
+      "prosodyLabel": "falling · high",
+      "glossEn": "toilet",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.men": {
+      "id": "sc.men",
+      "native": "ชาย",
+      "romanization": "chai",
+      "ipa": "tɕʰaːj",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "men (sign)",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.women": {
+      "id": "sc.women",
+      "native": "หญิง",
+      "romanization": "ying",
+      "ipa": "jǐŋ",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "women (sign)",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.push": {
+      "id": "sc.push",
+      "native": "ผลัก",
+      "romanization": "phlak",
+      "ipa": "pʰlàk",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "push (door sign)",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.pull": {
+      "id": "sc.pull",
+      "native": "ดึง",
+      "romanization": "dueng",
+      "ipa": "dɯŋ",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "pull (door sign)",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.no-entry": {
+      "id": "sc.no-entry",
+      "native": "ห้ามเข้า",
+      "romanization": "ham khao",
+      "ipa": "hâːm.kʰâw",
+      "prosodyLabel": "falling · falling",
+      "glossEn": "no entry",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.open": {
+      "id": "sc.open",
+      "native": "เปิด",
+      "romanization": "poet",
+      "ipa": "pɤ̀ːt",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "open",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.closed": {
+      "id": "sc.closed",
+      "native": "ปิด",
+      "romanization": "pit",
+      "ipa": "pìt",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "closed",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.lift": {
+      "id": "sc.lift",
+      "native": "ลิฟต์",
+      "romanization": "lip",
+      "ipa": "líp",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "lift",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.pharmacy": {
+      "id": "sc.pharmacy",
+      "native": "ร้านขายยา",
+      "romanization": "ran khai ya",
+      "ipa": "ráːn.kʰǎːj.jaː",
+      "prosodyLabel": "high · rising · mid",
+      "glossEn": "pharmacy",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "p.phom": {
+      "id": "p.phom",
+      "native": "ผม",
+      "romanization": "phom",
+      "ipa": "pʰǒm",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "I, me (male speaker)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Male speakers. Female speakers use ฉัน (chan) or the more formal ดิฉัน (dichan)."
+    },
+    "p.chan": {
+      "id": "p.chan",
+      "native": "ฉัน",
+      "romanization": "chan",
+      "ipa": "tɕʰǎn",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "I, me (female speaker, everyday)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Everyday female form; ดิฉัน (dichan) is more formal."
+    },
+    "p.khun": {
+      "id": "p.khun",
+      "native": "คุณ",
+      "romanization": "khun",
+      "ipa": "kʰun",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "you (polite)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.khrap": {
+      "id": "p.khrap",
+      "native": "ครับ",
+      "romanization": "khrap",
+      "ipa": "kʰráp",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "(polite particle, male speaker)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Often pronounced kháp in natural speech.",
+      "informalSpellings": ["khap", "krub", "krap"]
+    },
+    "p.kha-s": {
+      "id": "p.kha-s",
+      "native": "ค่ะ",
+      "romanization": "kha",
+      "ipa": "kʰâʔ",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "(polite particle, female speaker, statements and requests)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "informalSpellings": ["ka", "kaa"]
+    },
+    "p.kha-q": {
+      "id": "p.kha-q",
+      "native": "คะ",
+      "romanization": "kha",
+      "ipa": "kʰáʔ",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "(polite particle, female speaker, questions)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "informalSpellings": ["ka", "ka?"]
+    },
+    "p.mai-phet": {
+      "id": "p.mai-phet",
+      "native": "ไม่เผ็ด",
+      "romanization": "mai phet",
+      "ipa": "mâj.pʰèt",
+      "prosodyLabel": "falling · low",
+      "glossEn": "not spicy",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.phet-mai": {
+      "id": "p.phet-mai",
+      "native": "เผ็ดไหม",
+      "romanization": "phet mai",
+      "ipa": "pʰèt.mǎj",
+      "prosodyLabel": "low · rising",
+      "glossEn": "Is it spicy?",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.mai-khaochai": {
+      "id": "p.mai-khaochai",
+      "native": "ไม่เข้าใจ",
+      "romanization": "mai khao chai",
+      "ipa": "mâj.kʰâw.tɕaj",
+      "prosodyLabel": "falling · falling · mid",
+      "glossEn": "don't understand",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.nam-yen": {
+      "id": "p.nam-yen",
+      "native": "น้ำเย็น",
+      "romanization": "nam yen",
+      "ipa": "náːm.jen",
+      "prosodyLabel": "high · mid",
+      "glossEn": "cold water",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Modifier after the noun: water + cold."
+    },
+    "p.nam-2-bottles": {
+      "id": "p.nam-2-bottles",
+      "native": "น้ำสองขวด",
+      "romanization": "nam song khuat",
+      "ipa": "náːm.sɔ̌ːŋ.kʰùat",
+      "prosodyLabel": "high · rising · low",
+      "glossEn": "two bottles of water",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Noun + number + classifier. ขวด (khuat) = bottle."
+    },
+    "p.coffee-2-glasses": {
+      "id": "p.coffee-2-glasses",
+      "native": "กาแฟสองแก้ว",
+      "romanization": "kafae song kaeo",
+      "ipa": "kaː.fɛː.sɔ̌ːŋ.kɛ̂ːw",
+      "prosodyLabel": "mid · mid · rising · falling",
+      "glossEn": "two coffees (glasses)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "แก้ว (kaeo) = glass/cup classifier."
+    },
+    "p.2-people": {
+      "id": "p.2-people",
+      "native": "สองคน",
+      "romanization": "song khon",
+      "ipa": "sɔ̌ːŋ.kʰon",
+      "prosodyLabel": "rising · mid",
+      "glossEn": "two people",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คน (khon) = person classifier."
+    },
+    "p.laeo": {
+      "id": "p.laeo",
+      "native": "แล้ว",
+      "romanization": "laeo",
+      "ipa": "lɛ́ːw",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "already",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.yang": {
+      "id": "p.yang",
+      "native": "ยัง",
+      "romanization": "yang",
+      "ipa": "jaŋ",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "still; (with ไม่) not yet",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.yang-mai-kin": {
+      "id": "p.yang-mai-kin",
+      "native": "ยังไม่กิน",
+      "romanization": "yang mai kin",
+      "ipa": "jaŋ mâj kin",
+      "prosodyLabel": "mid · falling · mid",
+      "glossEn": "(I) haven't eaten yet",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Not yet = ยังไม่ + verb. ยัง alone before a verb means still."
+    },
+    "p.kin-laeo": {
+      "id": "p.kin-laeo",
+      "native": "กินแล้ว",
+      "romanization": "kin laeo",
+      "ipa": "kin.lɛ́ːw",
+      "prosodyLabel": "mid · high",
+      "glossEn": "(I've) already eaten",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "No tense endings: แล้ว marks completion."
+    },
+    "p.cha": {
+      "id": "p.cha",
+      "native": "จะ",
+      "romanization": "cha",
+      "ipa": "tɕàʔ",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "will (future marker)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.kho": {
+      "id": "c.kho",
+      "native": "ขอ",
+      "romanization": "kho",
+      "ipa": "kʰɔ̌ː",
+      "prosodyLabel": "˩˩˦ rising tone",
+      "glossEn": "may I have…; please give me…",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.ao": {
+      "id": "c.ao",
+      "native": "เอา",
+      "romanization": "ao",
+      "ipa": "ʔaw",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "want, take (casual)",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.yak": {
+      "id": "c.yak",
+      "native": "อยาก",
+      "romanization": "yak",
+      "ipa": "jàːk",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "want to",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.dai": {
+      "id": "c.dai",
+      "native": "ได้",
+      "romanization": "dai",
+      "ipa": "dâj",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "can; OK",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.dai-mai": {
+      "id": "c.dai-mai",
+      "native": "ได้ไหม",
+      "romanization": "dai mai",
+      "ipa": "dâj.mǎj",
+      "prosodyLabel": "falling · rising",
+      "glossEn": "Can (I/you)…?; Is that OK?",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.thi-nai": {
+      "id": "c.thi-nai",
+      "native": "อยู่ที่ไหน",
+      "romanization": "yu thi nai",
+      "ipa": "jùː.tʰîː.nǎj",
+      "prosodyLabel": "low · falling · rising",
+      "glossEn": "where is…?",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.thao-rai": {
+      "id": "c.thao-rai",
+      "native": "เท่าไร",
+      "romanization": "thao rai",
+      "ipa": "tʰâw.raj",
+      "prosodyLabel": "falling · mid",
+      "glossEn": "how much?",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft",
+      "informalSpellings": ["tao rai", "thao rai"]
+    },
+    "c.ik": {
+      "id": "c.ik",
+      "native": "อีก",
+      "romanization": "ik",
+      "ipa": "ʔìːk",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "more, another",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.noi": {
+      "id": "c.noi",
+      "native": "นิดหน่อย",
+      "romanization": "nit noi",
+      "ipa": "nít.nɔ̀j",
+      "prosodyLabel": "high · low",
+      "glossEn": "a little",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.mak": {
+      "id": "c.mak",
+      "native": "มาก",
+      "romanization": "mak",
+      "ipa": "mâːk",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "very; a lot",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.mai-sai": {
+      "id": "c.mai-sai",
+      "native": "ไม่ใส่",
+      "romanization": "mai sai",
+      "ipa": "mâj.sàj",
+      "prosodyLabel": "falling · low",
+      "glossEn": "without (don't put in)",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.mi": {
+      "id": "c.mi",
+      "native": "มี",
+      "romanization": "mi",
+      "ipa": "miː",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "have; there is",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.mai-mi": {
+      "id": "c.mai-mi",
+      "native": "ไม่มี",
+      "romanization": "mai mi",
+      "ipa": "mâj.miː",
+      "prosodyLabel": "falling · mid",
+      "glossEn": "don't have; there isn't",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.ro": {
+      "id": "c.ro",
+      "native": "รอ",
+      "romanization": "ro",
+      "ipa": "rɔː",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "wait",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.chuai": {
+      "id": "c.chuai",
+      "native": "ช่วย",
+      "romanization": "chuai",
+      "ipa": "tɕʰûaj",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "help; please (do for me)",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.noi-soft": {
+      "id": "c.noi-soft",
+      "native": "หน่อย",
+      "romanization": "noi",
+      "ipa": "nɔ̀j",
+      "prosodyLabel": "˨˩ low tone",
+      "glossEn": "(softener: 'please, a bit')",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.khao-phat": {
+      "id": "v.khao-phat",
+      "native": "ข้าวผัด",
+      "romanization": "khao phat",
+      "ipa": "kʰâːw.pʰàt",
+      "prosodyLabel": "falling · low",
+      "glossEn": "fried rice",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.phat-thai": {
+      "id": "v.phat-thai",
+      "native": "ผัดไทย",
+      "romanization": "phat thai",
+      "ipa": "pʰàt.tʰaj",
+      "prosodyLabel": "low · mid",
+      "glossEn": "pad thai",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.khao-man-kai": {
+      "id": "v.khao-man-kai",
+      "native": "ข้าวมันไก่",
+      "romanization": "khao man kai",
+      "ipa": "kʰâːw.man.kàj",
+      "prosodyLabel": "falling · mid · low",
+      "glossEn": "chicken rice",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.tom-yam-kung": {
+      "id": "v.tom-yam-kung",
+      "native": "ต้มยำกุ้ง",
+      "romanization": "tom yam kung",
+      "ipa": "tôm.jam.kûŋ",
+      "prosodyLabel": "falling · mid · falling",
+      "glossEn": "tom yum soup with prawns",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.nam-plao": {
+      "id": "v.nam-plao",
+      "native": "น้ำเปล่า",
+      "romanization": "nam plao",
+      "ipa": "náːm.plàːw",
+      "prosodyLabel": "high · low",
+      "glossEn": "plain water",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.kafae-yen": {
+      "id": "v.kafae-yen",
+      "native": "กาแฟเย็น",
+      "romanization": "kafae yen",
+      "ipa": "kaː.fɛː.jen",
+      "prosodyLabel": "mid · mid · mid",
+      "glossEn": "iced coffee",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.cha-yen": {
+      "id": "v.cha-yen",
+      "native": "ชาเย็น",
+      "romanization": "cha yen",
+      "ipa": "tɕʰaː.jen",
+      "prosodyLabel": "mid · mid",
+      "glossEn": "Thai iced tea",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.phrik": {
+      "id": "v.phrik",
+      "native": "พริก",
+      "romanization": "phrik",
+      "ipa": "pʰrík",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "chilli",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.thua": {
+      "id": "v.thua",
+      "native": "ถั่วลิสง",
+      "romanization": "thua lisong",
+      "ipa": "tʰùa.lí.sǒŋ",
+      "prosodyLabel": "low · high · rising",
+      "glossEn": "peanuts",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.msg": {
+      "id": "v.msg",
+      "native": "ผงชูรส",
+      "romanization": "phong chu rot",
+      "ipa": "pʰǒŋ.tɕʰuː.rót",
+      "prosodyLabel": "rising · mid · high",
+      "glossEn": "MSG",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.namtan": {
+      "id": "v.namtan",
+      "native": "น้ำตาล",
+      "romanization": "nam tan",
+      "ipa": "náːm.taːn",
+      "prosodyLabel": "high · mid",
+      "glossEn": "sugar",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.namkhaeng": {
+      "id": "v.namkhaeng",
+      "native": "น้ำแข็ง",
+      "romanization": "nam khaeng",
+      "ipa": "náːm.kʰɛ̌ŋ",
+      "prosodyLabel": "high · rising",
+      "glossEn": "ice",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.kung": {
+      "id": "v.kung",
+      "native": "กุ้ง",
+      "romanization": "kung",
+      "ipa": "kûŋ",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "prawns, shrimp",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.sanambin": {
+      "id": "v.sanambin",
+      "native": "สนามบิน",
+      "romanization": "sanam bin",
+      "ipa": "sà.nǎːm.bin",
+      "prosodyLabel": "low · rising · mid",
+      "glossEn": "airport",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.rongraem": {
+      "id": "v.rongraem",
+      "native": "โรงแรม",
+      "romanization": "rong raem",
+      "ipa": "roːŋ.rɛːm",
+      "prosodyLabel": "mid · mid",
+      "glossEn": "hotel",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.sathani-rotfai": {
+      "id": "v.sathani-rotfai",
+      "native": "สถานีรถไฟ",
+      "romanization": "sathani rot fai",
+      "ipa": "sà.tʰǎː.niː.rót.faj",
+      "prosodyLabel": "low · rising · mid · high · mid",
+      "glossEn": "train station",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.rongphayaban": {
+      "id": "v.rongphayaban",
+      "native": "โรงพยาบาล",
+      "romanization": "rong phayaban",
+      "ipa": "roːŋ.pʰa.jaː.baːn",
+      "prosodyLabel": "mid · mid · mid · mid",
+      "glossEn": "hospital",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.talat": {
+      "id": "v.talat",
+      "native": "ตลาด",
+      "romanization": "talat",
+      "ipa": "tà.làːt",
+      "prosodyLabel": "low · low",
+      "glossEn": "market",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.bts": {
+      "id": "v.bts",
+      "native": "สถานีรถไฟฟ้า",
+      "romanization": "sathani rot fai fa",
+      "ipa": "sà.tʰǎː.niː.rót.faj.fáː",
+      "prosodyLabel": "low · rising · mid · high · mid · high",
+      "glossEn": "skytrain or metro station",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.thang-lat": {
+      "id": "v.thang-lat",
+      "native": "ทางลาด",
+      "romanization": "thang lat",
+      "ipa": "tʰaːŋ.lâːt",
+      "prosodyLabel": "mid · falling",
+      "glossEn": "ramp",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.rot-khen": {
+      "id": "v.rot-khen",
+      "native": "รถเข็น",
+      "romanization": "rot khen",
+      "ipa": "rót.kʰěn",
+      "prosodyLabel": "high · rising",
+      "glossEn": "wheelchair",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.menu-en": {
+      "id": "v.menu-en",
+      "native": "เมนูภาษาอังกฤษ",
+      "romanization": "menu phasa angkrit",
+      "ipa": "meː.nuː.pʰaː.sǎː.ʔaŋ.krìt",
+      "prosodyLabel": "mid · mid · mid · rising · mid · low",
+      "glossEn": "English menu",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.sawatdi": {
+      "id": "x.sawatdi",
+      "native": "สวัสดีครับ",
+      "romanization": "sawatdi khrap",
+      "ipa": "sà.wàt.diː kʰráp",
+      "prosodyLabel": "low · low · mid · high",
+      "glossEn": "hello; goodbye",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "สวัสดีค่ะ",
+          "romanization": "sawatdi kha",
+          "ipa": "sà.wàt.diː kʰâʔ",
+          "prosodyLabel": "low · low · mid · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.khopkhun": {
+      "id": "x.khopkhun",
+      "native": "ขอบคุณครับ",
+      "romanization": "khop khun khrap",
+      "ipa": "kʰɔ̀ːp.kʰun kʰráp",
+      "prosodyLabel": "low · mid · high",
+      "glossEn": "thank you",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ขอบคุณค่ะ",
+          "romanization": "khop khun kha",
+          "ipa": "kʰɔ̀ːp.kʰun kʰâʔ",
+          "prosodyLabel": "low · mid · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.khothot": {
+      "id": "x.khothot",
+      "native": "ขอโทษครับ",
+      "romanization": "kho thot khrap",
+      "ipa": "kʰɔ̌ː.tʰôːt kʰráp",
+      "prosodyLabel": "rising · falling · high",
+      "glossEn": "sorry; excuse me",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ขอโทษค่ะ",
+          "romanization": "kho thot kha",
+          "ipa": "kʰɔ̌ː.tʰôːt kʰâʔ",
+          "prosodyLabel": "rising · falling · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.maipenrai": {
+      "id": "x.maipenrai",
+      "native": "ไม่เป็นไร",
+      "romanization": "mai pen rai",
+      "ipa": "mâj.pen.raj",
+      "prosodyLabel": "falling · mid · mid",
+      "glossEn": "no problem; never mind",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.menu": {
+      "id": "x.menu",
+      "native": "ขอเมนูหน่อยครับ",
+      "romanization": "kho menu noi khrap",
+      "ipa": "kʰɔ̌ː meː.nuː nɔ̀j kʰráp",
+      "prosodyLabel": "rising · mid · mid · low · high",
+      "glossEn": "Could I see the menu, please?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ขอเมนูหน่อยค่ะ",
+          "romanization": "kho menu noi kha",
+          "ipa": "kʰɔ̌ː meː.nuː nɔ̀j kʰâʔ",
+          "prosodyLabel": "rising · mid · mid · low · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.mai-phet": {
+      "id": "x.mai-phet",
+      "native": "ไม่เผ็ดครับ",
+      "romanization": "mai phet khrap",
+      "ipa": "mâj.pʰèt kʰráp",
+      "prosodyLabel": "falling · low · high",
+      "glossEn": "Not spicy, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ไม่เผ็ดค่ะ",
+          "romanization": "mai phet kha",
+          "ipa": "mâj.pʰèt kʰâʔ",
+          "prosodyLabel": "falling · low · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.phet-nitnoi": {
+      "id": "x.phet-nitnoi",
+      "native": "เผ็ดนิดหน่อยครับ",
+      "romanization": "phet nit noi khrap",
+      "ipa": "pʰèt nít.nɔ̀j kʰráp",
+      "prosodyLabel": "low · high · low · high",
+      "glossEn": "Just a little spicy, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เผ็ดนิดหน่อยค่ะ",
+          "romanization": "phet nit noi kha",
+          "ipa": "pʰèt nít.nɔ̀j kʰâʔ",
+          "prosodyLabel": "low · high · low · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.mai-msg": {
+      "id": "x.mai-msg",
+      "native": "ไม่ใส่ผงชูรสครับ",
+      "romanization": "mai sai phong chu rot khrap",
+      "ipa": "mâj.sàj pʰǒŋ.tɕʰuː.rót kʰráp",
+      "prosodyLabel": "falling · low · rising · mid · high · high",
+      "glossEn": "No MSG, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ไม่ใส่ผงชูรสค่ะ",
+          "romanization": "mai sai phong chu rot kha",
+          "ipa": "mâj.sàj pʰǒŋ.tɕʰuː.rót kʰâʔ",
+          "prosodyLabel": "falling · low · rising · mid · high · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.phae-thua": {
+      "id": "x.phae-thua",
+      "native": "ผมแพ้ถั่วลิสงครับ",
+      "romanization": "phom phae thua lisong khrap",
+      "ipa": "pʰǒm pʰɛ́ː tʰùa.lí.sǒŋ kʰráp",
+      "prosodyLabel": "rising · high · low · high · rising · high",
+      "glossEn": "I'm allergic to peanuts.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ฉันแพ้ถั่วลิสงค่ะ",
+          "romanization": "chan phae thua lisong kha",
+          "ipa": "tɕʰǎn pʰɛ́ː tʰùa.lí.sǒŋ kʰâʔ",
+          "prosodyLabel": "rising · high · low · high · rising · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.kin-thini": {
+      "id": "x.kin-thini",
+      "native": "กินที่นี่ครับ",
+      "romanization": "kin thi ni khrap",
+      "ipa": "kin tʰîː.nîː kʰráp",
+      "prosodyLabel": "mid · falling · falling · high",
+      "glossEn": "To eat here.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "กินที่นี่ค่ะ",
+          "romanization": "kin thi ni kha",
+          "ipa": "kin tʰîː.nîː kʰâʔ",
+          "prosodyLabel": "mid · falling · falling · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.klap-ban": {
+      "id": "x.klap-ban",
+      "native": "กลับบ้านครับ",
+      "romanization": "klap ban khrap",
+      "ipa": "klàp.bâːn kʰráp",
+      "prosodyLabel": "low · falling · high",
+      "glossEn": "To take away.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "กลับบ้านค่ะ",
+          "romanization": "klap ban kha",
+          "ipa": "klàp.bâːn kʰâʔ",
+          "prosodyLabel": "low · falling · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.aroi": {
+      "id": "x.aroi",
+      "native": "อร่อยมาก",
+      "romanization": "aroi mak",
+      "ipa": "ʔà.rɔ̀j mâːk",
+      "prosodyLabel": "low · low · falling",
+      "glossEn": "It's delicious.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.check-bin": {
+      "id": "x.check-bin",
+      "native": "เช็กบิลครับ",
+      "romanization": "chek bin khrap",
+      "ipa": "tɕʰék.bin kʰráp",
+      "prosodyLabel": "high · mid · high",
+      "glossEn": "The bill, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เช็กบิลค่ะ",
+          "romanization": "chek bin kha",
+          "ipa": "tɕʰék.bin kʰâʔ",
+          "prosodyLabel": "high · mid · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.card-ok": {
+      "id": "x.card-ok",
+      "native": "จ่ายด้วยบัตรได้ไหมครับ",
+      "romanization": "chai duai bat dai mai khrap",
+      "ipa": "tɕàːj dûaj bàt dâj.mǎj kʰráp",
+      "prosodyLabel": "low · falling · low · falling · rising · high",
+      "glossEn": "Can I pay by card?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "จ่ายด้วยบัตรได้ไหมคะ",
+          "romanization": "chai duai bat dai mai kha",
+          "ipa": "tɕàːj dûaj bàt dâj.mǎj kʰáʔ",
+          "prosodyLabel": "low · falling · low · falling · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.qr-ok": {
+      "id": "x.qr-ok",
+      "native": "สแกนจ่ายได้ไหมครับ",
+      "romanization": "sakaen chai dai mai khrap",
+      "ipa": "sà.kɛːn tɕàːj dâj.mǎj kʰráp",
+      "prosodyLabel": "low · mid · low · falling · rising · high",
+      "glossEn": "Can I pay by scanning a QR code?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "สแกนจ่ายได้ไหมคะ",
+          "romanization": "sakaen chai dai mai kha",
+          "ipa": "sà.kɛːn tɕàːj dâj.mǎj kʰáʔ",
+          "prosodyLabel": "low · mid · low · falling · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.cash": {
+      "id": "x.cash",
+      "native": "จ่ายเงินสดครับ",
+      "romanization": "chai ngoen sot khrap",
+      "ipa": "tɕàːj ŋɤn.sòt kʰráp",
+      "prosodyLabel": "low · mid · low · high",
+      "glossEn": "I'll pay cash.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "จ่ายเงินสดค่ะ",
+          "romanization": "chai ngoen sot kha",
+          "ipa": "tɕàːj ŋɤn.sòt kʰâʔ",
+          "prosodyLabel": "low · mid · low · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.receipt": {
+      "id": "x.receipt",
+      "native": "ขอใบเสร็จด้วยครับ",
+      "romanization": "kho bai set duai khrap",
+      "ipa": "kʰɔ̌ː baj.sèt dûaj kʰráp",
+      "prosodyLabel": "rising · mid · low · falling · high",
+      "glossEn": "A receipt too, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ขอใบเสร็จด้วยค่ะ",
+          "romanization": "kho bai set duai kha",
+          "ipa": "kʰɔ̌ː baj.sèt dûaj kʰâʔ",
+          "prosodyLabel": "rising · mid · low · falling · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.meter": {
+      "id": "x.meter",
+      "native": "เปิดมิเตอร์ด้วยครับ",
+      "romanization": "poet mitoe duai khrap",
+      "ipa": "pɤ̀ːt mí.tɤ̂ː dûaj kʰráp",
+      "prosodyLabel": "low · high · falling · falling · high",
+      "glossEn": "Please use the meter.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เปิดมิเตอร์ด้วยค่ะ",
+          "romanization": "poet mitoe duai kha",
+          "ipa": "pɤ̀ːt mí.tɤ̂ː dûaj kʰâʔ",
+          "prosodyLabel": "low · high · falling · falling · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.stop-here": {
+      "id": "x.stop-here",
+      "native": "จอดตรงนี้ครับ",
+      "romanization": "chot trong ni khrap",
+      "ipa": "tɕɔ̀ːt troŋ.níː kʰráp",
+      "prosodyLabel": "low · mid · high · high",
+      "glossEn": "Stop here, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "จอดตรงนี้ค่ะ",
+          "romanization": "chot trong ni kha",
+          "ipa": "tɕɔ̀ːt troŋ.níː kʰâʔ",
+          "prosodyLabel": "low · mid · high · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.left": {
+      "id": "x.left",
+      "native": "เลี้ยวซ้ายครับ",
+      "romanization": "liao sai khrap",
+      "ipa": "líaw sáːj kʰráp",
+      "prosodyLabel": "high · high · high",
+      "glossEn": "Turn left, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เลี้ยวซ้ายค่ะ",
+          "romanization": "liao sai kha",
+          "ipa": "líaw sáːj kʰâʔ",
+          "prosodyLabel": "high · high · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.right": {
+      "id": "x.right",
+      "native": "เลี้ยวขวาครับ",
+      "romanization": "liao khwa khrap",
+      "ipa": "líaw kʰwǎː kʰráp",
+      "prosodyLabel": "high · rising · high",
+      "glossEn": "Turn right, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เลี้ยวขวาค่ะ",
+          "romanization": "liao khwa kha",
+          "ipa": "líaw kʰwǎː kʰâʔ",
+          "prosodyLabel": "high · rising · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.straight": {
+      "id": "x.straight",
+      "native": "ตรงไปครับ",
+      "romanization": "trong pai khrap",
+      "ipa": "troŋ paj kʰráp",
+      "prosodyLabel": "mid · mid · high",
+      "glossEn": "Go straight, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ตรงไปค่ะ",
+          "romanization": "trong pai kha",
+          "ipa": "troŋ paj kʰâʔ",
+          "prosodyLabel": "mid · mid · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.near": {
+      "id": "x.near",
+      "native": "ใกล้ไหมครับ",
+      "romanization": "klai mai khrap",
+      "ipa": "klâj mǎj kʰráp",
+      "prosodyLabel": "falling · rising · high",
+      "glossEn": "Is it near?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ใกล้ไหมคะ",
+          "romanization": "klai mai kha",
+          "ipa": "klâj mǎj kʰáʔ",
+          "prosodyLabel": "falling · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.checkin": {
+      "id": "x.checkin",
+      "native": "มาเช็กอินครับ",
+      "romanization": "ma chek in khrap",
+      "ipa": "maː tɕʰék.ʔin kʰráp",
+      "prosodyLabel": "mid · high · mid · high",
+      "glossEn": "I'm here to check in.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "มาเช็กอินค่ะ",
+          "romanization": "ma chek in kha",
+          "ipa": "maː tɕʰék.ʔin kʰâʔ",
+          "prosodyLabel": "mid · high · mid · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.has-lift": {
+      "id": "x.has-lift",
+      "native": "มีลิฟต์ไหมครับ",
+      "romanization": "mi lip mai khrap",
+      "ipa": "miː líp mǎj kʰráp",
+      "prosodyLabel": "mid · high · rising · high",
+      "glossEn": "Is there a lift?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "มีลิฟต์ไหมคะ",
+          "romanization": "mi lip mai kha",
+          "ipa": "miː líp mǎj kʰáʔ",
+          "prosodyLabel": "mid · high · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.ac-broken": {
+      "id": "x.ac-broken",
+      "native": "แอร์เสียครับ",
+      "romanization": "ae sia khrap",
+      "ipa": "ʔɛː sǐa kʰráp",
+      "prosodyLabel": "mid · rising · high",
+      "glossEn": "The air-conditioning is broken.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "แอร์เสียค่ะ",
+          "romanization": "ae sia kha",
+          "ipa": "ʔɛː sǐa kʰâʔ",
+          "prosodyLabel": "mid · rising · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.no-hot-water": {
+      "id": "x.no-hot-water",
+      "native": "น้ำไม่ร้อนครับ",
+      "romanization": "nam mai ron khrap",
+      "ipa": "náːm mâj rɔ́ːn kʰráp",
+      "prosodyLabel": "high · falling · high · high",
+      "glossEn": "There's no hot water.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "น้ำไม่ร้อนค่ะ",
+          "romanization": "nam mai ron kha",
+          "ipa": "náːm mâj rɔ́ːn kʰâʔ",
+          "prosodyLabel": "high · falling · high · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.late": {
+      "id": "x.late",
+      "native": "จะมาถึงดึกครับ",
+      "romanization": "cha ma thueng duek khrap",
+      "ipa": "tɕàʔ maː tʰɯ̌ŋ dɯ̀k kʰráp",
+      "prosodyLabel": "low · mid · rising · low · high",
+      "glossEn": "We'll arrive late at night.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "จะมาถึงดึกค่ะ",
+          "romanization": "cha ma thueng duek kha",
+          "ipa": "tɕàʔ maː tʰɯ̌ŋ dɯ̀k kʰâʔ",
+          "prosodyLabel": "low · mid · rising · low · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.this-one": {
+      "id": "x.this-one",
+      "native": "อันนี้ครับ",
+      "romanization": "an ni khrap",
+      "ipa": "ʔan.níː kʰráp",
+      "prosodyLabel": "mid · high · high",
+      "glossEn": "This one, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "อันนี้ค่ะ",
+          "romanization": "an ni kha",
+          "ipa": "ʔan.níː kʰâʔ",
+          "prosodyLabel": "mid · high · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.discount": {
+      "id": "x.discount",
+      "native": "ลดได้ไหมครับ",
+      "romanization": "lot dai mai khrap",
+      "ipa": "lót dâj.mǎj kʰráp",
+      "prosodyLabel": "high · falling · rising · high",
+      "glossEn": "Can you lower the price?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ลดได้ไหมคะ",
+          "romanization": "lot dai mai kha",
+          "ipa": "lót dâj.mǎj kʰáʔ",
+          "prosodyLabel": "high · falling · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.just-looking": {
+      "id": "x.just-looking",
+      "native": "ดูก่อนครับ",
+      "romanization": "du kon khrap",
+      "ipa": "duː kɔ̀ːn kʰráp",
+      "prosodyLabel": "mid · low · high",
+      "glossEn": "Just looking for now.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ดูก่อนค่ะ",
+          "romanization": "du kon kha",
+          "ipa": "duː kɔ̀ːn kʰâʔ",
+          "prosodyLabel": "mid · low · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.where-pharmacy": {
+      "id": "x.where-pharmacy",
+      "native": "ร้านขายยาอยู่ที่ไหนครับ",
+      "romanization": "ran khai ya yu thi nai khrap",
+      "ipa": "ráːn.kʰǎːj.jaː jùː.tʰîː.nǎj kʰráp",
+      "prosodyLabel": "high · rising · mid · low · falling · rising · high",
+      "glossEn": "Where is a pharmacy?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ร้านขายยาอยู่ที่ไหนคะ",
+          "romanization": "ran khai ya yu thi nai kha",
+          "ipa": "ráːn.kʰǎːj.jaː jùː.tʰîː.nǎj kʰáʔ",
+          "prosodyLabel": "high · rising · mid · low · falling · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.headache": {
+      "id": "x.headache",
+      "native": "ปวดหัวครับ",
+      "romanization": "puat hua khrap",
+      "ipa": "pùat.hǔa kʰráp",
+      "prosodyLabel": "low · rising · high",
+      "glossEn": "I have a headache.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ปวดหัวค่ะ",
+          "romanization": "puat hua kha",
+          "ipa": "pùat.hǔa kʰâʔ",
+          "prosodyLabel": "low · rising · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.diarrhoea": {
+      "id": "x.diarrhoea",
+      "native": "ท้องเสียครับ",
+      "romanization": "thong sia khrap",
+      "ipa": "tʰɔ́ːŋ.sǐa kʰráp",
+      "prosodyLabel": "high · rising · high",
+      "glossEn": "I have diarrhoea.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ท้องเสียค่ะ",
+          "romanization": "thong sia kha",
+          "ipa": "tʰɔ́ːŋ.sǐa kʰâʔ",
+          "prosodyLabel": "high · rising · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.fever": {
+      "id": "x.fever",
+      "native": "เป็นไข้ครับ",
+      "romanization": "pen khai khrap",
+      "ipa": "pen kʰâj kʰráp",
+      "prosodyLabel": "mid · falling · high",
+      "glossEn": "I have a fever.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เป็นไข้ค่ะ",
+          "romanization": "pen khai kha",
+          "ipa": "pen kʰâj kʰâʔ",
+          "prosodyLabel": "mid · falling · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.need-doctor": {
+      "id": "x.need-doctor",
+      "native": "อยากพบหมอครับ",
+      "romanization": "yak phop mo khrap",
+      "ipa": "jàːk pʰóp mɔ̌ː kʰráp",
+      "prosodyLabel": "low · high · rising · high",
+      "glossEn": "I'd like to see a doctor.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "อยากพบหมอค่ะ",
+          "romanization": "yak phop mo kha",
+          "ipa": "jàːk pʰóp mɔ̌ː kʰâʔ",
+          "prosodyLabel": "low · high · rising · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.help": {
+      "id": "x.help",
+      "native": "ช่วยด้วย",
+      "romanization": "chuai duai",
+      "ipa": "tɕʰûaj dûaj",
+      "prosodyLabel": "falling · falling",
+      "glossEn": "Help!",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.ambulance": {
+      "id": "x.ambulance",
+      "native": "เรียกรถพยาบาลด้วยครับ",
+      "romanization": "riak rot phayaban duai khrap",
+      "ipa": "rîak rót.pʰa.jaː.baːn dûaj kʰráp",
+      "prosodyLabel": "falling · high · mid · mid · mid · falling · high",
+      "glossEn": "Please call an ambulance.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เรียกรถพยาบาลด้วยค่ะ",
+          "romanization": "riak rot phayaban duai kha",
+          "ipa": "rîak rót.pʰa.jaː.baːn dûaj kʰâʔ",
+          "prosodyLabel": "falling · high · mid · mid · mid · falling · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.police": {
+      "id": "x.police",
+      "native": "เรียกตำรวจด้วยครับ",
+      "romanization": "riak tamruat duai khrap",
+      "ipa": "rîak tam.rùat dûaj kʰráp",
+      "prosodyLabel": "falling · mid · low · falling · high",
+      "glossEn": "Please call the police.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เรียกตำรวจด้วยค่ะ",
+          "romanization": "riak tamruat duai kha",
+          "ipa": "rîak tam.rùat dûaj kʰâʔ",
+          "prosodyLabel": "falling · mid · low · falling · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.slowly": {
+      "id": "x.slowly",
+      "native": "พูดช้าๆ หน่อยครับ",
+      "romanization": "phut cha cha noi khrap",
+      "ipa": "pʰûːt tɕʰáː.tɕʰáː nɔ̀j kʰráp",
+      "prosodyLabel": "falling · high · high · low · high",
+      "glossEn": "Please speak slowly.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "พูดช้าๆ หน่อยค่ะ",
+          "romanization": "phut cha cha noi kha",
+          "ipa": "pʰûːt tɕʰáː.tɕʰáː nɔ̀j kʰâʔ",
+          "prosodyLabel": "falling · high · high · low · falling",
+          "status": "draft"
+        }
+      ],
+      "notes": "ๆ repeats the previous word: ช้าๆ = cha cha."
+    },
+    "x.again": {
+      "id": "x.again",
+      "native": "พูดอีกทีได้ไหมครับ",
+      "romanization": "phut ik thi dai mai khrap",
+      "ipa": "pʰûːt ʔìːk.tʰiː dâj.mǎj kʰráp",
+      "prosodyLabel": "falling · low · mid · falling · rising · high",
+      "glossEn": "Could you say that again?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "พูดอีกทีได้ไหมคะ",
+          "romanization": "phut ik thi dai mai kha",
+          "ipa": "pʰûːt ʔìːk.tʰiː dâj.mǎj kʰáʔ",
+          "prosodyLabel": "falling · low · mid · falling · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.write": {
+      "id": "x.write",
+      "native": "เขียนให้หน่อยได้ไหมครับ",
+      "romanization": "khian hai noi dai mai khrap",
+      "ipa": "kʰǐan hâj nɔ̀j dâj.mǎj kʰráp",
+      "prosodyLabel": "rising · falling · low · falling · rising · high",
+      "glossEn": "Could you write it down?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "เขียนให้หน่อยได้ไหมคะ",
+          "romanization": "khian hai noi dai mai kha",
+          "ipa": "kʰǐan hâj nɔ̀j dâj.mǎj kʰáʔ",
+          "prosodyLabel": "rising · falling · low · falling · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.point": {
+      "id": "x.point",
+      "native": "ชี้ให้ดูหน่อยครับ",
+      "romanization": "chi hai du noi khrap",
+      "ipa": "tɕʰíː hâj duː nɔ̀j kʰráp",
+      "prosodyLabel": "high · falling · mid · low · high",
+      "glossEn": "Please point to it.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ชี้ให้ดูหน่อยค่ะ",
+          "romanization": "chi hai du noi kha",
+          "ipa": "tɕʰíː hâj duː nɔ̀j kʰâʔ",
+          "prosodyLabel": "high · falling · mid · low · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.dont-understand": {
+      "id": "x.dont-understand",
+      "native": "ไม่เข้าใจครับ",
+      "romanization": "mai khao chai khrap",
+      "ipa": "mâj.kʰâw.tɕaj kʰráp",
+      "prosodyLabel": "falling · falling · mid · high",
+      "glossEn": "I don't understand.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "ไม่เข้าใจค่ะ",
+          "romanization": "mai khao chai kha",
+          "ipa": "mâj.kʰâw.tɕaj kʰâʔ",
+          "prosodyLabel": "falling · falling · mid · falling",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.english": {
+      "id": "x.english",
+      "native": "พูดภาษาอังกฤษได้ไหมครับ",
+      "romanization": "phut phasa angkrit dai mai khrap",
+      "ipa": "pʰûːt pʰaː.sǎː.ʔaŋ.krìt dâj.mǎj kʰráp",
+      "prosodyLabel": "falling · mid · rising · mid · low · falling · rising · high",
+      "glossEn": "Do you speak English?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "variants": [
+        {
+          "dimensionKey": "speakerGender=female",
+          "native": "พูดภาษาอังกฤษได้ไหมคะ",
+          "romanization": "phut phasa angkrit dai mai kha",
+          "ipa": "pʰûːt pʰaː.sǎː.ʔaŋ.krìt dâj.mǎj kʰáʔ",
+          "prosodyLabel": "falling · mid · rising · mid · low · falling · rising · high",
+          "status": "draft"
+        }
+      ]
+    },
+    "x.yai-wheelchair": {
+      "id": "x.yai-wheelchair",
+      "native": "คุณยายใช้รถเข็นครับ",
+      "romanization": "khun yai chai rot khen khrap",
+      "ipa": "kʰun.jaːj tɕʰáj rót.kʰěn kʰráp",
+      "prosodyLabel": "mid · mid · high · high · rising · high",
+      "glossEn": "My grandmother uses a wheelchair.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คุณยาย (khun yai) is maternal grandmother and a polite way to refer to any elderly woman; use คุณย่า (khun ya) for a paternal grandmother.",
+      "registerNote": "Authored in Davy's male register (ครับ) for speaking about family; does not change with the speaker toggle. Use Show to let staff read it."
+    },
+    "x.yai-no-stairs": {
+      "id": "x.yai-no-stairs",
+      "native": "คุณยายขึ้นบันไดไม่ได้ครับ",
+      "romanization": "khun yai khuen bandai mai dai khrap",
+      "ipa": "kʰun.jaːj kʰɯ̂n ban.daj mâj dâj kʰráp",
+      "prosodyLabel": "mid · mid · falling · mid · mid · falling · falling · high",
+      "glossEn": "My grandmother can't climb stairs.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คุณยาย (khun yai) is maternal grandmother and a polite way to refer to any elderly woman; use คุณย่า (khun ya) for a paternal grandmother.",
+      "registerNote": "Authored in Davy's male register (ครับ) for speaking about family; does not change with the speaker toggle. Use Show to let staff read it."
+    },
+    "x.yai-slow": {
+      "id": "x.yai-slow",
+      "native": "คุณยายเดินช้าครับ",
+      "romanization": "khun yai doen cha khrap",
+      "ipa": "kʰun.jaːj dɤːn tɕʰáː kʰráp",
+      "prosodyLabel": "mid · mid · mid · high · high",
+      "glossEn": "My grandmother walks slowly.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คุณยาย (khun yai) is maternal grandmother and a polite way to refer to any elderly woman; use คุณย่า (khun ya) for a paternal grandmother.",
+      "registerNote": "Authored in Davy's male register (ครับ) for speaking about family; does not change with the speaker toggle. Use Show to let staff read it."
+    },
+    "x.yai-seat": {
+      "id": "x.yai-seat",
+      "native": "ขอที่นั่งให้คุณยายหน่อยครับ",
+      "romanization": "kho thi nang hai khun yai noi khrap",
+      "ipa": "kʰɔ̌ː tʰîː.nâŋ hâj kʰun.jaːj nɔ̀j kʰráp",
+      "prosodyLabel": "rising · falling · falling · falling · mid · mid · low · high",
+      "glossEn": "Could my grandmother have a seat, please?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คุณยาย (khun yai) is maternal grandmother and a polite way to refer to any elderly woman; use คุณย่า (khun ya) for a paternal grandmother.",
+      "registerNote": "Authored in Davy's male register (ครับ) for speaking about family; does not change with the speaker toggle. Use Show to let staff read it."
+    },
+    "x.ramp": {
+      "id": "x.ramp",
+      "native": "มีทางลาดไหมครับ",
+      "romanization": "mi thang lat mai khrap",
+      "ipa": "miː tʰaːŋ.lâːt mǎj kʰráp",
+      "prosodyLabel": "mid · mid · falling · rising · high",
+      "glossEn": "Is there a ramp?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คุณยาย (khun yai) is maternal grandmother and a polite way to refer to any elderly woman; use คุณย่า (khun ya) for a paternal grandmother.",
+      "registerNote": "Authored in Davy's male register (ครับ) for speaking about family; does not change with the speaker toggle. Use Show to let staff read it."
+    },
+    "x.yai-allergy": {
+      "id": "x.yai-allergy",
+      "native": "คุณยายแพ้ยาครับ",
+      "romanization": "khun yai phae ya khrap",
+      "ipa": "kʰun.jaːj pʰɛ́ː jaː kʰráp",
+      "prosodyLabel": "mid · mid · high · mid · high",
+      "glossEn": "My grandmother is allergic to some medicines.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คุณยาย (khun yai) is maternal grandmother and a polite way to refer to any elderly woman; use คุณย่า (khun ya) for a paternal grandmother.",
+      "registerNote": "Authored in Davy's male register (ครับ) for speaking about family; does not change with the speaker toggle. Use Show to let staff read it."
+    },
+    "x.yai-sick": {
+      "id": "x.yai-sick",
+      "native": "คุณยายไม่สบายครับ",
+      "romanization": "khun yai mai sabai khrap",
+      "ipa": "kʰun.jaːj mâj sa.baːj kʰráp",
+      "prosodyLabel": "mid · mid · falling · mid · mid · high",
+      "glossEn": "My grandmother is unwell.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คุณยาย (khun yai) is maternal grandmother and a polite way to refer to any elderly woman; use คุณย่า (khun ya) for a paternal grandmother.",
+      "registerNote": "Authored in Davy's male register (ครับ) for speaking about family; does not change with the speaker toggle. Use Show to let staff read it."
+    },
+    "r.dai": {
+      "id": "r.dai",
+      "native": "ได้",
+      "romanization": "dai",
+      "ipa": "dâj",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "Yes, you can. / OK.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.mai-dai": {
+      "id": "r.mai-dai",
+      "native": "ไม่ได้",
+      "romanization": "mai dai",
+      "ipa": "mâj dâj",
+      "prosodyLabel": "falling · falling",
+      "glossEn": "No, you can't.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.mi": {
+      "id": "r.mi",
+      "native": "มี",
+      "romanization": "mi",
+      "ipa": "miː",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "Yes, we have it.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.mai-mi": {
+      "id": "r.mai-mi",
+      "native": "ไม่มี",
+      "romanization": "mai mi",
+      "ipa": "mâj miː",
+      "prosodyLabel": "falling · mid",
+      "glossEn": "No, we don't have it.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.mot": {
+      "id": "r.mot",
+      "native": "หมดแล้ว",
+      "romanization": "mot laeo",
+      "ipa": "mòt lɛ́ːw",
+      "prosodyLabel": "low · high",
+      "glossEn": "Sold out.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.chai": {
+      "id": "r.chai",
+      "native": "ใช่",
+      "romanization": "chai",
+      "ipa": "tɕʰâj",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "Yes, that's right.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.mai-chai": {
+      "id": "r.mai-chai",
+      "native": "ไม่ใช่",
+      "romanization": "mai chai",
+      "ipa": "mâj tɕʰâj",
+      "prosodyLabel": "falling · falling",
+      "glossEn": "No, that's not right.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.ro": {
+      "id": "r.ro",
+      "native": "รอสักครู่",
+      "romanization": "ro sak khru",
+      "ipa": "rɔː sàk.kʰrûː",
+      "prosodyLabel": "mid · low · falling",
+      "glossEn": "Please wait a moment.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.ki-than": {
+      "id": "r.ki-than",
+      "native": "กี่ท่าน",
+      "romanization": "ki than",
+      "ipa": "kìː tʰân",
+      "prosodyLabel": "low · falling",
+      "glossEn": "How many people?",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.phet-mai": {
+      "id": "r.phet-mai",
+      "native": "เผ็ดไหม",
+      "romanization": "phet mai",
+      "ipa": "pʰèt mǎj",
+      "prosodyLabel": "low · rising",
+      "glossEn": "Spicy?",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.cash-or-card": {
+      "id": "r.cash-or-card",
+      "native": "เงินสดหรือบัตร",
+      "romanization": "ngoen sot rue bat",
+      "ipa": "ŋɤn.sòt rɯ̌ː bàt",
+      "prosodyLabel": "mid · low · rising · low",
+      "glossEn": "Cash or card?",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.eat-or-take": {
+      "id": "r.eat-or-take",
+      "native": "ทานที่นี่หรือกลับบ้าน",
+      "romanization": "than thi ni rue klap ban",
+      "ipa": "tʰaːn tʰîː.nîː rɯ̌ː klàp.bâːn",
+      "prosodyLabel": "mid · falling · falling · rising · low · falling",
+      "glossEn": "Eat here or take away?",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.cash-only": {
+      "id": "r.cash-only",
+      "native": "รับแต่เงินสด",
+      "romanization": "rap tae ngoen sot",
+      "ipa": "ráp tɛ̀ː ŋɤn.sòt",
+      "prosodyLabel": "high · low · mid · low",
+      "glossEn": "Cash only.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.card-fail": {
+      "id": "r.card-fail",
+      "native": "บัตรใช้ไม่ได้",
+      "romanization": "bat chai mai dai",
+      "ipa": "bàt tɕʰáj mâj dâj",
+      "prosodyLabel": "low · high · falling · falling",
+      "glossEn": "The card doesn't work.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.straight-left": {
+      "id": "r.straight-left",
+      "native": "ตรงไปแล้วเลี้ยวซ้าย",
+      "romanization": "trong pai laeo liao sai",
+      "ipa": "troŋ paj lɛ́ːw líaw sáːj",
+      "prosodyLabel": "mid · mid · high · high · high",
+      "glossEn": "Go straight, then turn left.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.not-far": {
+      "id": "r.not-far",
+      "native": "ไม่ไกล",
+      "romanization": "mai klai",
+      "ipa": "mâj klaj",
+      "prosodyLabel": "falling · mid",
+      "glossEn": "It's not far.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.full": {
+      "id": "r.full",
+      "native": "เต็ม",
+      "romanization": "tem",
+      "ipa": "tem",
+      "prosodyLabel": "˧ mid tone",
+      "glossEn": "Full (no rooms or seats).",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.yes-m": {
+      "id": "r.yes-m",
+      "native": "ครับ",
+      "romanization": "khrap",
+      "ipa": "kʰráp",
+      "prosodyLabel": "˦˥ high tone",
+      "glossEn": "Yes. (male staff)",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.yes-f": {
+      "id": "r.yes-f",
+      "native": "ค่ะ",
+      "romanization": "kha",
+      "ipa": "kʰâʔ",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "Yes. (female staff)",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p20": {
+      "id": "r.p20",
+      "native": "ยี่สิบบาท",
+      "romanization": "yi sip bat",
+      "ipa": "jîː.sìp bàːt",
+      "prosodyLabel": "falling · low · low",
+      "glossEn": "20 baht",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p35": {
+      "id": "r.p35",
+      "native": "สามสิบห้าบาท",
+      "romanization": "sam sip ha bat",
+      "ipa": "sǎːm.sìp.hâː bàːt",
+      "prosodyLabel": "rising · low · falling · low",
+      "glossEn": "35 baht",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p50": {
+      "id": "r.p50",
+      "native": "ห้าสิบบาท",
+      "romanization": "ha sip bat",
+      "ipa": "hâː.sìp bàːt",
+      "prosodyLabel": "falling · low · low",
+      "glossEn": "50 baht",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p80": {
+      "id": "r.p80",
+      "native": "แปดสิบบาท",
+      "romanization": "paet sip bat",
+      "ipa": "pɛ̀ːt.sìp bàːt",
+      "prosodyLabel": "low · low · low",
+      "glossEn": "80 baht",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p120": {
+      "id": "r.p120",
+      "native": "ร้อยยี่สิบบาท",
+      "romanization": "roi yi sip bat",
+      "ipa": "rɔ́ːj.jîː.sìp bàːt",
+      "prosodyLabel": "high · falling · low · low",
+      "glossEn": "120 baht",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p250": {
+      "id": "r.p250",
+      "native": "สองร้อยห้าสิบบาท",
+      "romanization": "song roi ha sip bat",
+      "ipa": "sɔ̌ːŋ.rɔ́ːj.hâː.sìp bàːt",
+      "prosodyLabel": "rising · high · falling · low · low",
+      "glossEn": "250 baht",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p1200": {
+      "id": "r.p1200",
+      "native": "พันสองร้อยบาท",
+      "romanization": "phan song roi bat",
+      "ipa": "pʰan.sɔ̌ːŋ.rɔ́ːj bàːt",
+      "prosodyLabel": "mid · rising · high · low",
+      "glossEn": "1,200 baht",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "cu.wai": {
+      "id": "cu.wai",
+      "native": "ไหว้",
+      "romanization": "wai",
+      "ipa": "wâj",
+      "prosodyLabel": "˥˩ falling tone",
+      "glossEn": "wai (palms-together greeting)",
+      "layer": "culture",
+      "depth": "core",
+      "status": "draft"
+    },
+    "cu.yai": {
+      "id": "cu.yai",
+      "native": "คุณยาย",
+      "romanization": "khun yai",
+      "ipa": "kʰun.jaːj",
+      "prosodyLabel": "mid · mid",
+      "glossEn": "grandmother (maternal); polite term for an elderly woman",
+      "layer": "culture",
+      "depth": "core",
+      "status": "draft",
+      "notes": "คุณยาย (khun yai) is maternal grandmother and a polite way to refer to any elderly woman; use คุณย่า (khun ya) for a paternal grandmother."
+    }
+  },
+  "sounds": [
+    {
+      "id": "sr.tones",
+      "title": "Five tones",
+      "depth": "core",
+      "contrastWith": ["mandarin", "english"],
+      "explanation": "Thai has five lexical tones: mid, low, falling, high and rising. Changing the tone changes the word: ข้าว khao (falling) 'rice', ข่าว khao (low) 'news', ขาว khao (rising) 'white'. Romanization (RTGS) does not show tone, so learn each word with its tone label. Mandarin speakers already hear pitch as meaning; Thai falling is roughly like Mandarin 4th tone, but Thai low tone (a low, slightly falling pitch) has no close Mandarin match. English uses pitch for questions and emphasis only, so keep the tone of each word steady even in questions.",
+      "minimalPairEntryIds": [
+        ["s.khao-rice", "s.khao-news"],
+        ["s.khao-rice", "s.khao-white"],
+        ["s.mai-not", "s.mai-q"],
+        ["s.mai-wood", "s.mai-new"],
+        ["s.klai-near", "s.klai-far"]
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "sr.aspiration",
+      "title": "Aspiration: k vs kh, t vs th, p vs ph",
+      "depth": "core",
+      "contrastWith": ["english", "mandarin"],
+      "explanation": "Thai separates unaspirated k, t, p (no puff of air, like English skin, stop, spin) from aspirated kh, th, ph (a puff of air, like English kin, top, pin). In RTGS, 'th' and 'ph' mean aspirated t and p, never the English 'th' or 'f' sounds. Mandarin speakers: this is the same contrast as pinyin g/k, d/t, b/p.",
+      "minimalPairEntryIds": [["s.kai", "s.khai"], ["s.ta", "s.tha"]],
+      "status": "draft"
+    },
+    {
+      "id": "sr.length",
+      "title": "Long and short vowels",
+      "depth": "core",
+      "contrastWith": ["english", "mandarin"],
+      "explanation": "Vowel length changes meaning: ข้าว (long aa) 'rice' vs เข้า (short a) 'enter'. IPA marks long vowels with ː. RTGS does not mark length.",
+      "minimalPairEntryIds": [["s.khao-rice", "s.khao-enter"]],
+      "status": "draft"
+    },
+    {
+      "id": "sr.finals",
+      "title": "Final consonants collapse",
+      "depth": "linguist",
+      "contrastWith": ["english"],
+      "explanation": "At the end of a syllable only p, t, k (unreleased), a glottal stop after some short vowels (จะ cha), m, n, ng, w and y occur. Many letters share one final sound: ด ต ท ถ ส จ ช all end as t (บาท bat, รถ rot). Unreleased stops can sound like the syllable is cut off; they are still distinct.",
+      "minimalPairEntryIds": [],
+      "status": "draft"
+    },
+    {
+      "id": "sr.reductions",
+      "title": "Natural-speech reductions",
+      "depth": "linguist",
+      "contrastWith": ["english"],
+      "explanation": "In everyday speech the r in clusters is often dropped (ครับ khrap often sounds like kháp) and initial r is often said as l. Expect this in replies; it is a tendency, not a rule.",
+      "minimalPairEntryIds": [],
+      "status": "draft"
+    }
+  ],
+  "scriptRules": [
+    {
+      "id": "sx.abugida",
+      "title": "How Thai script works",
+      "depth": "script",
+      "explanation": "Thai is written left to right with consonant letters carrying vowel marks that can sit before, after, above or below them. Words are not separated by spaces; spaces mark phrase or sentence breaks.",
+      "exampleEntryIds": ["s.kai", "s.khao-enter", "s.mai-wood", "sc.toilet"],
+      "status": "draft"
+    },
+    {
+      "id": "sx.tone-marks",
+      "title": "Consonant class and tone marks",
+      "depth": "script",
+      "explanation": "Each consonant belongs to a class (mid, high or low). The class, the tone mark and the syllable type together set the tone. Example with high-class ข: no mark gives rising (ขาว), mai ek ่ gives low (ข่าว), mai tho ้ gives falling (ข้าว).",
+      "exampleEntryIds": ["s.khao-white", "s.khao-news", "s.khao-rice"],
+      "status": "draft"
+    },
+    {
+      "id": "sx.digits",
+      "title": "Thai digits",
+      "depth": "script",
+      "explanation": "Prices and signs mostly use 0–9, but Thai digits ๐–๙ still appear on some signs, menus and official documents.",
+      "exampleEntryIds": ["n.1", "n.5", "n.10"],
+      "status": "draft"
+    },
+    {
+      "id": "sx.signs",
+      "title": "Sight words for signs",
+      "depth": "script",
+      "explanation": "Recognise a few signs as whole shapes: entrance, exit, toilet, men, women, push, pull, open, closed, no entry.",
+      "exampleEntryIds": [
+        "sc.entrance",
+        "sc.exit",
+        "sc.toilet",
+        "sc.men",
+        "sc.women",
+        "sc.push",
+        "sc.pull",
+        "sc.no-entry",
+        "sc.open",
+        "sc.closed",
+        "sc.lift",
+        "sc.pharmacy"
+      ],
+      "status": "draft"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "pt.order",
+      "title": "Word order",
+      "formula": "Subject + Verb + Object; Noun + Modifier",
+      "explanation": "Basic order is like English and Mandarin (I allergic peanuts). Modifiers follow the noun: น้ำเย็น nam yen is water + cold. The subject is often dropped when clear.",
+      "exampleEntryIds": ["x.phae-thua", "p.nam-yen", "p.phom", "p.chan", "p.khun"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.particles",
+      "title": "Polite particles",
+      "formula": "… + ครับ (male) / ค่ะ (female, statement) / คะ (female, question)",
+      "explanation": "End most sentences to strangers with a polite particle. It depends on the speaker's gender, not the listener's. Leaving it off with staff can sound curt.",
+      "exampleEntryIds": ["p.khrap", "p.kha-s", "p.kha-q", "x.khopkhun"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.negation",
+      "title": "Negation with ไม่",
+      "formula": "ไม่ (mai) + verb / adjective",
+      "explanation": "Put ไม่ (falling tone) before the verb or adjective.",
+      "exampleEntryIds": ["p.mai-phet"],
+      "negationEntryIds": ["p.mai-phet", "p.mai-khaochai", "c.mai-mi"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.questions",
+      "title": "Yes/no questions with ไหม",
+      "formula": "statement + ไหม (mai, rising)? → answer by repeating the verb",
+      "explanation": "Add ไหม at the end. There is no single word for yes or no: answer with the verb (ได้ 'can' / ไม่ได้ 'can't', มี 'have' / ไม่มี 'don't have').",
+      "exampleEntryIds": ["p.phet-mai"],
+      "questionEntryIds": ["p.phet-mai", "c.dai-mai", "x.has-lift"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.classifiers",
+      "title": "Counting with classifiers",
+      "formula": "Noun + number + classifier",
+      "explanation": "Counted things need a classifier after the number: ขวด bottle, แก้ว glass, คน person, จาน plate. Mandarin speakers know this pattern, but the order is reversed (noun first).",
+      "exampleEntryIds": ["p.nam-2-bottles", "p.coffee-2-glasses", "p.2-people"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.aspect",
+      "title": "Time without tense",
+      "formula": "verb + แล้ว (done) · ยังไม่ + verb (not yet) · จะ + verb (will)",
+      "explanation": "Verbs never change form. Add แล้ว for completion, ยังไม่ before the verb for not yet (ยัง alone means still), and จะ for future.",
+      "exampleEntryIds": ["p.kin-laeo", "p.laeo", "p.yang", "p.yang-mai-kin", "p.cha"],
+      "status": "draft"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "is.greeting",
+      "category": "greeting",
+      "title": "Greet and thank",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Greet",
+          "sayEntryId": "x.sawatdi",
+          "likelyReplyIds": ["x.sawatdi", "r.yes-m", "r.yes-f"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Thank",
+          "sayEntryId": "x.khopkhun",
+          "likelyReplyIds": ["x.maipenrai"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Apologise",
+          "sayEntryId": "x.khothot",
+          "likelyReplyIds": ["x.maipenrai"],
+          "repairIds": ["x.slowly", "x.again"]
+        }
+      ]
+    },
+    {
+      "id": "is.ordering",
+      "category": "ordering",
+      "title": "Order at a food stall",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Ask for the menu",
+          "sayEntryId": "x.menu",
+          "likelyReplyIds": ["r.ki-than", "r.ro"],
+          "repairIds": ["x.english", "x.point"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Order",
+          "sayEntryId": "x.this-one",
+          "likelyReplyIds": ["r.phet-mai", "r.mot", "r.eat-or-take"],
+          "repairIds": ["x.point", "x.slowly"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Spice level",
+          "sayEntryId": "x.mai-phet",
+          "likelyReplyIds": ["r.dai", "r.yes-f", "r.yes-m"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Allergy",
+          "sayEntryId": "x.phae-thua",
+          "likelyReplyIds": ["r.dai", "r.mai-dai"],
+          "repairIds": ["x.write", "x.again"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Eat here",
+          "sayEntryId": "x.kin-thini",
+          "likelyReplyIds": ["r.dai", "r.ro"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 6,
+          "label": "Exit",
+          "sayEntryId": "x.khopkhun",
+          "likelyReplyIds": ["x.maipenrai"],
+          "repairIds": ["x.slowly", "x.again"]
+        }
+      ]
+    },
+    {
+      "id": "is.paying",
+      "category": "paying",
+      "title": "Pay the bill",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Ask for the bill",
+          "sayEntryId": "x.check-bin",
+          "likelyReplyIds": ["r.ro", "r.p250"],
+          "repairIds": ["x.write", "x.again"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Card?",
+          "sayEntryId": "x.card-ok",
+          "likelyReplyIds": ["r.dai", "r.cash-only"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Card declined",
+          "sayEntryId": "x.qr-ok",
+          "likelyReplyIds": ["r.card-fail", "r.dai", "r.mai-dai"],
+          "repairIds": ["x.write", "x.slowly"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Pay cash",
+          "sayEntryId": "x.cash",
+          "likelyReplyIds": ["r.dai"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Exit",
+          "sayEntryId": "x.khopkhun",
+          "likelyReplyIds": ["x.maipenrai"],
+          "repairIds": ["x.slowly", "x.again"]
+        }
+      ]
+    },
+    {
+      "id": "is.taxi",
+      "category": "directions_transport",
+      "title": "Taxi or Grab ride",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Meter",
+          "sayEntryId": "x.meter",
+          "likelyReplyIds": ["r.dai", "r.mai-dai"],
+          "repairIds": ["x.again", "x.point"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Directions",
+          "sayEntryId": "x.straight",
+          "likelyReplyIds": ["r.yes-m", "r.yes-f"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Turn",
+          "sayEntryId": "x.left",
+          "likelyReplyIds": ["r.yes-m", "r.yes-f"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Stop",
+          "sayEntryId": "x.stop-here",
+          "likelyReplyIds": ["r.dai"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Is it near?",
+          "sayEntryId": "x.near",
+          "likelyReplyIds": ["r.not-far", "r.straight-left"],
+          "repairIds": ["x.point", "x.write"]
+        }
+      ]
+    },
+    {
+      "id": "is.lodging",
+      "category": "lodging",
+      "title": "Hotel arrival and problems",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Check in",
+          "sayEntryId": "x.checkin",
+          "likelyReplyIds": ["r.ro", "r.full"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Lift",
+          "sayEntryId": "x.has-lift",
+          "likelyReplyIds": ["r.mi", "r.mai-mi"],
+          "repairIds": ["x.point", "x.again"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Problem",
+          "sayEntryId": "x.ac-broken",
+          "likelyReplyIds": ["r.ro", "r.yes-m", "r.yes-f"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Problem",
+          "sayEntryId": "x.no-hot-water",
+          "likelyReplyIds": ["r.ro"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Late arrival",
+          "sayEntryId": "x.late",
+          "likelyReplyIds": ["r.dai"],
+          "repairIds": ["x.write", "x.slowly"]
+        }
+      ]
+    },
+    {
+      "id": "is.shopping",
+      "category": "shopping",
+      "title": "Market shopping",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Look",
+          "sayEntryId": "x.just-looking",
+          "likelyReplyIds": ["r.yes-m", "r.yes-f"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Choose",
+          "sayEntryId": "x.this-one",
+          "likelyReplyIds": ["r.p120", "r.mi", "r.mai-mi"],
+          "repairIds": ["x.write", "x.point"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Bargain",
+          "sayEntryId": "x.discount",
+          "likelyReplyIds": ["r.dai", "r.mai-dai", "r.p80"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Exit",
+          "sayEntryId": "x.khopkhun",
+          "likelyReplyIds": ["x.maipenrai"],
+          "repairIds": ["x.slowly", "x.again"]
+        }
+      ]
+    },
+    {
+      "id": "is.health",
+      "category": "health_allergy",
+      "title": "Pharmacy and doctor",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Find a pharmacy",
+          "sayEntryId": "x.where-pharmacy",
+          "likelyReplyIds": ["r.straight-left", "r.not-far"],
+          "repairIds": ["x.point", "x.write"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Symptom",
+          "sayEntryId": "x.headache",
+          "likelyReplyIds": ["r.ro", "r.yes-f", "r.yes-m"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Symptom",
+          "sayEntryId": "x.diarrhoea",
+          "likelyReplyIds": ["r.ro"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Grandmother's allergy",
+          "sayEntryId": "x.yai-allergy",
+          "likelyReplyIds": ["r.yes-f", "r.yes-m"],
+          "repairIds": ["x.write", "x.again"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Doctor",
+          "sayEntryId": "x.need-doctor",
+          "likelyReplyIds": ["r.ro", "r.dai"],
+          "repairIds": ["x.english", "x.write"]
+        }
+      ]
+    },
+    {
+      "id": "is.mobility",
+      "category": "mobility",
+      "title": "Travelling with grandmother",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Wheelchair",
+          "sayEntryId": "x.yai-wheelchair",
+          "likelyReplyIds": ["r.yes-m", "r.yes-f"],
+          "repairIds": ["x.point", "x.again"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Lift or ramp",
+          "sayEntryId": "x.ramp",
+          "likelyReplyIds": ["r.mi", "r.mai-mi"],
+          "repairIds": ["x.point", "x.write"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Stairs",
+          "sayEntryId": "x.yai-no-stairs",
+          "likelyReplyIds": ["r.dai", "r.ro"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Pace",
+          "sayEntryId": "x.yai-slow",
+          "likelyReplyIds": ["x.maipenrai", "r.dai"],
+          "repairIds": ["x.slowly", "x.again"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Seat",
+          "sayEntryId": "x.yai-seat",
+          "likelyReplyIds": ["r.dai", "r.yes-f"],
+          "repairIds": ["x.slowly", "x.again"]
+        }
+      ]
+    },
+    {
+      "id": "is.emergency",
+      "category": "emergency",
+      "title": "Emergencies",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Get attention",
+          "sayEntryId": "x.help",
+          "likelyReplyIds": ["r.ro"],
+          "repairIds": ["x.english", "x.point"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Unwell",
+          "sayEntryId": "x.yai-sick",
+          "likelyReplyIds": ["r.ro"],
+          "repairIds": ["x.english", "x.write"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Ambulance",
+          "sayEntryId": "x.ambulance",
+          "likelyReplyIds": ["r.dai", "r.ro"],
+          "repairIds": ["x.write", "x.again"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Police",
+          "sayEntryId": "x.police",
+          "likelyReplyIds": ["r.dai"],
+          "repairIds": ["x.write", "x.english"]
+        }
+      ]
+    },
+    {
+      "id": "is.repair",
+      "category": "repair",
+      "title": "When you're stuck",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Slower",
+          "sayEntryId": "x.slowly",
+          "likelyReplyIds": ["r.dai"],
+          "repairIds": ["x.again"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Again",
+          "sayEntryId": "x.again",
+          "likelyReplyIds": ["r.dai"],
+          "repairIds": ["x.slowly"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Write",
+          "sayEntryId": "x.write",
+          "likelyReplyIds": ["r.dai"],
+          "repairIds": ["x.point"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Point",
+          "sayEntryId": "x.point",
+          "likelyReplyIds": ["r.dai"],
+          "repairIds": ["x.write"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Don't understand",
+          "sayEntryId": "x.dont-understand",
+          "likelyReplyIds": ["x.maipenrai"],
+          "repairIds": ["x.english"]
+        },
+        {
+          "stepOrder": 6,
+          "label": "English?",
+          "sayEntryId": "x.english",
+          "likelyReplyIds": ["r.dai", "r.mai-dai"],
+          "repairIds": ["x.write"]
+        }
+      ]
+    }
+  ],
+  "builderGroups": [
+    {
+      "id": "b.kho",
+      "title": "Could I have …?",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "ขอ{item}ครับ",
+          "romanizationTemplate": "kho {item} khrap",
+          "ipaTemplate": "kʰɔ̌ː {item} kʰráp",
+          "glossEnTemplate": "Could I have {item}, please?"
+        },
+        {
+          "dimensionKey": "speakerGender=female",
+          "nativeTemplate": "ขอ{item}ค่ะ",
+          "romanizationTemplate": "kho {item} kha",
+          "ipaTemplate": "kʰɔ̌ː {item} kʰâʔ",
+          "glossEnTemplate": "Could I have {item}, please?"
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "item",
+          "label": "Food or drink",
+          "optionEntryIds": [
+            "v.khao-phat",
+            "v.phat-thai",
+            "v.khao-man-kai",
+            "v.tom-yam-kung",
+            "v.nam-plao",
+            "v.kafae-yen",
+            "v.cha-yen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b.mai-sai",
+      "title": "No … please",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "ไม่ใส่{item}ครับ",
+          "romanizationTemplate": "mai sai {item} khrap",
+          "ipaTemplate": "mâj.sàj {item} kʰráp",
+          "glossEnTemplate": "No {item}, please."
+        },
+        {
+          "dimensionKey": "speakerGender=female",
+          "nativeTemplate": "ไม่ใส่{item}ค่ะ",
+          "romanizationTemplate": "mai sai {item} kha",
+          "ipaTemplate": "mâj.sàj {item} kʰâʔ",
+          "glossEnTemplate": "No {item}, please."
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "item",
+          "label": "Leave out",
+          "optionEntryIds": ["v.phrik", "v.thua", "v.msg", "v.namtan", "v.namkhaeng", "v.kung"]
+        }
+      ]
+    },
+    {
+      "id": "b.thao-rai",
+      "title": "How much is …?",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "{item}เท่าไรครับ",
+          "romanizationTemplate": "{item} thao rai khrap",
+          "ipaTemplate": "{item} tʰâw.raj kʰráp",
+          "glossEnTemplate": "How much is the {item}?"
+        },
+        {
+          "dimensionKey": "speakerGender=female",
+          "nativeTemplate": "{item}เท่าไรคะ",
+          "romanizationTemplate": "{item} thao rai kha",
+          "ipaTemplate": "{item} tʰâw.raj kʰáʔ",
+          "glossEnTemplate": "How much is the {item}?"
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "item",
+          "label": "Item",
+          "optionEntryIds": [
+            "v.khao-phat",
+            "v.phat-thai",
+            "v.khao-man-kai",
+            "v.tom-yam-kung",
+            "v.nam-plao",
+            "v.kafae-yen",
+            "v.cha-yen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b.pai",
+      "title": "Take me to …",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "ไป{place}ครับ",
+          "romanizationTemplate": "pai {place} khrap",
+          "ipaTemplate": "paj {place} kʰráp",
+          "glossEnTemplate": "Take me to the {place}, please."
+        },
+        {
+          "dimensionKey": "speakerGender=female",
+          "nativeTemplate": "ไป{place}ค่ะ",
+          "romanizationTemplate": "pai {place} kha",
+          "ipaTemplate": "paj {place} kʰâʔ",
+          "glossEnTemplate": "Take me to the {place}, please."
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "place",
+          "label": "Destination",
+          "optionEntryIds": [
+            "v.sanambin",
+            "v.rongraem",
+            "v.sathani-rotfai",
+            "v.rongphayaban",
+            "v.talat",
+            "v.bts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b.where",
+      "title": "Where is …?",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "{place}อยู่ที่ไหนครับ",
+          "romanizationTemplate": "{place} yu thi nai khrap",
+          "ipaTemplate": "{place} jùː.tʰîː.nǎj kʰráp",
+          "glossEnTemplate": "Where's the {place}?"
+        },
+        {
+          "dimensionKey": "speakerGender=female",
+          "nativeTemplate": "{place}อยู่ที่ไหนคะ",
+          "romanizationTemplate": "{place} yu thi nai kha",
+          "ipaTemplate": "{place} jùː.tʰîː.nǎj kʰáʔ",
+          "glossEnTemplate": "Where's the {place}?"
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "place",
+          "label": "Place",
+          "optionEntryIds": ["sc.toilet", "sc.lift", "sc.pharmacy", "sc.exit", "v.bts"]
+        }
+      ]
+    },
+    {
+      "id": "b.mi",
+      "title": "Is there …?",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "มี{thing}ไหมครับ",
+          "romanizationTemplate": "mi {thing} mai khrap",
+          "ipaTemplate": "miː {thing} mǎj kʰráp",
+          "glossEnTemplate": "Is there a {thing} here?"
+        },
+        {
+          "dimensionKey": "speakerGender=female",
+          "nativeTemplate": "มี{thing}ไหมคะ",
+          "romanizationTemplate": "mi {thing} mai kha",
+          "ipaTemplate": "miː {thing} mǎj kʰáʔ",
+          "glossEnTemplate": "Is there a {thing} here?"
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "thing",
+          "label": "Thing",
+          "optionEntryIds": ["v.thang-lat", "v.rot-khen", "sc.lift", "sc.toilet", "v.menu-en"]
+        }
+      ]
+    }
+  ],
+  "cultureRules": [
+    {
+      "id": "cr.01",
+      "domain": "greetings_small_talk",
+      "rule": "Return a wai with palms together and a slight bow.",
+      "why": "The wai is a standard respectful Thai greeting.",
+      "whenItApplies": "Bangkok and Chiang Mai; greetings",
+      "severity": "strong_norm",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.02",
+      "domain": "daily_routines",
+      "rule": "Remove your shoes before entering a Thai home.",
+      "why": "This is customary when visiting someone's home.",
+      "whenItApplies": "Thai homes",
+      "severity": "strong_norm",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.03",
+      "domain": "sacred_sensitive",
+      "rule": "Cover your shoulders, upper arms and upper legs, and remove footwear before entering Buddhist buildings.",
+      "why": "Modest dress and removing shoes show respect.",
+      "whenItApplies": "Buddhist temples",
+      "severity": "strong_norm",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.04",
+      "domain": "social_roles",
+      "rule": "Give way to monks; women should avoid touching monks or their belongings.",
+      "why": "These practices reflect Buddhist conventions of respect.",
+      "whenItApplies": "Around Buddhist monks",
+      "severity": "strong_norm",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.05",
+      "domain": "body_gesture",
+      "rule": "Keep the soles of your feet from pointing at people, monks or Buddha images.",
+      "why": "Pointing the soles toward them is considered disrespectful.",
+      "whenItApplies": "Homes and Buddhist sites",
+      "severity": "strong_norm",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.06",
+      "domain": "sacred_sensitive",
+      "rule": "Do not touch Buddha statues on the head.",
+      "why": "Buddha images are treated with particular reverence.",
+      "whenItApplies": "Buddhist sites",
+      "severity": "strong_norm",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.07",
+      "domain": "sacred_sensitive",
+      "rule": "Do not criticise the Thai monarchy, including online.",
+      "why": "Lèse-majesté is illegal, can be interpreted broadly and carries long prison sentences.",
+      "whenItApplies": "Thailand and online posts concerning the monarchy",
+      "severity": "law",
+      "source": {
+        "title": "FCDO Thailand: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.08",
+      "domain": "food_drink",
+      "rule": "Expect dishes to be placed centrally for sharing.",
+      "why": "Shared dishes are common when dining out.",
+      "whenItApplies": "Thai restaurants",
+      "severity": "preference",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.09",
+      "domain": "food_drink",
+      "rule": "Ask about fish sauce, oyster sauce and egg if someone avoids them.",
+      "why": "These ingredients are widely used even when a dish contains no visible meat or fish.",
+      "whenItApplies": "Restaurants and food stalls",
+      "severity": "preference",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.10",
+      "domain": "food_drink",
+      "rule": "Do not drink tap water.",
+      "why": "Lonely Planet advises against it to reduce the risk of stomach illness.",
+      "whenItApplies": "Thailand",
+      "severity": "preference",
+      "source": {
+        "title": "18 Things You Need to Know Before Visiting Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.11",
+      "domain": "food_drink",
+      "rule": "Check alcohol-sale restrictions before buying alcohol overnight.",
+      "why": "Sales are restricted from midnight to 11 a.m., with exceptions including licensed hotels and international airport terminals.",
+      "whenItApplies": "Thailand; alcohol retailers and venues",
+      "severity": "law",
+      "source": {
+        "title": "FCDO Thailand: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.12",
+      "domain": "money_markets",
+      "rule": "Consider leaving a small taxi tip if you wish.",
+      "why": "A tip is appreciated but not required.",
+      "whenItApplies": "Bangkok taxis",
+      "severity": "preference",
+      "source": {
+        "title": "How to Get Around in Bangkok (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/getting-around-bangkok",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.13",
+      "domain": "public_space",
+      "rule": "Make sure a Bangkok taxi driver starts the meter.",
+      "why": "Bangkok taxis are metered.",
+      "whenItApplies": "Bangkok street-hail taxis",
+      "severity": "preference",
+      "source": {
+        "title": "How to Get Around in Bangkok (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/getting-around-bangkok",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.14",
+      "domain": "money_markets",
+      "rule": "Agree on a tuk-tuk fare before boarding.",
+      "why": "Tuk-tuk fares are negotiated and initial prices can be high.",
+      "whenItApplies": "Thai cities",
+      "severity": "preference",
+      "source": {
+        "title": "All the Ways to Get Around in Thailand (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/getting-around-thailand",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.15",
+      "domain": "safety_friction",
+      "rule": "Leave vapes and e-cigarettes at home.",
+      "why": "Possessing or using them is illegal, including for tourists.",
+      "whenItApplies": "Thailand",
+      "severity": "law",
+      "source": {
+        "title": "FCDO Thailand: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.16",
+      "domain": "safety_friction",
+      "rule": "Avoid illegal drugs and do not buy cannabis without a Thai-issued medical prescription.",
+      "why": "Drug laws are strict and recreational cannabis use remains illegal.",
+      "whenItApplies": "Thailand",
+      "severity": "law",
+      "source": {
+        "title": "FCDO Thailand: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.17",
+      "domain": "safety_friction",
+      "rule": "Check air quality and adjust outdoor plans when pollution is high.",
+      "why": "Seasonal crop-burning smoke (Lonely Planet dates it January–March in the north) can make particulate pollution dangerous, especially for older travellers.",
+      "whenItApplies": "Chiang Mai and Bangkok; Chiang Mai especially in the smoky season",
+      "severity": "preference",
+      "source": {
+        "title": "FCDO Thailand: Health",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/health",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.18",
+      "domain": "institutions_services",
+      "rule": "Use a pharmacy rather than buying medicine on the street.",
+      "why": "Street medication may be counterfeit or stolen; Thai pharmacies are widely available.",
+      "whenItApplies": "Thailand; medication needs",
+      "severity": "preference",
+      "source": {
+        "title": "FCDO Thailand: Health",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/health",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.19",
+      "domain": "institutions_services",
+      "rule": "Save 1669 for an ambulance, 191 for police and 1155 for tourist police.",
+      "why": "These are Thailand's listed emergency and tourist-police numbers.",
+      "whenItApplies": "Thailand; emergencies",
+      "severity": "preference",
+      "source": {
+        "title": "FCDO Thailand: Getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.20",
+      "domain": "public_space",
+      "rule": "Check station accessibility in advance and allow extra time for transfers.",
+      "why": "Pavements are uneven and Bangkok rail transfers can involve long walks.",
+      "whenItApplies": "Bangkok; especially with a wheelchair user",
+      "severity": "preference",
+      "source": {
+        "title": "How to Get Around in Bangkok (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/getting-around-bangkok",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    }
+  ],
+  "cultureCoverage": [
+    {
+      "domain": "values_norms",
+      "coverage": "brief",
+      "note": "No standalone rule yet; respect for monarchy, religion and elders is covered under sacred/sensitive and social roles."
+    },
+    {
+      "domain": "social_roles",
+      "coverage": "brief",
+      "note": "One sourced rule so far."
+    },
+    {
+      "domain": "greetings_small_talk",
+      "coverage": "brief",
+      "note": "One sourced rule so far."
+    },
+    {
+      "domain": "daily_routines",
+      "coverage": "brief",
+      "note": "One sourced rule so far."
+    },
+    {
+      "domain": "food_drink",
+      "coverage": "covered"
+    },
+    {
+      "domain": "money_markets",
+      "coverage": "covered"
+    },
+    {
+      "domain": "public_space",
+      "coverage": "covered"
+    },
+    {
+      "domain": "institutions_services",
+      "coverage": "covered"
+    },
+    {
+      "domain": "calendar_observances",
+      "coverage": "brief",
+      "note": "Official 2027 dates for Makha Bucha Day (a Buddhist holiday with alcohol-sale restrictions) and Chinese New Year effects in Bangkok were not verifiable on 2026-12-31. Re-check before travel; nothing is asserted here."
+    },
+    {
+      "domain": "sacred_sensitive",
+      "coverage": "covered"
+    },
+    {
+      "domain": "body_gesture",
+      "coverage": "brief",
+      "note": "One sourced rule so far."
+    },
+    {
+      "domain": "safety_friction",
+      "coverage": "covered"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d.mp-kai-khai",
+      "type": "minimal_pair",
+      "promptEntryId": "s.khai",
+      "choiceEntryIds": ["s.kai", "s.khai"]
+    },
+    {
+      "id": "d.mp-ta-tha",
+      "type": "minimal_pair",
+      "promptEntryId": "s.ta",
+      "choiceEntryIds": ["s.ta", "s.tha"]
+    },
+    {
+      "id": "d.mp-length",
+      "type": "minimal_pair",
+      "promptEntryId": "s.khao-enter",
+      "choiceEntryIds": ["s.khao-rice", "s.khao-enter"]
+    },
+    {
+      "id": "d.tone-khao",
+      "type": "tone_stress_id",
+      "promptEntryId": "s.khao-news",
+      "choiceEntryIds": ["s.khao-rice", "s.khao-news", "s.khao-white"]
+    },
+    {
+      "id": "d.tone-mai",
+      "type": "tone_stress_id",
+      "promptEntryId": "s.mai-q",
+      "choiceEntryIds": ["s.mai-not", "s.mai-q", "s.mai-wood", "s.mai-new"]
+    },
+    {
+      "id": "d.tone-klai",
+      "type": "tone_stress_id",
+      "promptEntryId": "s.klai-far",
+      "choiceEntryIds": ["s.klai-near", "s.klai-far"]
+    },
+    {
+      "id": "d.num-20",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p20",
+      "expectedAnswer": "20",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-35",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p35",
+      "expectedAnswer": "35",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-50",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p50",
+      "expectedAnswer": "50",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-80",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p80",
+      "expectedAnswer": "80",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-120",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p120",
+      "expectedAnswer": "120",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-250",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p250",
+      "expectedAnswer": "250",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-1200",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p1200",
+      "expectedAnswer": "1200",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.reply-mot",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.mot",
+      "choiceEntryIds": ["r.mot", "r.dai", "r.ro"]
+    },
+    {
+      "id": "d.reply-cash",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.cash-or-card",
+      "choiceEntryIds": ["r.cash-or-card", "r.eat-or-take", "r.ki-than"]
+    },
+    {
+      "id": "d.reply-cardfail",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.card-fail",
+      "choiceEntryIds": ["r.cash-only", "r.card-fail", "r.mai-mi"]
+    },
+    {
+      "id": "d.reply-kithan",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.ki-than",
+      "choiceEntryIds": ["r.ki-than", "r.phet-mai", "r.ro"]
+    },
+    {
+      "id": "d.reply-dir",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.straight-left",
+      "choiceEntryIds": ["r.straight-left", "r.not-far", "x.right"]
+    },
+    {
+      "id": "d.dict-maipenrai",
+      "type": "dictation",
+      "promptEntryId": "x.maipenrai",
+      "expectedAnswer": "mai pen rai"
+    },
+    {
+      "id": "d.dict-hongnam",
+      "type": "dictation",
+      "promptEntryId": "sc.toilet",
+      "expectedAnswer": "hong nam"
+    },
+    {
+      "id": "d.dict-aroi",
+      "type": "dictation",
+      "promptEntryId": "x.aroi",
+      "expectedAnswer": "aroi mak"
+    },
+    {
+      "id": "d.prod-thanks",
+      "type": "production",
+      "promptEntryId": "x.khopkhun"
+    },
+    {
+      "id": "d.prod-maiphet",
+      "type": "production",
+      "promptEntryId": "x.mai-phet"
+    },
+    {
+      "id": "d.prod-bill",
+      "type": "production",
+      "promptEntryId": "x.check-bin"
+    },
+    {
+      "id": "d.prod-wheelchair",
+      "type": "production",
+      "promptEntryId": "x.yai-wheelchair"
+    },
+    {
+      "id": "d.prod-slowly",
+      "type": "production",
+      "promptEntryId": "x.slowly"
+    }
+  ],
+  "audioManifest": {}
+}

@@ -27,6 +27,7 @@
   "dependencies": {
     "@fontsource/charis-sil": "6.0.2",
     "@fontsource/noto-sans-arabic": "6.0.1",
+    "@fontsource/noto-sans-thai": "6.0.1",
     "idb-keyval": "6.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

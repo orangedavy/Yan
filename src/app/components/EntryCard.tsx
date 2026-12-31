@@ -28,6 +28,7 @@ export function EntryCard({ entry, tag, children }: Props) {
       )}
       <PhraseLines
         native={<NativeText>{r.native}</NativeText>}
+        nativeText={r.native}
         romanization={r.romanization}
         ipa={r.ipa}
         prosodyLabel={r.prosodyLabel}

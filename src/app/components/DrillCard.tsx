@@ -74,9 +74,11 @@ export function DrillCard({ drill, onAnswered }: Props) {
               }
             >
               <NativeText>{r.native}</NativeText>
+              {/* Meaning helps tell apart words spelled alike (e.g. homographs). */}
               <span className="choice-sub">
-                {r.romanization}
-                {drill.type === "reply_comprehension" ? ` — ${c.glossEn}` : ""}
+                {[r.romanization !== r.native ? r.romanization : null, c.glossEn]
+                  .filter(Boolean)
+                  .join(" — ")}
               </span>
             </button>
           );

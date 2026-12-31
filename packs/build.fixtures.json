@@ -1,0 +1,13 @@
+{
+  "packs": ["fixtures/rtl-stub"],
+  "bundles": [],
+  "nativeFonts": [
+    {
+      "family": "Noto Sans Arabic",
+      "css": [
+        "@fontsource/noto-sans-arabic/arabic-400.css",
+        "@fontsource/noto-sans-arabic/arabic-700.css"
+      ]
+    }
+  ]
+}

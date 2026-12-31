@@ -1,0 +1,2485 @@
+{
+  "$schema": "../../schema/language-pack.schema.json",
+  "id": "ms",
+  "languageName": "Malay",
+  "nativeName": "Bahasa Melayu",
+  "speechLang": "ms-MY",
+  "scriptDirection": "ltr",
+  "romanizationSystem": "Standard Malay Rumi (Latin) spelling; the romanization line is the spelling itself",
+  "version": "0.1.0",
+  "lastReviewed": "2026-12-31",
+  "sources": [
+    {
+      "title": "Dewan Bahasa dan Pustaka, Pusat Rujukan Persuratan Melayu (PRPM) dictionary",
+      "url": "https://prpm.dbp.gov.my/",
+      "dateChecked": "2026-12-31"
+    },
+    {
+      "title": "Clynes, A. & Deterding, D. (2011). Standard Malay (Brunei). Journal of the International Phonetic Association 41(2), 259-268",
+      "url": "https://doi.org/10.1017/S002510031100017X",
+      "dateChecked": "2026-12-31"
+    },
+    {
+      "title": "Mukhlis Abu Bakar & Lionel Wee (2021). Pronouncing the Malay identity: Sebutan Johor-Riau and Sebutan Baku",
+      "url": "https://repository.nie.edu.sg/server/api/core/bitstreams/b7a5a9c2-0b72-42a7-9eb5-5408656660b1/content",
+      "dateChecked": "2026-12-31"
+    }
+  ],
+  "contextDimensions": [],
+  "numberSystem": {
+    "range": {
+      "min": 1,
+      "max": 1000
+    },
+    "formationRule": "Units satu–sembilan; 11–19 add belas (sebelas, dua belas); tens add puluh (dua puluh); hundreds ratus, thousands ribu, with se- for 'one' (seratus, seribu). Prices: number + ringgit, then number + sen.",
+    "baseEntryIds": [
+      "n.1",
+      "n.2",
+      "n.3",
+      "n.4",
+      "n.5",
+      "n.6",
+      "n.7",
+      "n.8",
+      "n.9",
+      "n.10",
+      "n.11",
+      "n.12",
+      "n.20",
+      "n.100",
+      "n.1000",
+      "n.ringgit",
+      "n.sen"
+    ],
+    "status": "draft"
+  },
+  "lessons": [
+    {
+      "id": "l.01",
+      "unitId": "u.foundations",
+      "unitTitle": "Sounds, spelling and patterns",
+      "order": 1,
+      "title": "Schwa, final -k and -h",
+      "layer": "sounds",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": [],
+      "entryIds": [
+        "s.saya",
+        "s.besar",
+        "s.meja",
+        "s.tidak",
+        "s.masuk",
+        "s.terima-kasih",
+        "s.perang-1",
+        "s.perang-2"
+      ],
+      "drillIds": ["d.mp-e"]
+    },
+    {
+      "id": "l.02",
+      "unitId": "u.foundations",
+      "unitTitle": "Sounds, spelling and patterns",
+      "order": 2,
+      "title": "Numbers and ringgit",
+      "layer": "script",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.01"],
+      "entryIds": [
+        "n.1",
+        "n.2",
+        "n.3",
+        "n.4",
+        "n.5",
+        "n.6",
+        "n.7",
+        "n.8",
+        "n.9",
+        "n.10",
+        "n.11",
+        "n.12",
+        "n.20",
+        "n.100",
+        "n.1000",
+        "n.ringgit",
+        "n.sen"
+      ],
+      "drillIds": ["d.num-5", "d.num-12"]
+    },
+    {
+      "id": "l.03",
+      "unitId": "u.foundations",
+      "unitTitle": "Sounds, spelling and patterns",
+      "order": 3,
+      "title": "Spelling and signs",
+      "layer": "script",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.02"],
+      "entryIds": [
+        "sc.masuk",
+        "sc.keluar",
+        "sc.tandas",
+        "sc.lelaki",
+        "sc.wanita",
+        "sc.tolak",
+        "sc.tarik",
+        "sc.buka",
+        "sc.tutup",
+        "sc.awas",
+        "sc.lif"
+      ],
+      "drillIds": ["d.dict-tandas"]
+    },
+    {
+      "id": "l.04",
+      "unitId": "u.foundations",
+      "unitTitle": "Sounds, spelling and patterns",
+      "order": 4,
+      "title": "Core patterns",
+      "layer": "patterns",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.03"],
+      "entryIds": [
+        "p.saya",
+        "p.encik",
+        "p.puan",
+        "p.tak-pedas",
+        "p.pedas-tak",
+        "p.air-sejuk",
+        "p.dua-gelas",
+        "p.dua-orang",
+        "p.sudah",
+        "p.belum"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.05",
+      "unitId": "u.foundations",
+      "unitTitle": "Sounds, spelling and patterns",
+      "order": 5,
+      "title": "Core chunks",
+      "layer": "chunks",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.04"],
+      "entryIds": [
+        "c.mahu",
+        "c.boleh",
+        "c.di-mana",
+        "c.berapa",
+        "c.ada",
+        "c.tak-ada",
+        "c.lagi",
+        "c.sikit",
+        "c.kurang",
+        "c.tunggu",
+        "c.tolong",
+        "v.nasi-lemak",
+        "v.teh-tarik",
+        "v.air-kosong",
+        "v.kopi-o",
+        "v.roti-canai",
+        "v.kacang",
+        "v.cili",
+        "v.gula",
+        "v.ais",
+        "v.lapangan-terbang",
+        "v.hotel",
+        "v.stesen",
+        "v.hospital",
+        "v.farmasi",
+        "v.kerusi-roda"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.06",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 6,
+      "title": "Greeting, ordering and paying",
+      "layer": "scripts",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.05"],
+      "entryIds": [
+        "x.selamat-pagi",
+        "x.terima-kasih",
+        "x.sama-sama",
+        "x.maaf",
+        "x.saya-mahu-ini",
+        "x.kurang-pedas",
+        "x.alah-kacang",
+        "x.makan-sini",
+        "x.bungkus",
+        "x.berapa",
+        "x.bayar-kad",
+        "x.bayar-tunai"
+      ],
+      "drillIds": ["d.dict-tk", "d.prod-pedas"]
+    },
+    {
+      "id": "l.07",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 7,
+      "title": "Getting around and hotel",
+      "layer": "scripts",
+      "estimatedMinutes": 6,
+      "prerequisiteLessonIds": ["l.06"],
+      "entryIds": [
+        "x.pergi",
+        "x.berhenti",
+        "x.belok-kiri",
+        "x.belok-kanan",
+        "x.jalan-terus",
+        "x.ada-lif",
+        "x.lewat"
+      ],
+      "drillIds": []
+    },
+    {
+      "id": "l.08",
+      "unitId": "u.use",
+      "unitTitle": "Getting things done",
+      "order": 8,
+      "title": "Health, grandmother and emergencies",
+      "layer": "scripts",
+      "estimatedMinutes": 8,
+      "prerequisiteLessonIds": ["l.07"],
+      "entryIds": [
+        "x.farmasi-di-mana",
+        "x.sakit-kepala",
+        "x.perlu-doktor",
+        "x.nenek-kerusi-roda",
+        "x.nenek-tangga",
+        "x.nenek-perlahan",
+        "x.nenek-sakit",
+        "x.tolong",
+        "x.ambulans",
+        "x.polis",
+        "x.perlahan",
+        "x.ulang",
+        "x.tulis",
+        "x.tunjuk",
+        "x.tak-faham",
+        "x.english"
+      ],
+      "drillIds": ["d.prod-perlahan", "d.prod-kerusi"]
+    },
+    {
+      "id": "l.09",
+      "unitId": "u.review",
+      "unitTitle": "Listening and culture",
+      "order": 9,
+      "title": "What you'll hear",
+      "layer": "replies",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.08"],
+      "entryIds": [
+        "r.boleh",
+        "r.tak-boleh",
+        "r.ada",
+        "r.takde",
+        "r.habis",
+        "r.tunggu",
+        "r.berapa-orang",
+        "r.makan-bungkus",
+        "r.tunai-kad",
+        "r.tunai-saja",
+        "r.pedas-tak",
+        "r.dekat",
+        "r.ya",
+        "r.p5",
+        "r.p12",
+        "r.p25",
+        "r.p100"
+      ],
+      "drillIds": ["d.reply-habis", "d.reply-tunai", "d.reply-takde", "d.num-25", "d.num-100"]
+    },
+    {
+      "id": "l.10",
+      "unitId": "u.review",
+      "unitTitle": "Listening and culture",
+      "order": 10,
+      "title": "How things work",
+      "layer": "culture",
+      "estimatedMinutes": 7,
+      "prerequisiteLessonIds": ["l.09"],
+      "entryIds": ["cu.salam", "cu.nenek"],
+      "drillIds": []
+    },
+    {
+      "id": "l.11",
+      "unitId": "u.review",
+      "unitTitle": "Listening and culture",
+      "order": 11,
+      "title": "Mixed review",
+      "layer": "drills",
+      "estimatedMinutes": 5,
+      "prerequisiteLessonIds": ["l.10"],
+      "entryIds": [],
+      "drillIds": ["d.mp-e", "d.num-12", "d.reply-habis", "d.prod-perlahan"]
+    }
+  ],
+  "entries": {
+    "s.saya": {
+      "id": "s.saya",
+      "native": "saya",
+      "romanization": "saya",
+      "ipa": "sa.jə",
+      "glossEn": "I, me (polite)",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Final -a is usually a schwa (ə) in Malaysian standard pronunciation."
+    },
+    "s.besar": {
+      "id": "s.besar",
+      "native": "besar",
+      "romanization": "besar",
+      "ipa": "bə.sar",
+      "glossEn": "big",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "e pepet: the e in the first syllable is a schwa (ə)."
+    },
+    "s.meja": {
+      "id": "s.meja",
+      "native": "meja",
+      "romanization": "meja",
+      "ipa": "me.dʒə",
+      "glossEn": "table",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "e taling: this e is a clear e, as in English 'bed'."
+    },
+    "s.tidak": {
+      "id": "s.tidak",
+      "native": "tidak",
+      "romanization": "tidak",
+      "ipa": "ti.daʔ",
+      "glossEn": "not",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Final -k is a glottal stop: the sound is cut off, not a k."
+    },
+    "s.masuk": {
+      "id": "s.masuk",
+      "native": "masuk",
+      "romanization": "masuk",
+      "ipa": "ma.suʔ",
+      "glossEn": "enter",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Final -k is a glottal stop."
+    },
+    "s.terima-kasih": {
+      "id": "s.terima-kasih",
+      "native": "terima kasih",
+      "romanization": "terima kasih",
+      "ipa": "tə.ri.mə ka.sih",
+      "glossEn": "thank you",
+      "layer": "sounds",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Final -h is a soft but audible h."
+    },
+    "s.perang-1": {
+      "id": "s.perang-1",
+      "native": "perang",
+      "romanization": "perang",
+      "ipa": "pə.raŋ",
+      "glossEn": "war",
+      "layer": "sounds",
+      "depth": "linguist",
+      "status": "draft",
+      "notes": "Same spelling as perang 'blond' (pe.raŋ): e pepet vs e taling is not shown in spelling."
+    },
+    "s.perang-2": {
+      "id": "s.perang-2",
+      "native": "perang",
+      "romanization": "perang",
+      "ipa": "pe.raŋ",
+      "glossEn": "blond, light brown",
+      "layer": "sounds",
+      "depth": "linguist",
+      "status": "draft"
+    },
+    "n.1": {
+      "id": "n.1",
+      "native": "satu",
+      "romanization": "satu",
+      "ipa": "sa.tu",
+      "glossEn": "1",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.2": {
+      "id": "n.2",
+      "native": "dua",
+      "romanization": "dua",
+      "ipa": "du.wə",
+      "glossEn": "2",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.3": {
+      "id": "n.3",
+      "native": "tiga",
+      "romanization": "tiga",
+      "ipa": "ti.gə",
+      "glossEn": "3",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.4": {
+      "id": "n.4",
+      "native": "empat",
+      "romanization": "empat",
+      "ipa": "əm.pat",
+      "glossEn": "4",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.5": {
+      "id": "n.5",
+      "native": "lima",
+      "romanization": "lima",
+      "ipa": "li.mə",
+      "glossEn": "5",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.6": {
+      "id": "n.6",
+      "native": "enam",
+      "romanization": "enam",
+      "ipa": "ə.nam",
+      "glossEn": "6",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.7": {
+      "id": "n.7",
+      "native": "tujuh",
+      "romanization": "tujuh",
+      "ipa": "tu.dʒuh",
+      "glossEn": "7",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.8": {
+      "id": "n.8",
+      "native": "lapan",
+      "romanization": "lapan",
+      "ipa": "la.pan",
+      "glossEn": "8",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.9": {
+      "id": "n.9",
+      "native": "sembilan",
+      "romanization": "sembilan",
+      "ipa": "səm.bi.lan",
+      "glossEn": "9",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.10": {
+      "id": "n.10",
+      "native": "sepuluh",
+      "romanization": "sepuluh",
+      "ipa": "sə.pu.luh",
+      "glossEn": "10",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.11": {
+      "id": "n.11",
+      "native": "sebelas",
+      "romanization": "sebelas",
+      "ipa": "sə.bə.las",
+      "glossEn": "11",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "11–19 use belas: sebelas, dua belas …"
+    },
+    "n.12": {
+      "id": "n.12",
+      "native": "dua belas",
+      "romanization": "dua belas",
+      "ipa": "du.wə bə.las",
+      "glossEn": "12",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.20": {
+      "id": "n.20",
+      "native": "dua puluh",
+      "romanization": "dua puluh",
+      "ipa": "du.wə pu.luh",
+      "glossEn": "20",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Tens use puluh: dua puluh, tiga puluh …"
+    },
+    "n.100": {
+      "id": "n.100",
+      "native": "seratus",
+      "romanization": "seratus",
+      "ipa": "sə.ra.tus",
+      "glossEn": "100",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft",
+      "notes": "se- means 'one': seratus = one hundred."
+    },
+    "n.1000": {
+      "id": "n.1000",
+      "native": "seribu",
+      "romanization": "seribu",
+      "ipa": "sə.ri.bu",
+      "glossEn": "1,000",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.ringgit": {
+      "id": "n.ringgit",
+      "native": "ringgit",
+      "romanization": "ringgit",
+      "ipa": "riŋ.git",
+      "glossEn": "ringgit (RM)",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "n.sen": {
+      "id": "n.sen",
+      "native": "sen",
+      "romanization": "sen",
+      "ipa": "sen",
+      "glossEn": "sen (cents)",
+      "layer": "script",
+      "depth": "core",
+      "status": "draft"
+    },
+    "sc.masuk": {
+      "id": "sc.masuk",
+      "native": "masuk",
+      "romanization": "masuk",
+      "ipa": "ma.suʔ",
+      "glossEn": "entrance; enter",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.keluar": {
+      "id": "sc.keluar",
+      "native": "keluar",
+      "romanization": "keluar",
+      "ipa": "kə.lu.war",
+      "glossEn": "exit",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.tandas": {
+      "id": "sc.tandas",
+      "native": "tandas",
+      "romanization": "tandas",
+      "ipa": "tan.das",
+      "glossEn": "toilet",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.lelaki": {
+      "id": "sc.lelaki",
+      "native": "lelaki",
+      "romanization": "lelaki",
+      "ipa": "lə.la.ki",
+      "glossEn": "men (sign)",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.wanita": {
+      "id": "sc.wanita",
+      "native": "wanita",
+      "romanization": "wanita",
+      "ipa": "wa.ni.tə",
+      "glossEn": "women (sign)",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.tolak": {
+      "id": "sc.tolak",
+      "native": "tolak",
+      "romanization": "tolak",
+      "ipa": "to.laʔ",
+      "glossEn": "push (door sign)",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.tarik": {
+      "id": "sc.tarik",
+      "native": "tarik",
+      "romanization": "tarik",
+      "ipa": "ta.riʔ",
+      "glossEn": "pull (door sign)",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.buka": {
+      "id": "sc.buka",
+      "native": "buka",
+      "romanization": "buka",
+      "ipa": "bu.kə",
+      "glossEn": "open",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.tutup": {
+      "id": "sc.tutup",
+      "native": "tutup",
+      "romanization": "tutup",
+      "ipa": "tu.tup",
+      "glossEn": "closed",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.awas": {
+      "id": "sc.awas",
+      "native": "awas",
+      "romanization": "awas",
+      "ipa": "a.was",
+      "glossEn": "caution",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "sc.lif": {
+      "id": "sc.lif",
+      "native": "lif",
+      "romanization": "lif",
+      "ipa": "lif",
+      "glossEn": "lift",
+      "layer": "script",
+      "depth": "script",
+      "status": "draft"
+    },
+    "p.saya": {
+      "id": "p.saya",
+      "native": "saya",
+      "romanization": "saya",
+      "ipa": "sa.jə",
+      "glossEn": "I, me (polite, any speaker)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.encik": {
+      "id": "p.encik",
+      "native": "encik",
+      "romanization": "encik",
+      "ipa": "ən.tʃiʔ",
+      "glossEn": "Sir; Mr (polite address)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.puan": {
+      "id": "p.puan",
+      "native": "puan",
+      "romanization": "puan",
+      "ipa": "pu.wan",
+      "glossEn": "Madam; Mrs (polite address)",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.tak-pedas": {
+      "id": "p.tak-pedas",
+      "native": "tak pedas",
+      "romanization": "tak pedas",
+      "ipa": "taʔ pə.das",
+      "glossEn": "not spicy",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "tak is the everyday spoken form of tidak."
+    },
+    "p.pedas-tak": {
+      "id": "p.pedas-tak",
+      "native": "pedas tak?",
+      "romanization": "pedas tak?",
+      "ipa": "pə.das taʔ",
+      "glossEn": "Is it spicy?",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Casual spoken question tag."
+    },
+    "p.air-sejuk": {
+      "id": "p.air-sejuk",
+      "native": "air sejuk",
+      "romanization": "air sejuk",
+      "ipa": "a.jer sə.dʒuʔ",
+      "glossEn": "cold water",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Modifier after the noun: water + cold."
+    },
+    "p.dua-gelas": {
+      "id": "p.dua-gelas",
+      "native": "dua gelas teh",
+      "romanization": "dua gelas teh",
+      "ipa": "du.wə gə.las teh",
+      "glossEn": "two glasses of tea",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "notes": "Number + classifier/measure + noun."
+    },
+    "p.dua-orang": {
+      "id": "p.dua-orang",
+      "native": "dua orang",
+      "romanization": "dua orang",
+      "ipa": "du.wə o.raŋ",
+      "glossEn": "two people",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "p.sudah": {
+      "id": "p.sudah",
+      "native": "sudah",
+      "romanization": "sudah",
+      "ipa": "su.dah",
+      "glossEn": "already",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft",
+      "informalSpellings": ["dah"]
+    },
+    "p.belum": {
+      "id": "p.belum",
+      "native": "belum",
+      "romanization": "belum",
+      "ipa": "bə.lum",
+      "glossEn": "not yet",
+      "layer": "patterns",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.mahu": {
+      "id": "c.mahu",
+      "native": "mahu",
+      "romanization": "mahu",
+      "ipa": "ma.hu",
+      "glossEn": "want",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Spoken: nak.",
+      "informalSpellings": ["nak", "mau"]
+    },
+    "c.boleh": {
+      "id": "c.boleh",
+      "native": "boleh",
+      "romanization": "boleh",
+      "ipa": "bo.leh",
+      "glossEn": "can; may",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.di-mana": {
+      "id": "c.di-mana",
+      "native": "di mana",
+      "romanization": "di mana",
+      "ipa": "di ma.nə",
+      "glossEn": "where",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.berapa": {
+      "id": "c.berapa",
+      "native": "berapa",
+      "romanization": "berapa",
+      "ipa": "bə.ra.pə",
+      "glossEn": "how much; how many",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.ada": {
+      "id": "c.ada",
+      "native": "ada",
+      "romanization": "ada",
+      "ipa": "a.də",
+      "glossEn": "have; there is",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.tak-ada": {
+      "id": "c.tak-ada",
+      "native": "tak ada",
+      "romanization": "tak ada",
+      "ipa": "taʔ a.də",
+      "glossEn": "don't have; there isn't",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Often said takde.",
+      "informalSpellings": ["takde", "tak de"]
+    },
+    "c.lagi": {
+      "id": "c.lagi",
+      "native": "lagi",
+      "romanization": "lagi",
+      "ipa": "la.gi",
+      "glossEn": "more; another",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.sikit": {
+      "id": "c.sikit",
+      "native": "sikit",
+      "romanization": "sikit",
+      "ipa": "si.kit",
+      "glossEn": "a little",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Spoken form of sedikit."
+    },
+    "c.kurang": {
+      "id": "c.kurang",
+      "native": "kurang",
+      "romanization": "kurang",
+      "ipa": "ku.raŋ",
+      "glossEn": "less",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.tunggu": {
+      "id": "c.tunggu",
+      "native": "tunggu",
+      "romanization": "tunggu",
+      "ipa": "tuŋ.gu",
+      "glossEn": "wait",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "c.tolong": {
+      "id": "c.tolong",
+      "native": "tolong",
+      "romanization": "tolong",
+      "ipa": "to.loŋ",
+      "glossEn": "please (help me)",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.nasi-lemak": {
+      "id": "v.nasi-lemak",
+      "native": "nasi lemak",
+      "romanization": "nasi lemak",
+      "ipa": "na.si lə.maʔ",
+      "glossEn": "nasi lemak",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.teh-tarik": {
+      "id": "v.teh-tarik",
+      "native": "teh tarik",
+      "romanization": "teh tarik",
+      "ipa": "teh ta.riʔ",
+      "glossEn": "teh tarik (pulled milk tea)",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.air-kosong": {
+      "id": "v.air-kosong",
+      "native": "air kosong",
+      "romanization": "air kosong",
+      "ipa": "a.jer ko.soŋ",
+      "glossEn": "plain water",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.kopi-o": {
+      "id": "v.kopi-o",
+      "native": "kopi O",
+      "romanization": "kopi O",
+      "ipa": "ko.pi o",
+      "glossEn": "black coffee with sugar",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.roti-canai": {
+      "id": "v.roti-canai",
+      "native": "roti canai",
+      "romanization": "roti canai",
+      "ipa": "ro.ti tʃa.naj",
+      "glossEn": "roti canai",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.kacang": {
+      "id": "v.kacang",
+      "native": "kacang tanah",
+      "romanization": "kacang tanah",
+      "ipa": "ka.tʃaŋ ta.nah",
+      "glossEn": "peanuts",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.cili": {
+      "id": "v.cili",
+      "native": "cili",
+      "romanization": "cili",
+      "ipa": "tʃi.li",
+      "glossEn": "chilli",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.gula": {
+      "id": "v.gula",
+      "native": "gula",
+      "romanization": "gula",
+      "ipa": "gu.lə",
+      "glossEn": "sugar",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.ais": {
+      "id": "v.ais",
+      "native": "ais",
+      "romanization": "ais",
+      "ipa": "ajs",
+      "glossEn": "ice",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.lapangan-terbang": {
+      "id": "v.lapangan-terbang",
+      "native": "lapangan terbang",
+      "romanization": "lapangan terbang",
+      "ipa": "la.pa.ŋan tər.baŋ",
+      "glossEn": "airport",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.hotel": {
+      "id": "v.hotel",
+      "native": "hotel",
+      "romanization": "hotel",
+      "ipa": "ho.tel",
+      "glossEn": "hotel",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.stesen": {
+      "id": "v.stesen",
+      "native": "stesen LRT",
+      "romanization": "stesen LRT",
+      "ipa": "ste.sen el.ar.ti",
+      "glossEn": "LRT station",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.hospital": {
+      "id": "v.hospital",
+      "native": "hospital",
+      "romanization": "hospital",
+      "ipa": "hos.pi.tal",
+      "glossEn": "hospital",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.farmasi": {
+      "id": "v.farmasi",
+      "native": "farmasi",
+      "romanization": "farmasi",
+      "ipa": "far.ma.si",
+      "glossEn": "pharmacy",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "v.kerusi-roda": {
+      "id": "v.kerusi-roda",
+      "native": "kerusi roda",
+      "romanization": "kerusi roda",
+      "ipa": "kə.ru.si ro.də",
+      "glossEn": "wheelchair",
+      "layer": "chunks",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.selamat-pagi": {
+      "id": "x.selamat-pagi",
+      "native": "selamat pagi",
+      "romanization": "selamat pagi",
+      "ipa": "sə.la.mat pa.gi",
+      "glossEn": "good morning",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.terima-kasih": {
+      "id": "x.terima-kasih",
+      "native": "terima kasih",
+      "romanization": "terima kasih",
+      "ipa": "tə.ri.mə ka.sih",
+      "glossEn": "thank you",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.sama-sama": {
+      "id": "x.sama-sama",
+      "native": "sama-sama",
+      "romanization": "sama-sama",
+      "ipa": "sa.mə sa.mə",
+      "glossEn": "you're welcome",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.maaf": {
+      "id": "x.maaf",
+      "native": "minta maaf",
+      "romanization": "minta maaf",
+      "ipa": "min.tə ma.ʔaf",
+      "glossEn": "sorry; excuse me",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.saya-mahu-ini": {
+      "id": "x.saya-mahu-ini",
+      "native": "saya mahu ini",
+      "romanization": "saya mahu ini",
+      "ipa": "sa.jə ma.hu i.ni",
+      "glossEn": "I'd like this one.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.kurang-pedas": {
+      "id": "x.kurang-pedas",
+      "native": "kurang pedas",
+      "romanization": "kurang pedas",
+      "ipa": "ku.raŋ pə.das",
+      "glossEn": "Less spicy, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.alah-kacang": {
+      "id": "x.alah-kacang",
+      "native": "saya alah kacang tanah",
+      "romanization": "saya alah kacang tanah",
+      "ipa": "sa.jə a.lah ka.tʃaŋ ta.nah",
+      "glossEn": "I'm allergic to peanuts.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.makan-sini": {
+      "id": "x.makan-sini",
+      "native": "makan sini",
+      "romanization": "makan sini",
+      "ipa": "ma.kan si.ni",
+      "glossEn": "To eat here.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.bungkus": {
+      "id": "x.bungkus",
+      "native": "bungkus",
+      "romanization": "bungkus",
+      "ipa": "buŋ.kus",
+      "glossEn": "To take away.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.berapa": {
+      "id": "x.berapa",
+      "native": "berapa?",
+      "romanization": "berapa?",
+      "ipa": "bə.ra.pə",
+      "glossEn": "How much?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.bayar-kad": {
+      "id": "x.bayar-kad",
+      "native": "boleh bayar guna kad?",
+      "romanization": "boleh bayar guna kad?",
+      "ipa": "bo.leh ba.jar gu.nə kad",
+      "glossEn": "Can I pay by card?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.bayar-tunai": {
+      "id": "x.bayar-tunai",
+      "native": "saya bayar tunai",
+      "romanization": "saya bayar tunai",
+      "ipa": "sa.jə ba.jar tu.naj",
+      "glossEn": "I'll pay cash.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.pergi": {
+      "id": "x.pergi",
+      "native": "tolong pergi ke hotel ini",
+      "romanization": "tolong pergi ke hotel ini",
+      "ipa": "to.loŋ pər.gi kə ho.tel i.ni",
+      "glossEn": "Please go to this hotel.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.berhenti": {
+      "id": "x.berhenti",
+      "native": "berhenti di sini",
+      "romanization": "berhenti di sini",
+      "ipa": "bər.hən.ti di si.ni",
+      "glossEn": "Stop here, please.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.belok-kiri": {
+      "id": "x.belok-kiri",
+      "native": "belok kiri",
+      "romanization": "belok kiri",
+      "ipa": "be.loʔ ki.ri",
+      "glossEn": "Turn left.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.belok-kanan": {
+      "id": "x.belok-kanan",
+      "native": "belok kanan",
+      "romanization": "belok kanan",
+      "ipa": "be.loʔ ka.nan",
+      "glossEn": "Turn right.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.jalan-terus": {
+      "id": "x.jalan-terus",
+      "native": "jalan terus",
+      "romanization": "jalan terus",
+      "ipa": "dʒa.lan tə.rus",
+      "glossEn": "Go straight.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.ada-lif": {
+      "id": "x.ada-lif",
+      "native": "ada lif?",
+      "romanization": "ada lif?",
+      "ipa": "a.də lif",
+      "glossEn": "Is there a lift?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.lewat": {
+      "id": "x.lewat",
+      "native": "kami sampai lewat malam",
+      "romanization": "kami sampai lewat malam",
+      "ipa": "ka.mi sam.paj le.wat ma.lam",
+      "glossEn": "We'll arrive late at night.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.farmasi-di-mana": {
+      "id": "x.farmasi-di-mana",
+      "native": "farmasi di mana?",
+      "romanization": "farmasi di mana?",
+      "ipa": "far.ma.si di ma.nə",
+      "glossEn": "Where is a pharmacy?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.sakit-kepala": {
+      "id": "x.sakit-kepala",
+      "native": "saya sakit kepala",
+      "romanization": "saya sakit kepala",
+      "ipa": "sa.jə sa.kit kə.pa.lə",
+      "glossEn": "I have a headache.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.perlu-doktor": {
+      "id": "x.perlu-doktor",
+      "native": "saya perlu jumpa doktor",
+      "romanization": "saya perlu jumpa doktor",
+      "ipa": "sa.jə pər.lu dʒum.pə dok.tor",
+      "glossEn": "I need to see a doctor.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.tolong": {
+      "id": "x.tolong",
+      "native": "tolong!",
+      "romanization": "tolong!",
+      "ipa": "to.loŋ",
+      "glossEn": "Help!",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.ambulans": {
+      "id": "x.ambulans",
+      "native": "tolong panggil ambulans",
+      "romanization": "tolong panggil ambulans",
+      "ipa": "to.loŋ paŋ.gil am.bu.lans",
+      "glossEn": "Please call an ambulance.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.polis": {
+      "id": "x.polis",
+      "native": "tolong panggil polis",
+      "romanization": "tolong panggil polis",
+      "ipa": "to.loŋ paŋ.gil po.lis",
+      "glossEn": "Please call the police.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.perlahan": {
+      "id": "x.perlahan",
+      "native": "tolong cakap perlahan sikit",
+      "romanization": "tolong cakap perlahan sikit",
+      "ipa": "to.loŋ tʃa.kap pər.la.han si.kit",
+      "glossEn": "Please speak a bit more slowly.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.ulang": {
+      "id": "x.ulang",
+      "native": "boleh ulang?",
+      "romanization": "boleh ulang?",
+      "ipa": "bo.leh u.laŋ",
+      "glossEn": "Could you say that again?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.tulis": {
+      "id": "x.tulis",
+      "native": "tolong tulis",
+      "romanization": "tolong tulis",
+      "ipa": "to.loŋ tu.lis",
+      "glossEn": "Please write it down.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.tunjuk": {
+      "id": "x.tunjuk",
+      "native": "tolong tunjuk",
+      "romanization": "tolong tunjuk",
+      "ipa": "to.loŋ tun.dʒuʔ",
+      "glossEn": "Please point to it.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.tak-faham": {
+      "id": "x.tak-faham",
+      "native": "saya tak faham",
+      "romanization": "saya tak faham",
+      "ipa": "sa.jə taʔ fa.ham",
+      "glossEn": "I don't understand.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.english": {
+      "id": "x.english",
+      "native": "boleh cakap bahasa Inggeris?",
+      "romanization": "boleh cakap bahasa Inggeris?",
+      "ipa": "bo.leh tʃa.kap ba.ha.sə iŋ.gə.ris",
+      "glossEn": "Do you speak English?",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft"
+    },
+    "x.nenek-kerusi-roda": {
+      "id": "x.nenek-kerusi-roda",
+      "native": "nenek saya guna kerusi roda",
+      "romanization": "nenek saya guna kerusi roda",
+      "ipa": "ne.neʔ sa.jə gu.nə kə.ru.si ro.də",
+      "glossEn": "My grandmother uses a wheelchair.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Speaking about family; Malay has no speaker-gender forms, so this is the same for any speaker."
+    },
+    "x.nenek-tangga": {
+      "id": "x.nenek-tangga",
+      "native": "nenek saya tak boleh naik tangga",
+      "romanization": "nenek saya tak boleh naik tangga",
+      "ipa": "ne.neʔ sa.jə taʔ bo.leh na.eʔ taŋ.gə",
+      "glossEn": "My grandmother can't climb stairs.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Speaking about family; Malay has no speaker-gender forms, so this is the same for any speaker."
+    },
+    "x.nenek-perlahan": {
+      "id": "x.nenek-perlahan",
+      "native": "nenek saya jalan perlahan",
+      "romanization": "nenek saya jalan perlahan",
+      "ipa": "ne.neʔ sa.jə dʒa.lan pər.la.han",
+      "glossEn": "My grandmother walks slowly.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Speaking about family; Malay has no speaker-gender forms, so this is the same for any speaker."
+    },
+    "x.nenek-sakit": {
+      "id": "x.nenek-sakit",
+      "native": "nenek saya tak sihat",
+      "romanization": "nenek saya tak sihat",
+      "ipa": "ne.neʔ sa.jə taʔ si.hat",
+      "glossEn": "My grandmother is unwell.",
+      "layer": "scripts",
+      "depth": "core",
+      "status": "draft",
+      "registerNote": "Speaking about family; Malay has no speaker-gender forms, so this is the same for any speaker."
+    },
+    "r.boleh": {
+      "id": "r.boleh",
+      "native": "boleh",
+      "romanization": "boleh",
+      "ipa": "bo.leh",
+      "glossEn": "Yes, you can. / OK.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.tak-boleh": {
+      "id": "r.tak-boleh",
+      "native": "tak boleh",
+      "romanization": "tak boleh",
+      "ipa": "taʔ bo.leh",
+      "glossEn": "No, you can't.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.ada": {
+      "id": "r.ada",
+      "native": "ada",
+      "romanization": "ada",
+      "ipa": "a.də",
+      "glossEn": "Yes, we have it.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.takde": {
+      "id": "r.takde",
+      "native": "takde",
+      "romanization": "takde",
+      "ipa": "taʔ.de",
+      "glossEn": "We don't have it.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.habis": {
+      "id": "r.habis",
+      "native": "habis",
+      "romanization": "habis",
+      "ipa": "ha.bis",
+      "glossEn": "Sold out.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.tunggu": {
+      "id": "r.tunggu",
+      "native": "tunggu sekejap",
+      "romanization": "tunggu sekejap",
+      "ipa": "tuŋ.gu sə.kə.dʒap",
+      "glossEn": "Wait a moment.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.berapa-orang": {
+      "id": "r.berapa-orang",
+      "native": "berapa orang?",
+      "romanization": "berapa orang?",
+      "ipa": "bə.ra.pə o.raŋ",
+      "glossEn": "How many people?",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.makan-bungkus": {
+      "id": "r.makan-bungkus",
+      "native": "makan sini atau bungkus?",
+      "romanization": "makan sini atau bungkus?",
+      "ipa": "ma.kan si.ni a.taw buŋ.kus",
+      "glossEn": "Eat here or take away?",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.tunai-kad": {
+      "id": "r.tunai-kad",
+      "native": "tunai atau kad?",
+      "romanization": "tunai atau kad?",
+      "ipa": "tu.naj a.taw kad",
+      "glossEn": "Cash or card?",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.tunai-saja": {
+      "id": "r.tunai-saja",
+      "native": "tunai saja",
+      "romanization": "tunai saja",
+      "ipa": "tu.naj sa.dʒə",
+      "glossEn": "Cash only.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.pedas-tak": {
+      "id": "r.pedas-tak",
+      "native": "pedas tak?",
+      "romanization": "pedas tak?",
+      "ipa": "pə.das taʔ",
+      "glossEn": "Spicy?",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.dekat": {
+      "id": "r.dekat",
+      "native": "dekat saja",
+      "romanization": "dekat saja",
+      "ipa": "də.kat sa.dʒə",
+      "glossEn": "It's close.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.ya": {
+      "id": "r.ya",
+      "native": "ya",
+      "romanization": "ya",
+      "ipa": "ja",
+      "glossEn": "Yes.",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p5": {
+      "id": "r.p5",
+      "native": "lima ringgit",
+      "romanization": "lima ringgit",
+      "ipa": "li.mə riŋ.git",
+      "glossEn": "RM5",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p12": {
+      "id": "r.p12",
+      "native": "dua belas ringgit",
+      "romanization": "dua belas ringgit",
+      "ipa": "du.wə bə.las riŋ.git",
+      "glossEn": "RM12",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p25": {
+      "id": "r.p25",
+      "native": "dua puluh lima ringgit",
+      "romanization": "dua puluh lima ringgit",
+      "ipa": "du.wə pu.luh li.mə riŋ.git",
+      "glossEn": "RM25",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "r.p100": {
+      "id": "r.p100",
+      "native": "seratus ringgit",
+      "romanization": "seratus ringgit",
+      "ipa": "sə.ra.tus riŋ.git",
+      "glossEn": "RM100",
+      "layer": "replies",
+      "depth": "core",
+      "status": "draft"
+    },
+    "cu.salam": {
+      "id": "cu.salam",
+      "native": "salam",
+      "romanization": "salam",
+      "ipa": "sa.lam",
+      "glossEn": "salam (greeting; a light touch of hands, then hand to chest)",
+      "layer": "culture",
+      "depth": "core",
+      "status": "draft"
+    },
+    "cu.nenek": {
+      "id": "cu.nenek",
+      "native": "nenek",
+      "romanization": "nenek",
+      "ipa": "ne.neʔ",
+      "glossEn": "grandmother; polite for an elderly woman",
+      "layer": "culture",
+      "depth": "core",
+      "status": "draft"
+    }
+  },
+  "sounds": [
+    {
+      "id": "sr.schwa",
+      "title": "Two kinds of e, and final -a",
+      "depth": "core",
+      "contrastWith": ["english", "mandarin"],
+      "explanation": "Malay e is either a schwa (e pepet, like the a in English 'about'; besar) or a clear e (e taling, like 'bed'; meja). Spelling does not show which, so learn each word with its audio. In Malaysian standard speech a word-final -a usually sounds like a schwa (saya ≈ sa-yuh); this varies by speaker and region.",
+      "minimalPairEntryIds": [["s.perang-1", "s.perang-2"]],
+      "status": "draft"
+    },
+    {
+      "id": "sr.finals",
+      "title": "Final -k and -h",
+      "depth": "core",
+      "contrastWith": ["english", "mandarin"],
+      "explanation": "Final -k is a glottal stop: the sound stops sharply with no k (tidak, masuk). Final -h is a soft breath that is still heard (terima kasih, sepuluh). Mandarin speakers can think of the cut-off as similar to a clipped syllable ending.",
+      "minimalPairEntryIds": [],
+      "status": "draft"
+    },
+    {
+      "id": "sr.e-pairs",
+      "title": "Same spelling, different e",
+      "depth": "linguist",
+      "contrastWith": [],
+      "explanation": "A few words differ only by e pepet vs e taling, such as perang 'war' and perang 'blond'. Context resolves them.",
+      "minimalPairEntryIds": [["s.perang-1", "s.perang-2"]],
+      "status": "draft"
+    }
+  ],
+  "scriptRules": [
+    {
+      "id": "sx.rumi",
+      "title": "Latin spelling that is almost phonetic",
+      "depth": "script",
+      "explanation": "Malay uses the Latin alphabet with very regular spelling. Watch for: c = ch (cili), ng = ng as in 'sing' (ringgit), ny = ny as in 'canyon', sy = sh, and the two values of e.",
+      "exampleEntryIds": ["v.cili", "n.ringgit", "s.besar", "s.meja"],
+      "status": "draft"
+    },
+    {
+      "id": "sx.signs",
+      "title": "Sight words for signs",
+      "depth": "script",
+      "explanation": "Common signs: masuk (entrance), keluar (exit), tandas (toilet), lelaki / wanita (men / women), tolak / tarik (push / pull), buka / tutup (open / closed), awas (caution).",
+      "exampleEntryIds": [
+        "sc.masuk",
+        "sc.keluar",
+        "sc.tandas",
+        "sc.lelaki",
+        "sc.wanita",
+        "sc.tolak",
+        "sc.tarik",
+        "sc.buka",
+        "sc.tutup",
+        "sc.awas",
+        "sc.lif"
+      ],
+      "status": "draft"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "pt.order",
+      "title": "Word order",
+      "formula": "Subject + Verb + Object; Noun + Modifier",
+      "explanation": "Order is like English and Mandarin, but modifiers follow the noun: air sejuk = water + cold. Verbs do not change for person or tense.",
+      "exampleEntryIds": ["x.alah-kacang", "p.air-sejuk", "p.saya"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.address",
+      "title": "Polite address",
+      "formula": "encik (men) / puan (women) / saya (I)",
+      "explanation": "Use saya for I. Address strangers as encik (Sir) or puan (Madam) rather than 'you'.",
+      "exampleEntryIds": ["p.saya", "p.encik", "p.puan"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.negation",
+      "title": "Negation",
+      "formula": "tidak / tak + verb or adjective",
+      "explanation": "tidak (spoken tak) negates verbs and adjectives.",
+      "exampleEntryIds": ["p.tak-pedas"],
+      "negationEntryIds": ["p.tak-pedas", "x.tak-faham", "c.tak-ada"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.questions",
+      "title": "Questions",
+      "formula": "boleh …? · ada …? · … tak?",
+      "explanation": "Yes/no questions often start with boleh (can) or ada (is there), or end with tak in casual speech. Answer by repeating the verb: boleh / tak boleh, ada / takde.",
+      "exampleEntryIds": ["x.ada-lif"],
+      "questionEntryIds": ["x.bayar-kad", "x.ada-lif", "p.pedas-tak"],
+      "status": "draft"
+    },
+    {
+      "id": "pt.counting",
+      "title": "Counting and time",
+      "formula": "number + measure + noun · sudah (already) · belum (not yet)",
+      "explanation": "Put the number first: dua orang (two people), dua gelas teh (two glasses of tea). Use sudah for already and belum for not yet.",
+      "exampleEntryIds": ["p.dua-orang", "p.dua-gelas", "p.sudah", "p.belum"],
+      "status": "draft"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "is.greeting",
+      "category": "greeting",
+      "title": "Greet and thank",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Greet",
+          "sayEntryId": "x.selamat-pagi",
+          "likelyReplyIds": ["x.selamat-pagi"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Thank",
+          "sayEntryId": "x.terima-kasih",
+          "likelyReplyIds": ["x.sama-sama"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Apologise",
+          "sayEntryId": "x.maaf",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        }
+      ]
+    },
+    {
+      "id": "is.ordering",
+      "category": "ordering",
+      "title": "Order at a hawker stall",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Order",
+          "sayEntryId": "x.saya-mahu-ini",
+          "likelyReplyIds": ["r.berapa-orang", "r.habis", "r.pedas-tak"],
+          "repairIds": ["x.tunjuk", "x.english"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Spice",
+          "sayEntryId": "x.kurang-pedas",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Allergy",
+          "sayEntryId": "x.alah-kacang",
+          "likelyReplyIds": ["r.boleh", "r.tak-boleh"],
+          "repairIds": ["x.tulis", "x.english"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Here or takeaway",
+          "sayEntryId": "x.makan-sini",
+          "likelyReplyIds": ["r.tunggu"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Exit",
+          "sayEntryId": "x.terima-kasih",
+          "likelyReplyIds": ["x.sama-sama"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        }
+      ]
+    },
+    {
+      "id": "is.paying",
+      "category": "paying",
+      "title": "Pay",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "How much?",
+          "sayEntryId": "x.berapa",
+          "likelyReplyIds": ["r.p12", "r.p25"],
+          "repairIds": ["x.tulis", "x.ulang"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Card?",
+          "sayEntryId": "x.bayar-kad",
+          "likelyReplyIds": ["r.boleh", "r.tunai-saja"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Cash",
+          "sayEntryId": "x.bayar-tunai",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        }
+      ]
+    },
+    {
+      "id": "is.taxi",
+      "category": "directions_transport",
+      "title": "Taxi or Grab ride",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Destination",
+          "sayEntryId": "x.pergi",
+          "likelyReplyIds": ["r.boleh", "r.ya"],
+          "repairIds": ["x.tunjuk", "x.tulis"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Directions",
+          "sayEntryId": "x.jalan-terus",
+          "likelyReplyIds": ["r.ya"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Turn",
+          "sayEntryId": "x.belok-kiri",
+          "likelyReplyIds": ["r.ya"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Stop",
+          "sayEntryId": "x.berhenti",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        }
+      ]
+    },
+    {
+      "id": "is.lodging",
+      "category": "lodging",
+      "title": "Hotel",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Lift",
+          "sayEntryId": "x.ada-lif",
+          "likelyReplyIds": ["r.ada", "r.takde"],
+          "repairIds": ["x.tunjuk", "x.ulang"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Late arrival",
+          "sayEntryId": "x.lewat",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.tulis", "x.english"]
+        }
+      ]
+    },
+    {
+      "id": "is.health",
+      "category": "health_allergy",
+      "title": "Pharmacy and doctor",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Find a pharmacy",
+          "sayEntryId": "x.farmasi-di-mana",
+          "likelyReplyIds": ["r.dekat"],
+          "repairIds": ["x.tunjuk", "x.tulis"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Symptom",
+          "sayEntryId": "x.sakit-kepala",
+          "likelyReplyIds": ["r.tunggu"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Doctor",
+          "sayEntryId": "x.perlu-doktor",
+          "likelyReplyIds": ["r.tunggu", "r.boleh"],
+          "repairIds": ["x.english", "x.tulis"]
+        }
+      ]
+    },
+    {
+      "id": "is.mobility",
+      "category": "mobility",
+      "title": "Travelling with grandmother",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Wheelchair",
+          "sayEntryId": "x.nenek-kerusi-roda",
+          "likelyReplyIds": ["r.boleh", "r.ya"],
+          "repairIds": ["x.tunjuk", "x.ulang"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Stairs",
+          "sayEntryId": "x.nenek-tangga",
+          "likelyReplyIds": ["r.ada", "r.takde"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Pace",
+          "sayEntryId": "x.nenek-perlahan",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.perlahan", "x.ulang"]
+        }
+      ]
+    },
+    {
+      "id": "is.emergency",
+      "category": "emergency",
+      "title": "Emergencies",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Get attention",
+          "sayEntryId": "x.tolong",
+          "likelyReplyIds": ["r.tunggu"],
+          "repairIds": ["x.english", "x.tunjuk"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Unwell",
+          "sayEntryId": "x.nenek-sakit",
+          "likelyReplyIds": ["r.tunggu"],
+          "repairIds": ["x.english", "x.tulis"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Ambulance",
+          "sayEntryId": "x.ambulans",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.tulis", "x.english"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Police",
+          "sayEntryId": "x.polis",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.tulis", "x.english"]
+        }
+      ]
+    },
+    {
+      "id": "is.repair",
+      "category": "repair",
+      "title": "When you're stuck",
+      "steps": [
+        {
+          "stepOrder": 1,
+          "label": "Slower",
+          "sayEntryId": "x.perlahan",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.ulang"]
+        },
+        {
+          "stepOrder": 2,
+          "label": "Again",
+          "sayEntryId": "x.ulang",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.perlahan"]
+        },
+        {
+          "stepOrder": 3,
+          "label": "Write",
+          "sayEntryId": "x.tulis",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.tunjuk"]
+        },
+        {
+          "stepOrder": 4,
+          "label": "Point",
+          "sayEntryId": "x.tunjuk",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.tulis"]
+        },
+        {
+          "stepOrder": 5,
+          "label": "Don't understand",
+          "sayEntryId": "x.tak-faham",
+          "likelyReplyIds": ["r.boleh"],
+          "repairIds": ["x.english"]
+        },
+        {
+          "stepOrder": 6,
+          "label": "English?",
+          "sayEntryId": "x.english",
+          "likelyReplyIds": ["r.boleh", "r.tak-boleh"],
+          "repairIds": ["x.tulis"]
+        }
+      ]
+    }
+  ],
+  "builderGroups": [
+    {
+      "id": "b.mahu",
+      "title": "I'd like …",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "saya mahu {item}",
+          "romanizationTemplate": "saya mahu {item}",
+          "ipaTemplate": "sa.jə ma.hu {item}",
+          "glossEnTemplate": "I'd like {item}, please."
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "item",
+          "label": "Food or drink",
+          "optionEntryIds": [
+            "v.nasi-lemak",
+            "v.teh-tarik",
+            "v.air-kosong",
+            "v.kopi-o",
+            "v.roti-canai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b.tak-mahu",
+      "title": "No … please",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "tak mahu {item}",
+          "romanizationTemplate": "tak mahu {item}",
+          "ipaTemplate": "taʔ ma.hu {item}",
+          "glossEnTemplate": "No {item}, please."
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "item",
+          "label": "Leave out",
+          "optionEntryIds": ["v.kacang", "v.cili", "v.gula", "v.ais"]
+        }
+      ]
+    },
+    {
+      "id": "b.di-mana",
+      "title": "Where is …?",
+      "frames": [
+        {
+          "dimensionKey": "",
+          "nativeTemplate": "{place} di mana?",
+          "romanizationTemplate": "{place} di mana?",
+          "ipaTemplate": "{place} di ma.nə",
+          "glossEnTemplate": "Where's the {place}?"
+        }
+      ],
+      "slots": [
+        {
+          "slotId": "place",
+          "label": "Place",
+          "optionEntryIds": ["sc.tandas", "sc.lif", "v.farmasi", "v.stesen", "v.hotel"]
+        }
+      ]
+    }
+  ],
+  "cultureRules": [
+    {
+      "id": "cr.01",
+      "domain": "values_norms",
+      "rule": "Adapt to the person rather than assuming one Malaysian custom fits everyone.",
+      "why": "Malaysia has diverse communities with different languages, religions and customs.",
+      "whenItApplies": "Everyday interactions",
+      "severity": "preference",
+      "source": {
+        "title": "Malaysian Culture: Core Concepts (Cultural Atlas)",
+        "url": "https://theculturalatlas.org/malaysian-culture/malaysian-culture-core-concepts",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.02",
+      "domain": "social_roles",
+      "rule": "Greet the oldest person first in a group.",
+      "why": "Age is commonly acknowledged with respect in greetings.",
+      "whenItApplies": "Group introductions",
+      "severity": "preference",
+      "source": {
+        "title": "Malaysian Culture: Greetings (Cultural Atlas)",
+        "url": "https://theculturalatlas.org/malaysian-culture/malaysian-culture-greetings",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.03",
+      "domain": "greetings_small_talk",
+      "rule": "Use a verbal greeting, and let the other person initiate an opposite-sex handshake.",
+      "why": "Some people avoid physical contact between men and women; a hand over the chest with a slight nod is another greeting.",
+      "whenItApplies": "Meeting people, especially Malay Muslims",
+      "severity": "preference",
+      "source": {
+        "title": "Malaysian Culture: Greetings (Cultural Atlas)",
+        "url": "https://theculturalatlas.org/malaysian-culture/malaysian-culture-greetings",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.04",
+      "domain": "daily_routines",
+      "rule": "Remove your shoes before entering a home.",
+      "why": "Removing footwear is a common visiting convention.",
+      "whenItApplies": "Entering someone's home",
+      "severity": "strong_norm",
+      "source": {
+        "title": "Malaysian Culture: Etiquette (Cultural Atlas)",
+        "url": "https://theculturalatlas.org/malaysian-culture/malaysian-culture-etiquette",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.05",
+      "domain": "food_drink",
+      "rule": "Ask about dietary requirements before offering food or alcohol.",
+      "why": "Many Malays avoid pork, and some Malaysians do not drink alcohol for religious reasons.",
+      "whenItApplies": "Sharing food or choosing gifts",
+      "severity": "strong_norm",
+      "source": {
+        "title": "Malaysian Culture: Etiquette (Cultural Atlas)",
+        "url": "https://theculturalatlas.org/malaysian-culture/malaysian-culture-etiquette",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.06",
+      "domain": "food_drink",
+      "rule": "Use your right hand when eating with your fingers.",
+      "why": "The left hand has a cleansing association in Islamic cultures.",
+      "whenItApplies": "Eating by hand",
+      "severity": "strong_norm",
+      "source": {
+        "title": "17 Things You Need to Know Before Traveling to Malaysia (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-malaysia",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.07",
+      "domain": "money_markets",
+      "rule": "Carry ringgit as well as a payment card.",
+      "why": "Visa and Mastercard are widely accepted, while cash remains useful.",
+      "whenItApplies": "Shopping and dining",
+      "severity": "preference",
+      "source": {
+        "title": "17 Things You Need to Know Before Traveling to Malaysia (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-malaysia",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.08",
+      "domain": "money_markets",
+      "rule": "Check the bill before deciding whether to tip.",
+      "why": "Tipping is not expected, and a service charge may already be included.",
+      "whenItApplies": "Restaurants and hotels",
+      "severity": "preference",
+      "source": {
+        "title": "Tipping in Malaysia (Wise)",
+        "url": "https://wise.com/us/travel-money/tip-calculator/malaysia",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.09",
+      "domain": "public_space",
+      "rule": "Use a metered taxi or consider Grab.",
+      "why": "FCDO says taxis outside airports should use meters; Grab is available in Kuala Lumpur.",
+      "whenItApplies": "Getting around Kuala Lumpur",
+      "severity": "preference",
+      "source": {
+        "title": "FCDO Malaysia: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.10",
+      "domain": "public_space",
+      "rule": "Consider the LRT, MRT or monorail for city journeys.",
+      "why": "These rail services connect key areas of Kuala Lumpur.",
+      "whenItApplies": "Getting around Kuala Lumpur",
+      "severity": "preference",
+      "source": {
+        "title": "17 Things You Need to Know Before Traveling to Malaysia (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-malaysia",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.11",
+      "domain": "institutions_services",
+      "rule": "Wear modest clothing and check entrance signs at government offices.",
+      "why": "Visitors may be refused entry without covered shoulders and knees or closed shoes.",
+      "whenItApplies": "Government offices",
+      "severity": "strong_norm",
+      "source": {
+        "title": "FCDO Malaysia: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.12",
+      "domain": "calendar_observances",
+      "rule": "Plan for Ramadan possibly starting around 8 February 2027 (tentative; confirm locally): check restaurant hours and expect evening crowds at Ramadan bazaars.",
+      "why": "The start depends on the official announcement; restaurant hours can change during the fasting month.",
+      "whenItApplies": "Kuala Lumpur stay, mid-February 2027",
+      "severity": "preference",
+      "source": {
+        "title": "First Day of Ramadan 2027 in Malaysia (timeanddate, secondary calendar)",
+        "url": "https://www.timeanddate.com/holidays/malaysia/ramadan-start?year=2027",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft",
+      "validPeriod": "2027-02-08/2027-02-15"
+    },
+    {
+      "id": "cr.13",
+      "domain": "calendar_observances",
+      "rule": "Expect some closures and changed hours in the days after Chinese New Year (6–7 February 2027).",
+      "why": "Both days are listed as public holidays and precede the Kuala Lumpur stay.",
+      "whenItApplies": "Kuala Lumpur, early-to-mid February 2027",
+      "severity": "preference",
+      "source": {
+        "title": "Holidays and Observances in Malaysia in 2027 (timeanddate, secondary calendar)",
+        "url": "https://www.timeanddate.com/holidays/malaysia/2027",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft",
+      "validPeriod": "2027-02-06/2027-02-15"
+    },
+    {
+      "id": "cr.14",
+      "domain": "sacred_sensitive",
+      "rule": "Cover shoulders and knees when visiting a mosque.",
+      "why": "Places of worship may refuse entry to visitors who do not meet their dress requirements.",
+      "whenItApplies": "Mosque visits",
+      "severity": "strong_norm",
+      "source": {
+        "title": "FCDO Malaysia: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.15",
+      "domain": "body_gesture",
+      "rule": "Point with your thumb rather than your index finger.",
+      "why": "Index-finger pointing can be considered rude.",
+      "whenItApplies": "Pointing at people or things",
+      "severity": "strong_norm",
+      "source": {
+        "title": "17 Things You Need to Know Before Traveling to Malaysia (Lonely Planet)",
+        "url": "https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-malaysia",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.16",
+      "domain": "body_gesture",
+      "rule": "Use your right hand or both hands to give and receive items.",
+      "why": "Using the left hand alone can be considered inappropriate.",
+      "whenItApplies": "Passing objects or gifts",
+      "severity": "strong_norm",
+      "source": {
+        "title": "Malaysian Culture: Etiquette (Cultural Atlas)",
+        "url": "https://theculturalatlas.org/malaysian-culture/malaysian-culture-etiquette",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.17",
+      "domain": "safety_friction",
+      "rule": "Carry your passport.",
+      "why": "FCDO says carrying identification is required by law.",
+      "whenItApplies": "While in Malaysia",
+      "severity": "law",
+      "source": {
+        "title": "FCDO Malaysia: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.18",
+      "domain": "safety_friction",
+      "rule": "Do not carry illegal drugs, including cannabis.",
+      "why": "Possession carries severe penalties, and trafficking can carry a death sentence.",
+      "whenItApplies": "Throughout Malaysia, including airport transit",
+      "severity": "law",
+      "source": {
+        "title": "FCDO Malaysia: Safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "cr.19",
+      "domain": "safety_friction",
+      "rule": "Call 999 for police or ambulance, 994 for fire, or 112 from a mobile.",
+      "why": "These are the emergency numbers listed by FCDO.",
+      "whenItApplies": "Emergencies in Malaysia",
+      "severity": "preference",
+      "source": {
+        "title": "FCDO Malaysia: Getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/getting-help",
+        "dateChecked": "2026-12-31"
+      },
+      "status": "draft"
+    }
+  ],
+  "cultureCoverage": [
+    {
+      "domain": "values_norms",
+      "coverage": "brief",
+      "note": "One sourced rule so far (20% study allocation)."
+    },
+    {
+      "domain": "social_roles",
+      "coverage": "brief",
+      "note": "One sourced rule so far (20% study allocation)."
+    },
+    {
+      "domain": "greetings_small_talk",
+      "coverage": "brief",
+      "note": "One sourced rule so far (20% study allocation)."
+    },
+    {
+      "domain": "daily_routines",
+      "coverage": "brief",
+      "note": "One sourced rule so far (20% study allocation)."
+    },
+    {
+      "domain": "food_drink",
+      "coverage": "covered"
+    },
+    {
+      "domain": "money_markets",
+      "coverage": "covered"
+    },
+    {
+      "domain": "public_space",
+      "coverage": "covered"
+    },
+    {
+      "domain": "institutions_services",
+      "coverage": "brief",
+      "note": "One sourced rule so far (20% study allocation)."
+    },
+    {
+      "domain": "calendar_observances",
+      "coverage": "brief",
+      "note": "2027 dates come from a secondary calendar (timeanddate) and Ramadan's start is tentative; re-check official Malaysian announcements before travel."
+    },
+    {
+      "domain": "sacred_sensitive",
+      "coverage": "brief",
+      "note": "One sourced rule so far (20% study allocation)."
+    },
+    {
+      "domain": "body_gesture",
+      "coverage": "covered"
+    },
+    {
+      "domain": "safety_friction",
+      "coverage": "covered"
+    }
+  ],
+  "drills": [
+    {
+      "id": "d.mp-e",
+      "type": "minimal_pair",
+      "promptEntryId": "s.perang-1",
+      "choiceEntryIds": ["s.perang-1", "s.perang-2"]
+    },
+    {
+      "id": "d.num-5",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p5",
+      "expectedAnswer": "5",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-12",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p12",
+      "expectedAnswer": "12",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-25",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p25",
+      "expectedAnswer": "25",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.num-100",
+      "type": "numbers_at_speed",
+      "promptEntryId": "r.p100",
+      "expectedAnswer": "100",
+      "playbackRate": 1
+    },
+    {
+      "id": "d.reply-habis",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.habis",
+      "choiceEntryIds": ["r.habis", "r.boleh", "r.tunggu"]
+    },
+    {
+      "id": "d.reply-tunai",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.tunai-kad",
+      "choiceEntryIds": ["r.tunai-kad", "r.makan-bungkus", "r.berapa-orang"]
+    },
+    {
+      "id": "d.reply-takde",
+      "type": "reply_comprehension",
+      "promptEntryId": "r.takde",
+      "choiceEntryIds": ["r.ada", "r.takde", "r.tak-boleh"]
+    },
+    {
+      "id": "d.dict-tk",
+      "type": "dictation",
+      "promptEntryId": "x.terima-kasih",
+      "expectedAnswer": "terima kasih"
+    },
+    {
+      "id": "d.dict-tandas",
+      "type": "dictation",
+      "promptEntryId": "sc.tandas",
+      "expectedAnswer": "tandas"
+    },
+    {
+      "id": "d.prod-perlahan",
+      "type": "production",
+      "promptEntryId": "x.perlahan"
+    },
+    {
+      "id": "d.prod-kerusi",
+      "type": "production",
+      "promptEntryId": "x.nenek-kerusi-roda"
+    },
+    {
+      "id": "d.prod-pedas",
+      "type": "production",
+      "promptEntryId": "x.kurang-pedas"
+    }
+  ],
+  "audioManifest": {}
+}

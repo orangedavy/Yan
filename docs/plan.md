@@ -76,10 +76,22 @@ Licensing decision (2026-12-31): Davy approved bundling synthesized clips in the
 
 Live voices (2026-12-31): th-TH — 30 Chirp 3: HD (male and female), Neural2-C (female), Standard-A (female); ms-MY — Standard A–D, WaveNet A–D (A/C female, B/D male). A male Thai default needs a Chirp 3: HD voice. Smoke test passed for th-TH-Chirp3-HD-Achird, th-TH-Neural2-C, ms-MY-Wavenet-B (mono, 32 kbps, −16 to −18.5 LUFS, 60–105 ms lead-in).
 
+## Pack data (Slice 4, draft)
+
+- `packs/th` (Thai, RTGS, `speakerGender` male default / female): 181 entries, 23 lessons, 26 drills, 6 builders, 20 sourced culture rules. Every ครับ phrase has a female variant (ค่ะ statements/requests, คะ questions, ผม→ฉัน). Family phrases use คุณยาย in Davy's male register and do not flip.
+- `packs/ms` (Malay, Rumi spelling, no context dimensions): 126 entries, 11 lessons, 13 drills, 3 builders, 19 sourced culture rules. IPA follows the Johor-Riau convention (final -a as ə, final -k as ʔ).
+- `packs/bundles/sea-2027-02.json`: 80% Thai / 20% Malay with rationale, plus the Singapore hawker/kopitiam appendix (NEA tray return, kopi terms, chope, CNY dates).
+- Everything is `status: "draft"`: AI-authored, then reviewed by a second model (20 corrections applied). Verification means Davy checking against the pack `sources` (RTGS, Tingsabadh & Abramson 1993, Royal Society dictionary, PRPM, Clynes & Deterding 2011).
+- `pack.json` is the source of truth; the one-off authoring scripts are not in the repo.
+- Builder pregenerated combos (72 Thai) are added in Slice 5 together with their clips, because a declared `audioId` without a clip is a draft blocker.
+- `YAN_PACKS_CONFIG=packs/build.fixtures.json` builds the stub-pack app used by e2e tests; the default `packs/build.json` ships Thai + Malay.
+
 ## Open flags
 
 - `gcloud` CLI installed (Homebrew `gcloud-cli`). Before Slice 3: `gcloud auth application-default login`, pick/create a project with billing, enable the Cloud Text-to-Speech API.
 - `npm audit`: 4 moderate advisories in build-time `glob`/`minimatch` via `vite-plugin-pwa` → `workbox-build`; not shipped to the app. Fix requires a plugin release; re-check before release.
 - Hosting: GitHub Pages at https://orangedavy.github.io/Yan/ (repo public, deploys on push to main). A public site counts as distribution beyond Davy's devices, so the TTS licensing check (§6.4) must pass before real audio is deployed.
 - Audio: single-pass `loudnorm` on very short clips lands within ~2.5 LU of target; switch to two-pass if levels vary audibly. Pronunciation quality needs Davy's ears in the audition step.
+- Culture dates: official 2027 dates for Makha Bucha Day (Thai alcohol-sale ban) were not verifiable on 2026-12-31; Malaysian CNY/Ramadan dates come from a secondary calendar (timeanddate). Re-check official sources in January.
+- Thai voices: male default must be a Chirp 3: HD voice (Thai Neural2/Standard are female only). Davy to audition before Slice 5.
 - Validator interpretations (confirmed by Davy 2026-12-31): date-sensitive culture rules = `calendar_observances` domain; `likelyReplyIds` empty on a step is a warning, but a script with no replies at all blocks at verified; fixtures always validate at draft tier.

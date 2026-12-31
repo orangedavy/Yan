@@ -6,7 +6,7 @@ Coverage goal: **80% of routine transactions** (not 80% comprehension).
 
 ## Status
 
-Early V1. Schema, tiered validator, the offline PWA shell, and an RTL stub fixture pack exist; the audio pipeline and real packs are next. See [docs/plan.md](docs/plan.md).
+Early V1. The offline PWA shell, schema, tiered validator, audio pipeline, and draft Thai and Malay packs exist; bundled audio and verification are next. Live at https://orangedavy.github.io/Yan/. See [docs/plan.md](docs/plan.md).
 
 ## Development
 

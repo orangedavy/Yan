@@ -13,6 +13,8 @@ export function NativeText({ children, as = "span" }: { children: ReactNode; as?
 
 interface Props {
   native: ReactNode;
+  /** Plain native text; romanization is hidden when identical (Latin-script packs). */
+  nativeText: string;
   romanization: string;
   ipa: string;
   prosodyLabel?: string | undefined;
@@ -20,12 +22,14 @@ interface Props {
 }
 
 /** PRD §4 display cap: native; romanization; IPA + prosody label — then the English gloss. */
-export function PhraseLines({ native, romanization, ipa, prosodyLabel, gloss }: Props) {
+export function PhraseLines({ native, nativeText, romanization, ipa, prosodyLabel, gloss }: Props) {
   const { state } = usePack();
   return (
     <div className="phrase">
       <div className="phrase-native">{native}</div>
-      {state.showRomanization && <div className="phrase-roman">{romanization}</div>}
+      {state.showRomanization && romanization !== nativeText && (
+        <div className="phrase-roman">{romanization}</div>
+      )}
       {state.showIpa && (
         <div className="phrase-ipa">
           <span lang="und-fonipa">/{ipa}/</span>

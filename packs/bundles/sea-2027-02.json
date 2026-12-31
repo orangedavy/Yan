@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/trip-bundle.schema.json",
+  "id": "sea-2027-02",
+  "title": "Southeast Asia, February 2027",
+  "packs": [
+    {
+      "packId": "th",
+      "allocationPercent": 80
+    },
+    {
+      "packId": "ms",
+      "allocationPercent": 20
+    }
+  ],
+  "allocationNote": "13 nights: Singapore 2, Kuala Lumpur 3, Chiang Mai 4, Bangkok 4. Thai gets 80% of study time (8 nights in Thailand, where English carries least). Malay gets 20%: English and Mandarin cover Singapore and most of Kuala Lumpur, so Malay focuses on politeness, numbers, food, transport and emergencies. Singapore is a culture appendix, not a language pack.",
+  "cultureAppendices": [
+    {
+      "title": "Singapore: hawker and kopitiam basics",
+      "notes": [
+        "Kopi is coffee with sweetened condensed milk; kopi-O is black coffee with sugar; kopi-C has evaporated milk and sugar. (Serious Eats: https://www.seriouseats.com/snapshots-from-singapore-a-guide-to-singaporean-coffee-kop-how-to-order-how-its-made)",
+        "Kosong means no sugar: kopi-O kosong is black with no sugar; kopi-C kosong has evaporated milk and no sugar. Say O or C rather than just 'kopi kosong'. (Serious Eats, as above)",
+        "Siu dai means less sweet, gah dai more sweet, and peng iced; teh means tea. (Serious Eats, as above; Lonely Planet: https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-singapore)",
+        "Return used trays and crockery and clear your table litter at hawker centres; NEA has enforced this since 1 September 2021 and repeat offences can bring fines.",
+        "NEA says it will not take enforcement action against frail elderly diners who cannot clear their table, so help grandmother or leave it.",
+        "A tissue packet on a seat usually means it is informally reserved ('choped'). (Lonely Planet: https://www.lonelyplanet.com/articles/things-to-know-before-traveling-to-singapore)",
+        "Carry small cash as well as a card; cash is still important at many hawker stalls. (Lonely Planet, as above)",
+        "Chinese New Year public holidays fall on 6–7 February 2027, before the stay; some stalls may still close for a day or two afterwards, so check opening hours. (MOM: https://www.mom.gov.sg/employment-practices/public-holidays; Lonely Planet: https://www.lonelyplanet.com/articles/best-time-to-visit-singapore)"
+      ],
+      "source": {
+        "title": "NEA: Enforcement for table littering at hawker centres starts 1 September 2021",
+        "url": "https://www.nea.gov.sg/media/news-and-advisory/enforcement-for-table-littering-at-hawker-centres-starts-1-september-2021",
+        "dateChecked": "2026-12-31"
+      }
+    }
+  ]
+}

@@ -1,13 +1,10 @@
 {
-  "packs": ["fixtures/rtl-stub"],
-  "bundles": [],
+  "packs": ["th", "ms"],
+  "bundles": ["bundles/sea-2027-02.json"],
   "nativeFonts": [
     {
-      "family": "Noto Sans Arabic",
-      "css": [
-        "@fontsource/noto-sans-arabic/arabic-400.css",
-        "@fontsource/noto-sans-arabic/arabic-700.css"
-      ]
+      "family": "Noto Sans Thai",
+      "css": ["@fontsource/noto-sans-thai/thai-400.css", "@fontsource/noto-sans-thai/thai-700.css"]
     }
   ]
 }

@@ -1,5 +1,6 @@
 /**
- * Vite plugin that ships the packs listed in `packs/build.json`:
+ * Vite plugin that ships the packs listed in `packs/build.json` (or the file named by
+ * `YAN_PACKS_CONFIG`, e.g. `packs/build.fixtures.json` for the e2e stub-pack build):
  * - validates each pack at draft tier and fails the build on blockers;
  * - serves pack JSON + audio in dev and emits them into `dist/packs/<id>/` on build;
  * - exposes `virtual:yan-packs` (pack index, bundles, native font stack) and
@@ -40,9 +41,12 @@ interface LoadedPack {
   dir: string;
 }
 
+const configFile = (root: string) =>
+  resolve(root, process.env.YAN_PACKS_CONFIG ?? "packs/build.json");
+
 function loadAll(root: string) {
   const packsDir = join(root, "packs");
-  const config: BuildConfig = JSON.parse(readFileSync(join(packsDir, "build.json"), "utf8"));
+  const config: BuildConfig = JSON.parse(readFileSync(configFile(root), "utf8"));
   const loaded: LoadedPack[] = [];
   const errors: string[] = [];
 
@@ -95,7 +99,7 @@ export function yanPacks(): Plugin {
     },
     buildStart() {
       state = loadAll(root);
-      this.addWatchFile(join(root, "packs/build.json"));
+      this.addWatchFile(configFile(root));
     },
     resolveId(id) {
       if (id === PACKS_VIRTUAL || id === FONTS_VIRTUAL) return `\0${id}`;

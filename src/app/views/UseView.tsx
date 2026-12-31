@@ -106,6 +106,9 @@ function ScriptView({ script, onBack }: { script: InteractionScript; onBack: () 
   );
 }
 
+const optionLabel = (gloss: string, romanization: string) =>
+  gloss.toLowerCase() === romanization.toLowerCase() ? gloss : `${gloss} — ${romanization}`;
+
 /** Fixed-frame builder (PRD §5): pre-inflected slot options, no generated morphology. */
 function BuilderCard({ group }: { group: BuilderGroup }) {
   const { pack, state, entry, resolve, showLocal } = usePack();
@@ -152,7 +155,7 @@ function BuilderCard({ group }: { group: BuilderGroup }) {
                 const e = entry(id);
                 return (
                   <option key={id} value={id}>
-                    {e ? `${e.glossEn} — ${resolve(e).romanization}` : id}
+                    {e ? optionLabel(e.glossEn, resolve(e).romanization) : id}
                   </option>
                 );
               })}
@@ -162,6 +165,7 @@ function BuilderCard({ group }: { group: BuilderGroup }) {
       </div>
       <PhraseLines
         native={<NativeText>{phrase.native}</NativeText>}
+        nativeText={phrase.native}
         romanization={phrase.romanization}
         ipa={phrase.ipa}
         gloss={phrase.glossEn}

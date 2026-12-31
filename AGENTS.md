@@ -27,7 +27,7 @@ Spec: `docs/PRD.md` (locked v1.2 + Appendix B amendments). Plan and slice status
 ## Conventions
 
 - Declare the slice first (schema + validator, audio build script, PWA shell, pack data, QA review) and end with a handoff report: files changed, validator tier + output, tests actually run, open flags, next smallest step.
-- Packs, bundles, and native fonts shipped in a build are listed in `packs/build.json`; the shell gets them only via `virtual:yan-packs`.
+- Packs, bundles, and native fonts shipped in a build are listed in `packs/build.json` (`YAN_PACKS_CONFIG=packs/build.fixtures.json` for the stub-pack build used by e2e); the shell gets them only via `virtual:yan-packs`.
 - Shared logic used by both app and tools lives in `src/core/` (e.g. §5 variant fallback in `context.ts`).
 - CSS uses logical properties (`margin-inline-start`, not `margin-left`); set `lang`/`dir` on pack text from pack data.
 - Tap targets ≥ 44×44 px, WCAG 2.2 AA; status and meaning never conveyed by color alone.
